@@ -1,6 +1,6 @@
 # Wiki This
 
-Sets up a schema-driven plain-Markdown wiki in the current workspace. The user must explicitly name every source root; the skill never infers one. Once those roots are known, it autonomously creates the schema, version-1 coverage contract, unresolved-verification page, history format, navigation, log, workspace pointers, and initial full sync unless scaffold-only setup was requested.
+Sets up a schema-driven plain-Markdown wiki in the current workspace. The user must explicitly name every source root; the skill never infers one. Once those roots are known, it autonomously creates the schema, version-1 coverage contract (including explicit exclusion of `Archive/Historical/Evidence/Wiki Syncs/` for `wiki-sync`'s single durable comparison baseline at `Archive/Historical/Evidence/Wiki Syncs/1.) current-baseline.json`), unresolved-verification page, history format, navigation, log, workspace pointers, and initial full sync unless scaffold-only setup was requested.
 
 ## Related skills
 

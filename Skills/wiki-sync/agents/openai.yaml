@@ -1,7 +1,7 @@
 interface:
   display_name: "Wiki Sync"
   short_description: "Safely sync a schema-driven workspace wiki"
-  default_prompt: "Use $wiki-sync to autonomously sync the current workspace's explicitly schema-declared sources. Default a plain invocation to workspace-full; never infer source roots. Bridge a missing coverage contract only from unambiguous schema declarations, run reconciliation before and after synthesis, maintain forward-only unresolved verification, apply light history without pausing, report full-page recommendations afterward, never mutate sources or cross workspaces, and verify each pass."
+  default_prompt: "Use $wiki-sync to autonomously sync the current workspace's explicitly schema-declared sources. Default a plain invocation to workspace-full; never infer source roots. Validate and reuse the workspace's single durable baseline at Archive/Historical/Evidence/Wiki Syncs/1.) current-baseline.json, exclude that baseline directory from source discovery, run reconciliation before and after synthesis, maintain forward-only unresolved verification, apply light history without pausing, verify source immutability, atomically replace 1.) current-baseline.json after verified workspace-full completion, and report results."
 
 policy:
   allow_implicit_invocation: true

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Finalize Ingest"
+  short_description: "Verify completion and Reread: SETTLED status, update 0.) Run Stamp.md, and move a dated ingest folder from Live to Historical."
+  default_prompt: "Use $finalize-ingest to verify that every run in the dated ingest folder is Complete and every batch is Reread: SETTLED, record closure in 0.) Run Stamp.md, and move the dated folder to Archive\\Historical\\Ingest\\<Subject>\\."

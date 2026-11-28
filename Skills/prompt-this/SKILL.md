@@ -177,7 +177,7 @@ Do not collapse them. Do not let the contract substitute for the checklist: the 
 
 Every prompt carries `**Delegation:** N/A` under `## Context`.
 
-It is a **pointer, and nothing more.** If the prompt belongs to a formal delegation, `delegate-this` or the orchestrator fills it. This skill contains no routing logic, no assignment-packet schema, no platform list, no subagent workflow, and **no dependency on `delegate-this` being loaded.**
+It is a **pointer, and nothing more.** If the prompt belongs to a formal delegation, `delegate-this` or the orchestrator fills it. This skill contains no routing logic, no stage-handoff schema, no platform list, no subagent workflow, and **no dependency on `delegate-this` being loaded.**
 
 ---
 
@@ -235,7 +235,7 @@ Do not:
 - number a Subject folder, renumber `N`, or reclaim a gap
 - scan only the Live side, or only the top level, when computing `N`
 - add an `Estimated Effort` table
-- copy delegation routing, packets, platforms, or subagent logic into this skill
+- copy delegation routing, stage handoffs, transport, or subagent logic into this skill
 - require a parent plan, parent task, or delegation to exist
 - silently infer that a prompt was executed from its age or location
 - paste the whole prompt file into chat (show the Prompt Contract only when the user opts in or asks to see it)
@@ -384,7 +384,7 @@ After creating, updating, or reopening a prompt, confirm and report:
 - `## What This Prompt Is`, `## Prompt`, `## Context`, `## Instructions`, `## Prompt Contract`, and `## Verification Checklist` are all present
 - when `## Deferred Real-World Verification` is present, every item names its future trigger and required evidence and is treated as non-blocking for finalization
 - `## Context` retains Parent Plan, Parent Task, and Delegation, using `N/A` where empty
-- the Delegation field is a pointer only — no routing, packet, platform, or subagent text entered the file
+- the Delegation field is a pointer only — no routing, stage-handoff, transport, or subagent text entered the file
 - the Prompt Contract was authored via `prompt-contracts` (or the guard fired and was reported), is embedded verbatim, and was pasted into chat only if the user opted in
 - no `Estimated Effort` table was added
 - on reopen: the suffix was renamed `_executed` → `_pending`, prior execution evidence is preserved, a dated reopen note was added, and no collision was overwritten

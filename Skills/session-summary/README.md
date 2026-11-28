@@ -27,17 +27,11 @@ Note [Finalize]: Hard child dependency. The wrapper runs `session-name` and `ses
 
 Each caller invokes `session-summary` pre-filled and saves under a platform subfolder of `Archive/Historical/Summaries/Migration/…`, with an availability guard that falls back to a plain markdown summary if this skill is not loaded.
 
-## Delegated Return Reports
+## Buzz Project Closing Summary and Legacy Reports
 
-`delegate-this` reserves and mandates one **delegated return report** per returning assignment, as a session-summary family member. A return report:
+`delegate-this` Buzz Project reserves one closing project summary in the Summary Subject namespace, independently of Plan/Task and Delegation anchors. Use this skill's normal summary structure and automatic Buzz continuity mode, record each material contribution and integration result, and link the parent and delegation record. Honor the exact reserved prefix; never borrow another family's number.
 
-- uses session-summary structure (this skill owns the shape), plus an **append-only `## Feedback` ledger**;
-- carries a lowercase child prefix (`Na.)`, `Nb.)`, …) from the **Summary family** master `N` (the Summary Subject namespace), reserved by the orchestrator — independent of the delegation's Plan/Task or Delegation number;
-- has a filename ending in `Report.md`, under `Archive/Historical/Summaries/<Subject>/`.
-
-This skill owns the report/feedback **shape only**. It does not know about delegation routing, packets, or lifecycle moves — `delegate-this` reserves and mandates the report, and `finalize-delegation` freezes it (and its `## Feedback` ledger) when the delegation closes.
-
-For the general mechanism, see the workspace's `Documentation/` folder, `3.) Skill-to-Skill Calls — Pattern and Registry.md`.
+New chains do not mandate per-stage `Report.md` files or a Delegation Ledger. Stage feedback goes in the work artifact or conversation. Existing historical return reports, lowercase child prefixes, paths and append-only ledgers remain unchanged; do not migrate, renumber or reopen them. Any freeze already recorded on a completed legacy family is preserved. `finalize-delegation` now closes the index and repairs parent pointers without imposing a new summary-family freeze.
 
 ## Optional artifact formats
 

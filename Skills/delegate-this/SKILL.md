@@ -1,556 +1,120 @@
 ---
 name: delegate-this
-description: Orchestrate and route a substantial objective, plan, task, build, or backlog across multiple agents. Resolves an execution workspace, then creates the whole delegation artifact family (parent, delegation, mini artifacts, session-summary/return-report family) inside it using lowercase child numbering (N.), Na.), Nb.) ...). Mode A writes a durable cross-platform delegation record with one self-contained assignment packet per platform (Claude Code, Codex, zCode, Hermes, Antigravity); Mode B directly coordinates native in-platform subagents. Supports serial, parallel, and mixed execution waves, one-editor-per-file ownership, centrally reserved child prefixes, mandatory return reports with append-only feedback ledgers, per-packet checkpoint policy, provider-neutral Hermes routing, and cost and trust constraints. Use when the user invokes /delegate-this, delegate-this, delegate this, help me delegate this, split this between agents, or clear equivalents asking for this named delegation workflow.
+description: Run work through an agreed sequence of agents to completion. Buzz Chain is the default in Buzz; Buzz Project coordinates a durable artifact family and dependency waves; Standalone Chain uses native subagents or explicit conversation handoffs. Routes via the current Roster, passes direct batons, uses verify-this for review, tests when selected, and escalates after three failed correction loops. Use for /delegate-this, delegate-this, delegate this, help me delegate this, split this between agents, delegate this across platforms, delegate this to subagents, or equivalents naming this workflow.
 ---
 
 # Delegate This
 
-Divide a substantial objective among multiple agents, dispatch clear assignments, track returns, and integrate the result without losing the parent objective.
-
-This is a general-purpose orchestration and workload-routing skill. It is not merely a command to spawn several agents, and it is not tied to any one workspace or backlog.
-
-You may begin from any of these states:
-
-- **A raw objective** — the user wants to build, fix, research, migrate, or design something substantial.
-- **An evolved discussion** — brainstorming or planning has reached a delegatable direction.
-- **An existing main plan or main task** — the authoritative objective is already durable.
-- **A backlog** — prompts, bugs, roadmap items, test failures, docs, or feature requests must first be reconciled, then routed.
-
-One orchestrator understands the whole objective, divides ownership safely, identifies dependencies, decides serial/parallel/mixed execution, dispatches, tracks returns, and integrates.
+Carry an objective from intake through implementation, selected review and testing, integration, and a final report to the user. Work can start from a raw objective, an evolved discussion, a plan/task, or a backlog. This is not limited to code or skills.
 
 ## Project Contract
 
-This skill operates under the project's canonical contract (e.g. `CLAUDE.md`, `AGENTS.md`, or `GEMINI.md`). Safety rules, path scope, approval gates, and product-code workflow defined there apply unchanged. Delegation never grants a receiving agent authority the host contract withholds.
+Read the execution workspace's canonical contract and wrapper before acting. Preserve its safety rules, path scope, product constraints and authorization boundaries. Delegation grants no additional authority. Resolve the execution workspace before creating artifacts; when multiple roots are plausible, ask which owns the family. Do not hardcode a user's paths or agent roster.
 
-## UTF-8 Rule
+## Invocation and Mode Selection
 
-Write every delegation record, packet, plan, and task in UTF-8. Never rely on the Windows default encoding.
+Accept `/delegate-this`, `delegate-this`, `use delegate-this`, `use the delegate-this skill`, `delegate this`, `help me delegate this`, `split this between agents`, `delegate this across platforms`, and `delegate this to subagents`. Discussion alone does not authorize dispatch or files.
 
-## Invocation
+An explicit invocation wins over automatic selection: `delegate-this chain` selects Buzz Chain, `delegate-this project` selects Buzz Project, and `delegate-this standalone` selects Standalone Chain. An explicit Project choice is already confirmation; do not ask again. A choice does not create missing transport capabilities: if a Buzz mode is requested outside Buzz, report the missing Buzz context/access and ask whether to switch, rather than silently changing modes.
 
-Treat these as direct invocation and begin the workflow:
+Without an explicit choice, the actual platform selects Buzz versus standalone: default to Buzz Chain inside Buzz and Standalone Chain outside Buzz. Suggest Buzz Project for several deliverables or owners and obtain the user's yes before switching. Choose exactly one of three modes:
 
-- `/delegate-this`
-- `delegate-this`
-- `use delegate-this`
-- `use the delegate-this skill`
-- `delegate this`
-- `help me delegate this`
-- `split this between agents`
-- `delegate this across platforms`
-- `delegate this to subagents`
-- clear equivalents asking for this named reusable delegation workflow
+- **Buzz Chain (default in Buzz):** one job through a named sequence; a durable artifact is optional.
+- **Buzz Project:** several deliverables or owners coordinated in dependency waves. Suggest it when warranted and confirm with the user before adopting it. It adds a parent plan/task and slim delegation record; reuse existing artifacts or create them through their owning skills.
+- **Standalone Chain (outside Buzz):** the same sequence through available native subagents or explicit handoffs in the host conversation. A durable artifact is optional. Do not require Buzz access.
 
-If the user only wants to think out loud about splitting work, do not create files. Use `brainstorm`, then return here when a delegatable direction exists.
-
----
-
-## The Compulsory Parent Rule (Mode A only)
-
-**A Mode A delegation must always have a parent plan and/or task. A plan or task need not have a delegation.**
-
-This asymmetry is mandatory and enforced here, never in the plan/task skills. It is what makes a dispatched record discoverable at finalization time instead of silently orphaned.
-
-**Mode B does not require a parent.** Mode B creates no durable delegation record, so there is nothing to orphan. If a suitable parent already exists, reuse it and link any durable mini artifacts to it. If none exists, that does not block Mode B. You may still create a plan or task when the work independently merits durable tracking — but that is a **tracking decision, not a delegation prerequisite.** Never manufacture a parent just to satisfy this rule in Mode B.
-
-Before creating any delegation record or dispatching any Mode A packet, resolve the parent:
-
-1. **If a parent plan/task clearly exists** in the current context — the user named it, or the session has been working from it — attach it. Do not ask.
-2. **If it is unclear whether one exists**, ask:
-
-```text A delegation always needs a parent plan and/or task to hang from. Do you already have one for this objective?
-
-   - If yes, point me at it and I will attach it.
-   - If no, I will create one with you before dispatching.
-   ```
-
-3. **If none exists**, create it now by invoking `plan-this` (for implementation work) and/or `task-this` (for housekeeping/admin work) with the objective's context pre-filled. Let the user verify it before dispatch.
-
-Then establish **bidirectional linkage**:
-
-- The delegation record names its parent plan/task path in its metadata.
-- The parent plan/task names the delegation record path in its `Delegation` field.
-
-**Availability guard for the parent skills.** Before authoring a parent, confirm `plan-this` / `task-this` are loaded.
-
-- If NOT available, pause and tell the user:
-  > The `plan-this` / `task-this` skill is not loaded. A delegation requires a parent plan or task. Please make it available, or tell me to continue and author the parent inline.
-- If the user continues, author the parent inline in that skill's shape and note the substitution in the final report.
-- Never silently dispatch a parentless delegation.
-
-**Writing the backlink.** If the parent already carries a `Delegation` field (from a `delegate-this`-aware `plan-this` / `task-this`), fill it. If the parent predates that field, add the field yourself under the parent's `## Context` section, using the shape in `references/mode-a-delegation-template.md`. Prompt the user before editing a parent file they did not ask you to touch.
-
----
-
-## The Execution Workspace
-
-**Resolve the execution workspace before Mode A creates any parent, delegation, mini artifact, or return report.** The execution workspace is the root whose `Archive\` tree will hold the entire delegation family — the parent plan/task, the delegation record, the mini artifacts, and the session-summary / return-report family. Pin it once at the start of the run; every artifact path in the delegation record is resolved relative to it.
-
-Do not resolve a parent, then a delegation, then a return report each against a different workspace. Decide the workspace first, then create the **whole family** (parent, delegation, minis, return reports) inside it. This is what keeps a dispatched delegation's family together instead of spread across roots.
-
-The execution workspace is normally obvious — it is the active workspace root. If it is not (for example, the objective spans two roots), stop and ask which one owns the delegation family before creating anything.
-
----
-
-## Artifact Family and Lowercase Child Numbering
-
-A Mode A dispatch produces a **family of artifacts** that must stay coordinated. All of them live under the execution workspace's `Archive\` tree, and every file that belongs to a family carries a **lowercase child prefix**. The families are **linked by explicit pointers, not by a shared number.**
-
-The dispatched family has up to three **artifact-type namespaces**, each with its own numeric anchor:
-
-- **Plan/Task family** — the parent plan and/or task, plus its mini plans/tasks.
-- **Delegation record** — one record, in its own Delegation Subject namespace.
-- **Summary family** — the orchestrator/master summary plus one delegated return report per returning assignment.
-
-### Separate, linked family anchors
-
-**Do not use one shared numeric anchor across different artifact-type namespaces.** Each family gets its master number from its **own** Subject namespace; children inherit that family's master number. Explicit paths and pointers connect the families; their numeric anchors need not match.
-
-| Family            | Master number source                 | Children inherit         |
-| ----------------- | ------------------------------------ | ------------------------ |
-| Plan/Task         | Its own Plan/Task Subject namespace  | The Plan/Task master `N` |
-| Delegation record | Its own Delegation Subject namespace | n/a (one record)         |
-| Summary           | Its own Summary Subject namespace    | The Summary master `N`   |
-
-Each anchor is calculated as one greater than the highest top-level `N.)` across that namespace's **own combined Live and Historical** Subject folder. Scanning only one folder (or one artifact-type namespace) for another family's number is how collisions happen — each family scans its own namespace only.
-
-Canonical example:
-
-- Plan family: `1.)` (master, from the Plan Subject namespace); children `1a.)` through `1e.)`.
-- Delegation record: `1.)` in its separate Delegation Subject namespace.
-- Summary family: `9.)` (master, from the Summary Subject namespace); reports `9a.)` through `9e.)`.
-
-The Plan master (`1.`), the Delegation master (`1.`), and the Summary master (`9.`) are **coincidentally equal in two cases and different in the third — and that is correct.** They are independent anchors. The delegation record, the parent plan, and the master summary name each other by path.
-
-### Child-numbering grammar
-
-| Kind of artifact                             | Prefix shape     | Example |
-| -------------------------------------------- | ---------------- | ------- |
-| Master / independent artifact in a namespace | `N.)`            | `1.)`   |
-| Independent mini artifact with **no** parent | `N.)`            | `1.)`   |
-| Child mini artifact / child return report    | `Na.)`, `Nb.)`   | `1a.)`  |
-| Second-level child (children of a child)     | `Naa.)`, `Nab.)` | `1aa.)` |
-
-Rules:
-
-- A family's master `N` is **inherited by that family's own children only.** A Plan master `1.)` produces Plan children `1a.)`, `1b.)`, …, then `1aa.)`, `1ab.)`, … after `1z.)`. A Summary master `9.)` produces Summary children `9a.)`, `9b.)`, …. The numbers do not cross families.
-- Child suffixes use lowercase letters only, and allocate strictly in alphabetical order: `a`, `b`, …, `z`, then `aa`, `ab`, … .
-- The suffix is part of the artifact's **permanent identity**. It survives lifecycle renames, Live ↔ Historical moves, finalization, and reopening. `finalize-plan` / `finalize-task` / `finalize-delegation` **must preserve the complete lowercase child prefix** — never strip the suffix, never renumber it.
-- An independent mini artifact with no parent takes the plain `N.)` form, not a child suffix.
-- This grammar is owned by `delegate-this`. `plan-this`, `task-this`, and `session-summary` understand it well enough to **allocate the next child suffix** within their own family and **obey a reserved prefix**; they do not absorb the delegation workflow.
-
-### Central prefix reservation
-
-**The orchestrator reserves every child prefix before dispatch.** This is the single source of truth for each family — there is no "create a mini plan later" without reserving its prefix now.
-
-Before writing the delegation record, the orchestrator:
-
-1. resolves the Plan/Task family master `N` (one greater than the highest top-level `N.)` across that Plan/Task Subject's combined Live + Historical namespace), then scans that master's existing lowercase children (`Na.)` … `Nz.)`, `Naa.)` …) across the same combined namespace to reserve the next suffix for each mini plan/task;
-2. resolves the Delegation record's own `N` (one greater than the highest across the Delegation Subject's combined Live + Historical namespace) — independently of the Plan/Task number;
-3. resolves the Summary family master `N` (one greater than the highest across the Summary Subject's combined Live + Historical namespace), then reserves the next Summary child suffix for each return report;
-4. writes each **exact reserved prefix** into the right place — mini-plan prefixes into the **assignment overview**, the **mini-artifact table**, and each **packet**; return-report prefixes into the **session-summary / return-report family table** and each **packet**;
-5. records the explicit path pointers that connect the families (the parent plan names the delegation record; the delegation record names the parent and the master summary).
-
-Never write "create a mini plan later" without a reserved prefix. If a mini artifact or return report is genuinely contingent, still reserve its prefix and mark it `(reserved, created after recon)`.
-
-### Session-summary / return-report family
-
-Reserve the session-summary family before dispatch, using the **Summary** master `N` from the Summary Subject namespace:
-
-- **orchestrator / master summary:** `N.)` — the master summary of the whole delegation (e.g. `9.)`).
-- **delegated return reports:** `Na.)`, `Nb.)`, … — one per returning assignment (e.g. `9a.)`, `9b.)`, …).
-
-A delegated return report's filename **ends in `Report.md`** (for example, `9a.) claude_packet1_wave1_Report.md`). It is created when the assignment returns, under the execution workspace's `Archive\Historical\Summaries\<Subject>\`. The master summary and every return report share the **Summary family's** master `N`, not the Plan or Delegation number. See **Delegated Return Reports** below.
-
----
-
-## Modes
-
-Pick the mode from context. If genuinely ambiguous, ask one short question.
-
-### Mode A — Cross-Platform Delegation
-
-Delegate to user-authorized **external** coding-agent platforms. You normally **cannot message those platforms directly**. You create one durable delegation record holding shared context plus a self-contained assignment packet per platform. The user carries that same file to every assigned platform.
-
-Never claim you contacted another platform unless the runtime genuinely provides that capability.
-
-Mode A workflow:
-
-1. Confirm the objective and resolve the **execution workspace** (above) — before any parent or delegation is created.
-2. Resolve the **compulsory parent** (above), creating it in the execution workspace if none exists.
-3. Confirm which supported platforms are **available and authorized for this run**. Never assume all five.
-4. Confirm forbidden platforms/providers and whether any paid API use is permitted. Default: no.
-5. Reconcile the work, dependencies, risk, and file ownership.
-6. Decide serial, parallel, or mixed execution waves.
-7. **Reserve the whole family** in the execution workspace, using **separate linked anchors**: the Plan/Task family master `N` plus each child mini prefix (`Na.)`, `Nb.)`, …); the Delegation record's own `N`; and the Summary family master `N` plus each return-report prefix. Put each exact reserved prefix in the overview, the mini-artifact table, the session-summary/return-report table, and each packet.
-8. Create mini plans/tasks (now or after recon) using their **reserved child prefixes**.
-9. Create the delegation record and show the **assignment overview** in chat.
-10. Explain launch order, return/handoff instructions, and the **Checkpoint Policy** for every packet.
-11. Reconcile returned work, collect the mandatory **return reports**, and update the family before declaring the parent objective complete.
-
-### Mode B — Within-Platform Delegation
-
-Use native subagents or agent teams on the active platform. Mode B does **not** create a delegation record merely for dispatch, because you can feed instructions to your subagents directly. **Mode B is also parent-optional** — see `The Compulsory Parent Rule (Mode A only)`. Create a plan or task only when the work independently merits durable tracking.
-
-Mode B workflow:
-
-1. Detect the native delegation capabilities that **actually exist** on this host.
-2. Support serial, parallel, and mixed subagent execution.
-3. Create or reference mini plans/tasks when the delegated work merits durable tracking.
-4. Assign non-overlapping ownership; respect one-editor-per-file.
-5. Use reviewer/resolver loops when risk or complexity justifies them.
-6. Keep one orchestrator/integrator responsible for the complete outcome.
-7. Report the assignment/model overview in chat after dispatch.
-8. State plainly when the host cannot programmatically select or expose a requested subagent model.
-
-**Subagents are an execution mechanism, not a synonym for parallelism.** A Mode B orchestrator may spawn Agent A, wait for its prerequisite, then spawn Agent B.
-
----
-
-## Delegation Record — Location and Lifecycle
-
-A delegation is a **lifecycle artifact**, sibling to plans and tasks. Its *content* is immutable after dispatch; its *state* is not.
-
-```text
-Dispatched:  <Workspace>\Archive\Live\Delegations\<Subject>\N.) <Topic>_dispatched.md
-Completed:   <Workspace>\Archive\Historical\Delegations\<Subject>\N.) <Topic>_completed.md
-```
-
-Rules:
-
-- Mode A creates the record at the **Live** path with the `_dispatched` suffix. A dispatched delegation is an open obligation.
-- `finalize-delegation` — and only that skill — renames `_dispatched` → `_completed` and moves the file to **Historical**.
-- **Subject folders are never numbered.**
-- **`N` is lifecycle-agnostic and permanent.** Calculate it as one greater than the highest numeric prefix found across **both** the Live and Historical Delegations folders for that Subject. Checking only the Live folder will silently reuse a number already taken by a completed record that has moved to Historical.
-- Assign `N` once. Never reclaim gaps, never renumber during finalization, never change it on a future reopen.
-- The record is **not the active execution tracker**. Parent and mini plans/tasks track execution and stay Live while unfinished.
-- After dispatch, do not routinely rewrite the record. Actual model choices and results belong in handoffs, session summaries, or the parent artifact.
-- Session summaries used for handoffs are Historical records.
-- `<Workspace>` is the active workspace root. If it has no `Archive/` folder, create `Archive\Live\Delegations\` when file creation is allowed. Never redirect the record elsewhere. Never hardcode a specific user's workspace path.
-
-The record contains:
-
-1. Metadata and objective.
-2. Parent plan/task paths (mandatory) and mini artifact paths.
-3. Shared context and global constraints.
-4. Dependency and execution-wave explanation.
-5. Assignment overview.
-6. One assignment packet per platform/agent.
-7. Launch instructions for the user.
-8. Return and integration instructions.
-9. Global stop conditions.
-
-Use `references/mode-a-delegation-template.md`.
-
-Every receiving agent may read the entire record for context but must primarily execute **only the packet addressed to its platform and assigned role**.
-
-### Finalization
-
-When every assignment has returned and the parent objective is integrated, the delegation is finished. Do **not** finalize it here.
-
-- Direct the user to `finalize-delegation`. **Only that skill may change a delegation's lifecycle state, suffix, or Live/Historical location.**
-- **There is no manual move/rename fallback.** If `finalize-delegation` is not loaded, stop. Leave the record `_dispatched` exactly where it is, name the missing skill, and point the user at its install route:
-  > This delegation is ready to close, but the required `finalize-delegation` skill is not loaded. I am leaving the record `_dispatched` rather than moving it by hand — a manual move skips the return-and-integration verification and the parent-pointer repair, which is how records get silently orphaned. Install `finalize-delegation` from the local master (see its `README.md`) or re-run `global-sync`, then run it.
-- Never instruct the user to move or rename the record themselves, and never do it yourself.
-- When the parent plan/task is finalized, `finalize-plan` / `finalize-task` will see the `Delegation` pointer and prompt the user to run `finalize-delegation`. Never mutate the delegation record from a plan/task finalization pass.
-
----
-
-## Main Plans, Main Tasks, and Mini Artifacts
-
-The parent plan or task remains **authoritative**. Delegation must not replace, fragment, or silently rewrite it.
-
-Any durable plan or task born specifically from delegation is a **mini plan** or **mini task**. This holds whether the orchestrator creates it before dispatch, the receiving agent creates it after investigation, or the branch is serial, parallel, or mixed.
-
-Invoke `plan-this` / `task-this` normally, with the necessary context. **Those skills do not need to know the delegation workflow.** They carry only a thin `Delegation` pointer field. All delegation intelligence and parent–child linkage lives here.
-
-Each mini artifact should identify its parent, isolated scope, dependencies, owned surfaces, deliverables, Definition of Done, verification, and handoff destination. The parent should link to the mini artifacts and reflect their results without losing its original structure. Mini artifacts carry their **reserved child prefix** (`Na.)`, `Nb.)`, …) for the life of the file.
-
----
-
-## Delegated Return Reports
-
-A return report is **mandatory at packet/wave completion** for every dispatched assignment. It is how a returning agent hands back its deliverable, evidence, and status so the orchestrator can integrate.
-
-A return report is a **session-summary family member**:
-
-- It uses **session-summary structure** (the 🎭 ACTS narrative, metadata header, Definition of Done ACT, final-state block) — `session-summary` owns that shape; `delegate-this` only reserves the prefix and mandates the report.
-- It adds one delegation-specific section: an **append-only `## Delegation Ledger`**, placed after the session-summary body.
-- Its filename **ends in `Report.md`** and carries the reserved child prefix (`Na.)`, `Nb.)`, …) under `<execution workspace>\Archive\Historical\Summaries\<Subject>\`.
-
-### Delegation Ledger rules
-
-The `## Delegation Ledger` section is append-only:
-
-- **Existing report content is immutable.** Never rewrite a returned deliverable, ACT, or earlier line of the report.
-- **Earlier feedback entries are immutable.** Once written, a feedback line is never edited or deleted — corrections are added as new lines.
-- **Feedback is appendable only while the delegation is active.** The orchestrator (and, when relevant, the returning worker) may append feedback lines while the delegation is `_dispatched`.
-- **The entire report freezes when `finalize-delegation` closes the delegation.** After the record becomes `_completed`, no further feedback may be appended — the report is a closed historical artifact.
-
-A feedback line is short and dated, e.g.:
-
-```markdown
-## Delegation Ledger
-
-- [2026-07-11] Orchestrator: deliverable matched DoD; one nit — rename helper
-  to match the parent's vocabulary.
-- [2026-07-11] Worker: helper renamed; re-validated, clean.
-```
-
-### Thin dependency
-
-`session-summary` understands the **report/feedback shape** (it is the owner of the summary body and the `Report.md` family rule), but it does **not** absorb the delegation workflow — no packet schema, no routing, no lifecycle moves. The report's lifecycle is driven entirely by `delegate-this` (create on return) and `finalize-delegation` (freeze on close).
-
----
-
-## Checkpoint Policy (every packet)
-
-**Every packet must carry an explicit Checkpoint Policy.** It tells the receiving agent, in advance, exactly where execution stops within that packet.
-
-A Checkpoint Policy states three things explicitly:
-
-1. **Where execution stops.** Default: **complete the packet continuously**; intermediate milestones are **not** user checkpoints unless explicitly labelled `USER CHECKPOINT`.
-2. **Whether sync is allowed.** For single-repository skill work, the default is **centralized synchronization** (see below): workers do **not** sync; the orchestrator does one final global-sync + parity pass after review.
-3. **What deliverables must be returned first.** The packet's return report and any named deliverables come back before the worker stops or pauses.
-
-Label a midpoint checkpoint explicitly as `USER CHECKPOINT` only when the user genuinely must act mid-packet (e.g. an approval gate). Otherwise the worker runs the packet to completion and returns once.
-
-The Checkpoint Policy is a required field in the packet template and appears in the delegation record alongside each packet.
-
----
-
-## Centralized Synchronization (multi-agent skill work)
-
-For **multi-agent skill work inside one Workflows repository**, the default synchronization model is **centralized**:
-
-- **Workers edit and validate local masters only.** Each worker edits its owned `Skills/<name>/` files, runs validation locally, and returns its deliverables (diffs, reports, validation output).
-- **Workers never pause merely to ask about sync.** Sync is the orchestrator's concern, not the worker's gate.
-- **The orchestrator performs one final global-sync and parity pass** after all reviews and corrections are in — propagating the reviewed local masters to the global install locations (Codex, Claude, Antigravity, Hermes, zCode) and verifying parity.
-- **Explicit user override wins.** If the user says a worker may sync its own surface, or asks for a different sync model, obey that for the run.
-
-This default keeps one-editor-per-file clean and avoids races where several workers each push to the same global install concurrently. It does not change how non-skill delegations sync; it is the default specifically for skill work in this repository.
-
----
-
-## Provider-Neutral Hermes Routing
-
-Hermes routing is **provider-neutral**. Do not permanently bind Hermes to a specific provider or model, and never downgrade it based on GLM, OpenAI, Codex, or zCode.
-
-Before routing any assignment to Hermes:
-
-1. **Ask which provider/model Hermes currently uses** and **which subscription/quota pool it shares.** Hermes's provider surface changes over time; treat it as dynamic, not fixed.
-2. **Route by capability, trust, and tools** — same routing factors as every other platform. Provider identity is an input to routing, not a label.
-3. **Schedule according to current quota capacity.** If the configured provider is near its quota ceiling, serialize, defer, or reroute rather than overload it.
-4. **Never permanently bind or downgrade Hermes** based on GLM, OpenAI, Codex, or zCode. A run-time pairing is a run-time decision, recorded in the delegation record, not a standing downgrade.
-5. **Pay-as-you-go providers always require explicit approval** — for this run, not inferred from a previous one.
-
-The routing factors and cost gate in `references/routing-and-cost-policy.md` apply unchanged; this section governs **Hermes specifically** because its provider/model surface is dynamic where the other platforms' are relatively fixed.
-
----
-
-## Assignment Packets
-
-Each Mode A packet — and the equivalent Mode B subagent instruction — must include every field below. Use `references/assignment-packet-template.md`.
-
-1. Platform/agent identity
-2. Assigned role
-3. Execution wave and prerequisites
-4. Recommended model, when you have a defensible recommendation
-5. Parent plan/task path
-6. Mini plan/task path, or instructions to create one after investigation
-7. Required reference paths
-8. Goal
-9. Exact scope
-10. Explicit exclusions
-11. Owned files/directories, or read-only surfaces
-12. Dependencies and expected inputs
-13. Deliverables
-14. Constraints and safety rules
-15. Definition of Done
-16. Verification requirements
-17. Handoff format and destination
-18. Stop-and-return conditions
-19. Cost/trust rationale
-20. Checkpoint Policy (where execution stops, whether sync is allowed, what must be returned first)
-21. Return report (reserved prefix and path; mandatory at packet/wave completion)
-
-**Every field is mandatory.** When a field is genuinely inapplicable, retain the line and write `N/A` plus a short reason — never delete it. The Cost/trust rationale field is **never omitted**; when the route needs no defence, write `N/A — routing self-evident`.
-
-A packet must be **self-contained enough that a fresh agent can act** without the user reconstructing your reasoning.
-
----
-
-## Assignment Overview
-
-Mode A shows the overview in chat **and** in the delegation record. Mode B shows it in chat after dispatch.
-
-Fields: Execution wave · Platform · Agent role · Assignment · Recommended model · Actual model · Parent artifact · Mini artifact · Reserved prefix · Return report · Dependency · Status.
-
-- **Mode A** — `Actual model` may initially read `User to select`.
-- **Mode B** — report the actual model when the host exposes it; otherwise `Not exposed by platform`.
-- **Reserved prefix** — the exact lowercase child prefix the orchestrator reserved for this assignment's **mini artifact** in the Plan/Task family (e.g. `1a.)`), or `N/A` when the assignment creates no mini artifact. (The matching **return-report** prefix comes from the Summary family and is shown in the Return report column.)
-- **Return report** — the reserved path ending in `Report.md`, carrying the Summary-family child prefix (e.g. `9a.)`), or `(reserved, created on return)`.
-- **Never guess a model, and never leave a child prefix blank when one was reserved.**
-
-When rendering as a Markdown table, obey the workspace contract's strict pipe-alignment and 80-character cell cap.
-
----
-
-## Supported Platforms and Run-Time Authorization
-
-The maintained platform identities are:
-
-1. Claude Code
-2. Codex
-3. zCode
-4. Hermes
-5. Antigravity
-
-This list is stable enough to maintain here and may be deliberately updated if the user adds or removes a coding-agent platform. **It is not a list of platforms automatically available for every run.**
-
-Mode A must **ask which platforms are currently available** when the user did not specify. Subscription expiration, usage limits, outages, preference, task sensitivity, or cost may exclude any platform.
-
-Decision order:
-
-1. Understand the work.
-2. Confirm the authorized platform set.
-3. Confirm provider/model restrictions and paid-use permission.
-4. Score and route work **only among the authorized platforms**.
-
-Your preference profile cannot expand the user's authorization.
-
-Routing factors, standing policies, and model-recommendation rules live in `references/routing-and-cost-policy.md`. Read it before routing.
-
----
-
-## Delegation Hierarchy
-
-Use only the layers the workload warrants:
-
-- **Orchestrator** — understands the full objective, decomposes, assigns ownership, tracks dependencies, coordinates returns, integrates.
-- **Workstream lead** — owns one substantial domain/file family when that branch is itself complex.
-- **Worker** — completes one bounded research or implementation assignment.
-- **Reviewer** — independently checks results, normally without editing.
-- **Resolver/integrator** — applies confirmed corrections, joins workstreams.
-
-Small work: orchestrator → workers → integrator. Large work may use all five. **Do not add hierarchy merely for appearance.**
-
----
-
-## Serial, Parallel, and Mixed Execution
-
-**Parallel** is safe only when workstreams have no unmet dependency and no overlapping write ownership.
-
-**Serial** is required when Agent B needs Agent A's output, a user checkpoint, a build artifact, a schema decision, or an integration state.
-
-**Mixed is first-class.** Example:
-
-1. Research agent maps the system.
-2. Two implementation agents work on separate owned surfaces in parallel.
-3. Reviewer checks the combined result.
-4. Resolver/integrator applies confirmed findings.
-
-Mode A explains launch order to the user. Mode B activates subagents at the correct time rather than spawning everything immediately.
-
----
-
-## Ownership, Review, and Integration Safety
-
-**One editor per file is mandatory.** Identify overlapping surfaces before dispatch and either assign a single writer or serialize the edits.
-
-Reviewers should normally be read-only. Confirmed findings go to a resolver or the orchestrator.
-
-Before completion, compare returned work against the parent objective, every mini artifact, the shared constraints, and the Definition of Done.
-
-If agents return **conflicting solutions, do not silently pick one.** Explain the conflict, compare evidence and tradeoffs, and resolve it through the user or an explicit integrator decision.
-
-**Dispatch is not completion.** Never mark the parent objective complete merely because assignments were sent.
-
----
-
-## Backlog Reconciliation
-
-When the input is a collection rather than a single objective, reconcile before routing:
-
-1. Inventory items.
-2. Determine which are **Done** or **Not done** using current evidence.
-3. For Not done work, note whether it is **Partly done** or **Completely not done**.
-4. Detect overlap, supersession, dependencies, and shared ownership.
-5. Bundle overlapping unfinished items so the **newer direction is authoritative** and older requirements remain a completeness checklist.
-6. Route only the remaining work.
-
-A prompt backlog is an explicitly supported example. Do not hardcode any workspace's paths or prompt list. The same logic applies to bugs, roadmaps, test failures, migration work, documentation backlogs, and feature requests.
-
----
+A pre-existing artifact is never required to invoke any mode. Buzz Project creates the tracking family when none exists; the other modes never manufacture a parent or record merely to dispatch. Detect actual capabilities, not assumed platform names. A request for cross-platform work uses explicit host handoffs if no direct transport exists; never claim an agent was contacted without delivery evidence.
 
 ## Required Intake
 
-Before dispatch, resolve:
+Infer answers already established in the conversation or artifacts. Resolve objective and done-when; workspace; selected mode; dispatcher, owner and stage agents; selected stages and reasons for omissions; file ownership and dependencies; feedback destination; current state; hard limits; and cold-start read-back anchor. Identify the user-facing final reporter. If an input materially affects authority or scope and cannot be inferred, ask only for that input.
 
-1. Objective, and the **compulsory parent** plan/task.
-2. The **execution workspace** whose `Archive\` tree holds the whole family.
-3. Mode A or Mode B.
-4. Authorized platforms (Mode A), or native delegation capability (Mode B).
-5. Forbidden platforms/providers/models.
-6. Paid API authorization. **Default is no.**
-7. **Hermes provider/model and quota pool** if Hermes is in the authorized set.
-8. Desired or required execution pattern, if the user specified one.
-9. Required durable mini plans/tasks, each with a **reserved child prefix**.
-10. The **session-summary / return-report family** (master `N.)`, reports `Na.)`, `Nb.)`, …).
-11. File/repository ownership boundaries.
-12. User checkpoints and integration authority.
-13. **Synchronization model** for skill work (default: centralized sync; allow override).
-14. Expected final deliverable and Definition of Done.
+An invocation requests the selected chain. The owner names the actual stages in the first handoff. Review always uses `verify-this`; testing applies when the task needs execution evidence. A user saying **full chain** requests build, independent review and test; define an appropriate test (including a paper walkthrough for prose) rather than silently skipping it. Owners may implement themselves, but must not describe their own self-check as independent review.
 
-**Infer safe answers from existing context.** Do not make the user repeat information already in a parent artifact or the current session. Pause only for inputs that materially change routing or authorization — the execution workspace, the platform set, paid-use permission, the Hermes provider/quota, and the parent artifact are always worth pausing for.
+## Buzz Chain
 
----
+1. The invoked agent is the dispatcher. Read the current Roster before routing; technical work goes through its technical owner, and other work through its matching owner. If no seat fits, do it yourself and explain. Do not invent an extra management hop when owner and dispatcher are the same agent.
+2. The owner either builds or delegates. Publish the chosen route, stage agents, stage order, done-when, omissions and ownership in the first baton. The normal full route is builder -> reviewer -> tester -> owner -> dispatcher -> user. Bypass omitted stages directly to the next named recipient.
+3. The builder implements and self-validates, records evidence, releases write ownership, and hands directly to the reviewer (or next selected stage). Name exact paths/worktree, HEAD and file hashes where applicable; never claim a check applies to a different state.
+4. The reviewer loads and runs `verify-this` against the actual contract. On PASS, pass directly to the tester if selected, otherwise to the owner. CHANGES NEEDED returns to the builder. BLOCKED goes to the owner with the missing input; it is not a pass or a failed correction.
+5. The tester runs the specified checks against the reviewed state. If state drift occurs, stop the success handoff and return for affected verification. PASS returns to the owner; failure returns findings to the builder under the correction-loop rule.
+6. The owner integrates and checks the full objective, optionally performing an additional check when evidence warrants it. Report to the dispatcher with a callback mention. The dispatcher reports the result, evidence and unresolved work to the user. If owner and dispatcher coincide, report directly to the user.
 
-## Boundaries
+### Correction loops
 
-Do:
+Carry `failed correction loops: 0/3` and the unresolved findings in every return and baton. An initial CHANGES NEEDED or test failure starts correction attempt 1; it does not yet count as a failed correction loop. One loop is a builder correction followed by the affected review/testing. Increment once when that correction is rejected, including a later test rejection after review passed. Keep the cumulative count across stages and cold starts; do not reset it when reviewer or tester changes. After the third failed correction loop, stop redispatching and escalate to the owner with all findings and evidence. The owner resolves scope or asks the user for a decision; no automatic fourth attempt. BLOCKED and transport failures do not increment this counter. Re-run affected review/testing after fixes; do not bypass a failed gate.
 
-- resolve the **execution workspace** before creating any parent, delegation, mini artifact, or return report
-- resolve and bind a parent plan/task before every **Mode A** delegation
-- reserve the whole family before dispatch using **separate linked anchors** — Plan/Task family `N` + child prefixes, Delegation `N`, Summary family `N` + return-report prefixes — and write each exact reserved prefix into the overview, mini-artifact table, return-report table, and each packet
-- calculate each family's `N` across **its own** combined Live and Historical Subject namespace; never share one number across artifact-type namespaces
-- ask which platforms are authorized for this run
-- write the Mode A record to `Archive\Live\Delegations\<Subject>\` with `_dispatched`
-- calculate `N` across **both** the Live and Historical Subject folders, and assign it once
-- produce packets carrying every required field, `N/A` + reason where inapplicable
-- include an explicit **Checkpoint Policy** in every packet
-- mandate a **return report** (ending in `Report.md`) at packet/wave completion
-- for skill work, default to **centralized synchronization**; let the user override
-- route Hermes in a **provider-neutral** way (ask provider/model + quota, route by capability/trust/tools, schedule by quota)
-- distinguish recommended, user-selected, and programmatically confirmed models
-- assign exactly one writer per file
-- explain launch order and stop conditions
-- reconcile returns against the parent Definition of Done before claiming completion
+### Publication and routing
 
-Do not:
+Every Buzz stage publishes its result using `buzz messages send` in the originating channel and current supplied reply destination. A final answer left only in a harness session is **not reported**. A completed stage mentions the next recipient, with exact display name and explicit pubkey when known; a completion callback mentions its delegator. Use one message when these can be combined. Ordinary progress does not need notification mentions.
 
-- create a **Mode A** delegation with no parent plan/task
-- require a parent, or create a delegation record, for Mode B
-- create any family member before resolving the execution workspace
-- use one shared numeric anchor across the Plan/Task, Delegation, and Summary namespaces — each family has its own anchor
-- leave a child prefix blank or vague ("create a mini plan later") instead of reserving it
-- move or rename a delegation record yourself, or tell the user to, when `finalize-delegation` is unavailable — stop instead
-- reuse an `N` or a child suffix already taken by a completed record in the Historical Subject folder
-- omit the Cost/trust rationale field from a packet
-- omit the Checkpoint Policy from a packet
-- permanently bind or downgrade Hermes based on GLM, OpenAI, Codex, or zCode
-- authorize paid API usage by inference, or treat a prior run's approval as standing
-- copy this workflow into `plan-this`, `task-this`, `finalize-plan`, or `finalize-task`
-- assume delegation means parallel execution
-- assume every supported platform is available
-- hardcode a fast-changing model catalog, or any user's absolute workspace paths
-- give Antigravity high-risk work under the default profile
-- let multiple agents edit the same file concurrently
-- claim cross-platform communication you did not perform
-- mark the parent objective complete because assignments were dispatched
-- finalize the delegation record yourself — that is `finalize-delegation`
+Use the current turn's routing metadata, never a remembered reply ID. Preserve the cold-start anchor separately from the reply destination. Check send success and signed mention recipients; if sending fails, report the actual transport blocker through an available authorized surface and retain the result for retry. Do not claim handoff delivery. No timers, polling loops, or automatic stall detection; report an observed stall to the named owner.
 
----
+## Baton and Feedback Contract
+
+Use `references/baton-template.md`. Its seven fields are Task, Cold start, Resources, Expected state, Done when, Hard limits, Next baton. Carry route/stage, owner/dispatcher, feedback destination, failure count, write ownership and test requirements within those fields. Retain inapplicable fields with an explicit reason.
+
+Cold agents must read from the named topic-start event before acting, fetching missing history when the injected window is insufficient. The anchor persists through every hop. Outside Buzz, use a transcript/message anchor or artifact section instead; if unavailable, provide a self-contained context recap and state that source history is unavailable.
+
+When an artifact is in play, each stage appends its own numbered `### Feedback N - date - agent - stage` entry to its `## Feedback Section`, immediately above `## Agent Change Log`, and appends its own change-log row. Read the last number and allocate the next; never edit another entry or write on another agent's behalf. Serialize feedback writes and explicitly transfer ownership. Use an artifact's owning helper when required. Publish a short pointer and result in Buzz as well.
+
+Without an artifact, publish the same feedback in the Buzz thread or, in Standalone Chain, in the host conversation. Include **Stage**, **Result**, **Evidence**, **Failed correction loops**, and **Next baton**. Verification also includes target and goals/DoD source using `verify-this`'s verdict vocabulary. Evidence names checks and exact state, not only assertions. Never create a file just because feedback is needed.
+
+## Buzz Project
+
+1. Confirm this mode unless explicitly selected already, and pin the execution workspace. Load `plan-this` / `task-this` as appropriate; reuse the parent when it clearly exists, otherwise create it with the established objective and let the user verify it before dispatch. A record always has at least one parent. A plan/task need not have a record.
+2. Reconcile the backlog and divide deliverables into children. Assign one editor per file, dependencies, owners, integration responsibility and serial/parallel/mixed waves. Parallel work requires independent inputs and non-overlapping write ownership; shared feedback or index writes remain serialized.
+3. Reserve the artifact family before dispatch using the numbering rules below. Invoke the owning plan/task/prompt skills for children. Each child identifies its parent, scope, deliverables, constraints, DoD, verification and next recipient. Never replace the parent objective with disconnected child work.
+4. Create one slim record from `references/buzz-project-record-template.md` under `Archive/Live/Delegations/<Subject>/N.) <Topic>_dispatched.md`. Link every parent to it through `**Delegation:**`; the record names every parent and child. Add a missing pointer under Context within authorized scope.
+5. Dispatch a Buzz Chain per child only when its wave prerequisites are evidenced. Use child-specific routes, feedback destinations and failure counters. Each chain's owner returns to the project integrator; this prevents each child from independently declaring the whole project complete. Child owners update their child artifacts; the single integrator owns the record index.
+6. Integrate each returned result against the parent objective. Update only the index's state/evidence cells, append feedback/change-log entries and record authorized scope changes as new dated notes. Preserve original scopes and constraints. Status progresses Planned -> Dispatched -> Returned -> Integrated; Failed/Blocked and explicitly Cancelled are distinct states with evidence. A reply alone is not integration.
+7. After all selected stages and integration finish, call `session-summary` once for the whole project, at its reserved Summary-family master path. Repair the record's summary pointer if the reserved topic changed without changing its prefix. Report to the dispatcher/user. Parent finalization and `finalize-delegation` remain separately invoked lifecycle actions; do not finalize just because execution finished.
+
+### Availability guards
+
+Check each required skill before its stage. If `verify-this`, `session-summary`, or the artifact-owning skill is unavailable, report the missing dependency and next action to the owner rather than silently substituting or claiming completion. For a missing parent-authoring skill, the user may explicitly authorize an inline artifact in its shape; disclose that substitution. There is no manual lifecycle fallback: if `finalize-delegation` is unavailable, leave the record dispatched, name the missing dependency and its local-master README/install route, and ask the user to make it available.
+
+## Artifact Family and Lowercase Child Numbering
+
+All project artifacts belong under the execution workspace's Archive tree. Families are linked by explicit paths, **not a shared number**. Plan, Task, Prompt, Delegation and Summary namespaces allocate their own master anchors. A parent plan's number does not become a Summary number or a Task number merely because they share a project.
+
+- Master or independent artifact: `N.)`. Child: `Na.)`, `Nb.)`; deeper child: `Naa.)`, `Nab.)`. Keep lowercase suffixes and existing nesting relationships. Allocate siblings in the owning skill's alphabetical sequence: a through z, then aa, ab and onward. Never repurpose an occupied prefix at any depth.
+- For each new master, scan that artifact type's own combined Live and Historical Subject namespace and take highest top-level N plus one. Existing parents keep their existing number. Reserve each child prefix centrally, scanning that family's existing and reserved descendants across both locations before dispatch. Independent mini artifacts without a parent retain plain `N.)`.
+- Each child inherits its own family's anchor only. Record exact reserved prefixes and paths in the record and relevant baton, including contingent children marked reserved. For a different artifact type use that type's own namespace and explicit parent pointer; never borrow another type's numeric anchor.
+- Prefixes are permanent through finalization, reopening and Live/Historical moves. Never strip a lowercase suffix, reclaim a gap, or renumber historical artifacts.
+- Reserve one closing master summary from the Summary namespace. New chains do not create per-stage return files. Existing historical child summaries retain their identities and links without migration.
+
+Example: Plan `1.)` with Plan children `1a.)`, `1b.)`; Delegation `3.)` in its own Subject namespace; closing Summary `9.)` in its own Summary namespace. Explicit pointers connect them.
+
+## Delegation Record - Location and Lifecycle
+
+Use `Archive/Live/Delegations/<Subject>/N.) <Topic>_dispatched.md`. Subject folders are unnumbered. The record contains objective, workspace, parent links, reserved child paths, owner, wave/dependencies, status, thread/evidence links, cold-start anchor, closing-summary pointer, completion checks, Feedback Section and Agent Change Log. Keep large details in linked artifacts or thread messages instead of duplicating them.
+
+Only `finalize-delegation` changes `_dispatched` to `_completed` and moves the record to `Archive/Historical/Delegations/<Subject>/`, repairing every parent pointer. Do not do it manually or instruct the user to do so. Plan/task finalizers prompt for delegation closure but do not mutate it. A dispatched record remains an open obligation until explicitly finalized; dispatch, a PASS, or a closing summary alone is not closure.
+
+For existing legacy records, preserve original assignment bodies, all prefix/path identities and historical feedback. New instructions do not require migration or new legacy-format returns. `finalize-delegation` accepts their existing overview as the index and uses actual return/integration evidence. Retired reference files left on disk are archival only; only the two templates named in this skill govern new runs.
+
+## Standalone Chain
+
+Use the same intake, stage selection, direct stage order, failure counter, feedback and integration rules, with host-native transport. Detect whether native subagents exist and can provide an independent reviewer/tester. Pass the contract and baton to each selected agent; collect its result and deliver it to the next stage. Do not imply native agents can message Buzz or each other if the host only supports orchestrator-mediated returns.
+
+If native delegation is unavailable, publish a self-contained next-stage baton in the host conversation for the next agent the user opens. Name the required role, inputs, contract, expected state and next step; explicitly report that delivery/execution awaits that agent. With an artifact, the next agent reads its Feedback Section and latest baton to determine its stage. Without one, the next agent reads the conversation baton and posts its feedback there. If neither history nor an artifact is available, request the missing baton; do not guess completion or silently self-review as independent verification.
+
+For a no-artifact example: builder posts its changed paths, checks and `Next baton: independent reviewer; load verify-this against the done-when above; on PASS send to tester, then return to owner`. Reviewer posts the verdict in the host conversation; the orchestrator dispatches the tester if available, otherwise provides its explicit baton. The owner integrates and reports to the user. No Buzz command, mandatory durable file or automatic external dispatch is required.
+
+## Ownership, Waves and Integration
+
+One editor per file, including feedback destinations. Reviewers/testers edit only their own permitted feedback and completion evidence; implementation findings return to the builder. State acquisition and release of ownership in each baton. Serial work waits for evidenced prerequisites; parallelism is allowed only for independent surfaces. Track the exact state verified and recheck affected evidence after integration changes.
+
+For conflicting solutions, explain the conflict and resolve it through the authorized integrator or user; do not silently choose. Dispatch is not completion. Reconcile the whole objective and every child before reporting success.
+
+## Backlog Reconciliation
+
+Inventory items; classify Done/Not done using current evidence, with Partly done/Completely not done for unfinished work. Detect overlap, supersession, dependencies and shared ownership. Bundle overlapping unfinished items under the newer direction while preserving older requirements as a completeness checklist. Route only remaining work. This applies to bugs, roadmaps, prompts, research and documentation as well as builds.
+
+## Centralized Synchronization
+
+For multi-agent skill work in one repository, workers edit and validate their owned local masters and return evidence without pausing to ask about sync. After reviews and corrections, the orchestrator performs one final global-sync and parity pass **only if the user authorized it**. Otherwise report the verified local result; publication is not a completion gate. An explicit worker-sync authorization overrides this default. Do not race writers on global installs.
 
 ## Agent Provenance For Durable Artifacts
 
@@ -560,7 +124,7 @@ For every in-scope artifact:
 
 - place an `## Agent Provenance` section immediately after the artifact's opening block -- its title, status, and lifecycle lines -- carrying `Content owner`, `Original writing agent`, `Original writing LLM`, `Created`, and `Artifact role`, in that order;
 - record `Original writing LLM` as the model that produced the artifact, kept distinct from the agent family that performed the write; use `Not recorded` when the model is genuinely unknown, and never infer it from the agent label or backfill it later;
-- use a stable truthful agent-family label such as `Codex Agent`, `Claude Agent`, `Antigravity Agent`, `Hermes Agent`, or `zCode Agent`;
+- use the runtime-required named agent sign-off in Buzz; outside Buzz use a stable truthful agent-family label such as `Codex Agent`, `Claude Agent`, `Antigravity Agent`, `Hermes Agent`, or `zCode Agent`;
 - keep the original writing-agent entry immutable;
 - keep an append-only `## Agent Change Log` as the last section, or immediately above any section the artifact already reserves for the last position, rendered as a five-column `Date and Time | Agent | Model | Action | Scope` table with one row per material edit;
 - stamp every change-log row `YYYY-MM-DD-HH:mm:ss` on a 24-hour clock, read from the machine clock and never estimated; leave historical date-only rows exactly as written rather than backfilling them, because a log carrying both shapes is correct and the boundary between them is itself information;
@@ -571,9 +135,9 @@ Keep `Content owner` for now. In Uzo's personal artifacts it normally resolves t
 
 ## Durable Artifact Format Handling
 
-This skill owns delegation routing, numbering, assignment packets, parent/child relationships, return-report content, and lifecycle. When co-invoked with `html-this` or `pdf-this`, preserve that ownership and serialize the requested human-readable delegation records, mini artifacts, handoffs, summaries, and return reports only in the requested format. Pass the format request through to every called artifact-producing skill.
+This skill owns delegation routing, numbering, batons, parent/child relationships, feedback content, and lifecycle. When co-invoked with `html-this` or `pdf-this`, preserve that ownership and serialize the requested human-readable delegation records, mini artifacts, handoffs, and closing summaries only in the requested format. Pass the format request through to every called artifact-producing skill.
 
-Machine-consumed state remains native. Same-stem `.md`, `.html`, and `.pdf` variants are one logical artifact and one reserved prefix. On update, return, or reopen, preflight and update the complete sibling set. This section overrides extension-only examples during a co-invoked run; all family numbering, feedback, freeze, and completion rules remain mandatory.
+Machine-consumed state remains native. Same-stem `.md`, `.html`, and `.pdf` variants are one logical artifact and one reserved prefix. On update, return, or reopen, preflight and update the complete sibling set. This section overrides extension-only examples during a co-invoked run; all family numbering, feedback, and completion rules remain mandatory.
 
 ## Checklist Tick Discipline
 
@@ -635,33 +199,13 @@ If `exact-model-confirmation-gate` is unavailable and no verified stable-session
 
 ## Validation
 
-- confirm the `## Markdown Table Alignment` section and its validation check are present, and that every table this skill wrote is visually pipe-aligned with cells at 80 characters or fewer and ASCII-only glyphs inside cells;
-
-- confirm the `## Checklist Tick Discipline` section is present and its rule text is unmodified;
-- confirm the `## In-Pass And Deferred Real-World Verification` section is present; immediately verifiable items remain blocking and any genuine later-use items are isolated under a non-blocking `## Deferred Real-World Verification` checklist with their trigger and required evidence;
-- confirm the `## No Invented Sync Constraints` section is present, and that a produced artifact contains **no** invented sync constraint in its DEFINITION OF DONE, Verification Checklist, CONSTRAINTS, or FAILURE sections;
-- confirm a newly produced artifact actually carries the Checklist Tick Discipline rule verbatim, since the section can survive in this skill while the template silently loses it;
-- confirm the `## Non-Blocking Wiki And Git Items` section is present with its carve-out, and that a produced artifact contains **no** wiki-sync, push, `stage-commit-push`, or pointer-bump completion criterion;
-
-After a delegation run, confirm and report:
-
-- the **execution workspace** was resolved before any parent/delegation/mini/report was created, and the whole family lives under its `Archive\` tree
-- for Mode A, the parent plan/task path, and that its `Delegation` field names the record
-- for Mode B, that no parent was manufactured and no delegation record was created
-- the delegation record path, that it ends in `_dispatched.md`, sits under `Archive\Live\Delegations\<Subject>\`, and carries an `N.) ` prefix one greater than the highest across **both** the Live and Historical Subject folders
-- the Subject folder is unnumbered
-- **every child prefix was reserved before dispatch** and the exact reserved prefix appears in the assignment overview, the mini-artifact table, the return-report table, and each packet — no blank or vague "create later" placeholders
-- the families use **separate linked anchors**: Plan/Task master `N` (e.g. `1.)`), Delegation master `N` (e.g. `1.)`), and Summary master `N` (e.g. `9.)`) are each calculated from their own combined Live + Historical namespace; the families are connected by explicit path pointers, not a shared number
-- the **session-summary / return-report family** is reserved from the Summary master `N`: master `N.)` (e.g. `9.)`), reports `Na.)`, `Nb.)`, … (e.g. `9a.)`, `9b.)`, …); report filenames end in `Report.md`
-- every packet carries all 21 required fields, with `N/A` + reason where inapplicable, a Cost/trust rationale always present, and a Checkpoint Policy always present
-- every packet's Checkpoint Policy states where execution stops, whether sync is allowed, and what must be returned first
-- the authorized platform set, and that no unauthorized platform received work
-- Hermes routing was provider-neutral: provider/model + quota pool were asked, routing was by capability/trust/tools, scheduling by quota, and Hermes was not permanently bound or downgraded
-- paid API use was either not used or explicitly approved
-- for skill work, the centralized-sync default was used unless the user overrode it
-- no two agents own the same file for writing
-- the assignment overview was shown in chat with pipe-aligned cells ≤80 chars
-- for Mode B, whether the host exposed actual models, or `Not exposed by platform`
-- that dispatch was not reported as completion
-
-When creating or updating this skill itself, validate the folder-style skill with the `quick_validate.py` script that ships with your skill-creator install, running Python in UTF-8 mode (`-X utf8`).
+- Confirm exactly three modes and context-based selection; Buzz Project confirmation, optional starting artifacts and no manufactured parent in simple chains.
+- Confirm the first baton names stages, owner, dispatcher, current routing, cold-start anchor, ownership and next recipient; full chain is honored and omitted stages bypassed explicitly.
+- Confirm every Buzz stage publishes with buzz messages send and verifies delivery; standalone results use host transport and have a usable no-artifact next step.
+- Confirm verify-this is required for review, failure counts persist, and the third failed correction loop escalates instead of redispatching.
+- Confirm artifact feedback and change logs are append-only and serialized; no-artifact feedback includes stage, result, evidence, count and next baton.
+- Confirm project prefixes use separate namespaces, are reserved before dispatch and survive moves; parent/child/record/summary links resolve.
+- Confirm original legacy assignments and identities remain intact; retired references have no authority over new runs.
+- Confirm integration evidence for every child, one project closing summary, no unapproved sync, and no lifecycle mutation outside the finalizer.
+- Confirm the provenance, exact-model, table-alignment and four artifact-integrity sections remain present. Emit Checklist Tick Discipline verbatim into new records beside their completion checks; preserve genuine deferred verification as non-blocking.
+- Run markdown-table-aligner on every table-bearing file written. Validate each touched skill folder with quick_validate.py under python -X utf8, capturing stdout and stderr separately and using exit codes. Paper-run Buzz Chain, Buzz Project and standalone/no-artifact routing before handoff.

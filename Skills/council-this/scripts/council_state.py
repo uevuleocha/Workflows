@@ -1,0 +1,432 @@
+import argparse
+from contextlib import contextmanager
+import json
+import os
+import re
+import sys
+import tempfile
+import time
+from datetime import datetime, timezone
+from pathlib import Path
+
+
+MARKER = "\n## Council State\n\n```json\n"
+NUMBER = re.compile(r"^(\d+)\.\) ")
+START = re.compile(r"^Start: (\S+) \(stamped by council helper\)$")
+
+
+@contextmanager
+def record_lock(path):
+    lock_path = path.with_name(f".{path.name}.lock")
+    lock_path.parent.mkdir(parents=True, exist_ok=True)
+    with lock_path.open("a+b") as handle:
+        handle.seek(0)
+        if os.name == "nt":
+            import msvcrt
+            for attempt in range(100):
+                try:
+                    msvcrt.locking(handle.fileno(), msvcrt.LK_NBLCK, 1)
+                    break
+                except OSError:
+                    if attempt == 99:
+                        raise TimeoutError("Council record lock timed out")
+                    time.sleep(0.05)
+        else:
+            import fcntl
+            fcntl.flock(handle.fileno(), fcntl.LOCK_EX)
+        try:
+            if handle.read(1) == b"":
+                handle.seek(0)
+                handle.write(b"0")
+                handle.flush()
+            yield
+        finally:
+            handle.seek(0)
+            if os.name == "nt":
+                msvcrt.locking(handle.fileno(), msvcrt.LK_UNLCK, 1)
+            else:
+                fcntl.flock(handle.fileno(), fcntl.LOCK_UN)
+
+
+def utc_stamp():
+    return datetime.now(timezone.utc).isoformat(timespec="microseconds").replace("+00:00", "Z")
+
+
+def parse_stamp(value):
+    parsed = datetime.fromisoformat(value.replace("Z", "+00:00"))
+    if parsed.tzinfo is None or parsed.utcoffset().total_seconds() != 0:
+        raise ValueError("UTC timestamp required")
+    return parsed
+
+
+def now():
+    return datetime.now().strftime("%Y-%m-%d-%H:%M:%S")
+
+
+def segment(value):
+    if not value or value in {".", ".."} or re.search(r'[<>:"/\\|?*\x00-\x1f]', value):
+        raise ValueError(f"Unsafe path segment: {value!r}")
+    return value
+
+
+def paths(workspace, subject):
+    root = Path(workspace).resolve()
+    subject = segment(subject)
+    return root / "Archive/Live/Council Records" / subject, root / "Archive/Historical/Council Records" / subject
+
+
+def log(state, args, action, scope):
+    state["change_log"].append([now(), args.agent, args.model, action, scope])
+
+
+def table(headers, rows):
+    limit = min(80, max(16, (115 - 3 * (len(headers) + 1)) // len(headers)))
+    notes = []
+    data = []
+    for row_index, row in enumerate([headers, *rows]):
+        cells = []
+        for column_index, value in enumerate(row):
+            cell = str(value).replace("|", "\\|").replace("\n", " ")
+            if len(cell) > limit:
+                note_id = len(notes) + 1
+                marker = f"-> see note [{note_id}]"
+                prefix = cell[:limit - len(marker) - 1].rstrip()
+                notes.append(f"[{note_id}] Row {row_index}, column {column_index}: {cell}")
+                cell = f"{prefix} {marker}".strip()
+            cells.append(cell)
+        data.append(cells)
+    widths = [max(len(row[index]) for row in data) for index in range(len(headers))]
+    lines = ["| " + " | ".join(cell.ljust(widths[index]) for index, cell in enumerate(data[0])) + " |",
+             "| " + " | ".join("-" * width for width in widths) + " |"]
+    lines.extend("| " + " | ".join(cell.ljust(widths[index]) for index, cell in enumerate(row)) + " |" for row in data[1:])
+    if notes:
+        lines.extend(["", *notes])
+    return "\n".join(lines)
+
+
+def block(label, content):
+    opener = f"<<<COUNCIL:{label}:{len(content.encode('utf-8'))}>>>"
+    if opener in content:
+        raise ValueError("Transcript delimiter collision")
+    return opener + "\n" + content + "\n" + f"<<<END:{label}>>>"
+
+
+def render(state):
+    provenance = state["provenance"]
+    sections = [f"# {state['topic']}", "", f"Status: {state['status'].upper()}.",
+                f"Council lifecycle: {state['lifecycle'][-1]}", "", "## Agent Provenance", "",
+                table(["Field", "Value"], [[key, provenance[key]] for key in ["Content owner", "Original writing agent", "Original writing LLM", "Created", "Artifact role"]]),
+                "", "## Objective", "", state["objective"], "", "## Mode", "", state["mode"],
+                "", "## Thread", "", f"Channel: {state['channel']}", f"Root event: {state['thread']}", f"Anchor event: {state['anchor']}",
+                "", "## Chair", "", f"{state['chair']} ({'seated' if state['chair_seated'] else 'moderating'})",
+                "", "## Seats", "",
+                table(["Seat", "Real agent", "Alias", "Lab", "Model", "Persona"],
+                      [[seat[key] for key in ["seat", "agent", "alias", "lab", "model", "persona"]] for seat in state["seats"]]), ""]
+    if state["mode"] == "Debate":
+        sections.extend(["## Transcript", ""])
+        for index, content in enumerate(state["rounds"], 1):
+            sections.extend([f"### Round {index}", "", block(f"round-{index}", content), ""])
+    else:
+        sections.extend(["## Votes", ""])
+        if state.get("vote_starts"):
+            sections.extend(["## Vote Starts", "", table(["Voter", "Helper UTC start"],
+                            [[agent, stamp] for agent, stamp in sorted(state["vote_starts"].items())]), ""])
+        for vote in state["votes"]:
+            sections.extend([f"### {vote['agent']}", "", block(f"vote-{vote['agent']}", vote["content"]), ""])
+        if state.get("vote_checks"):
+            sections.extend(["## Vote Checks", "", *[f"- {check}" for check in state["vote_checks"]], ""])
+        sections.extend(["## Tally", "", state["tally"] or "Pending.", ""])
+    sections.extend(["## Outcome", "", state["outcome"] or "Pending.", "", "## Open Flags", "", state["flags"] or "None.", "",
+                     "## Lifecycle And Reopen History", "", *[f"- {item}" for item in state["lifecycle"]], "", "## Feedback Section", ""])
+    for index, entry in enumerate(state["feedback"], 1):
+        sections.extend([f"### Feedback {index} — {entry['date']} — {entry['agent']} — {entry['descriptor']}", "", entry["body"], ""])
+    sections.extend(["## Agent Change Log", "", table(["Date and Time", "Agent", "Model", "Action", "Scope"], state["change_log"]), ""])
+    return "\n".join(sections) + MARKER + json.dumps(state, ensure_ascii=False, sort_keys=True, indent=2) + "\n```\n"
+
+
+def read(path):
+    text = path.read_bytes().decode("utf-8")
+    if MARKER not in text:
+        raise ValueError("Council state missing")
+    state = json.loads(text.rsplit(MARKER, 1)[1].split("\n```", 1)[0])
+    if render(state) != text:
+        raise ValueError("Visible record differs from state")
+    return state
+
+
+def write(path, state, exclusive=False):
+    content = render(state).encode("utf-8")
+    path.parent.mkdir(parents=True, exist_ok=True)
+    descriptor, temporary = tempfile.mkstemp(prefix=".council-", dir=path.parent)
+    try:
+        with os.fdopen(descriptor, "wb") as output:
+            output.write(content)
+            output.flush()
+            os.fsync(output.fileno())
+        for attempt in range(6):
+            try:
+                if exclusive:
+                    if path.exists():
+                        raise FileExistsError(f"Council record collision: {path}")
+                    os.rename(temporary, path)
+                else:
+                    os.replace(temporary, path)
+                break
+            except PermissionError:
+                if attempt == 5:
+                    raise
+                time.sleep(0.05 * (attempt + 1))
+    finally:
+        if os.path.exists(temporary):
+            os.unlink(temporary)
+
+
+def create(args):
+    live, historical = paths(args.workspace, args.subject)
+    topic = segment(args.topic)
+    numbers = [int(match.group(1)) for folder in (live, historical) if folder.exists() for path in folder.glob("*.md") if (match := NUMBER.match(path.name))]
+    number = max(numbers, default=0) + 1
+    path = live / f"{number}.) {topic}_convened.md"
+    if path.exists():
+        raise ValueError("Council number collision")
+    state = {"version": 1, "status": "convened", "subject": args.subject, "topic": topic, "number": number,
+             "objective": args.objective, "mode": args.mode, "channel": args.channel, "thread": args.thread, "anchor": args.anchor,
+             "chair": args.chair, "chair_seated": args.chair_seated, "seats": [], "rounds": [], "votes": [], "tally": "", "outcome": "",
+             "flags": "", "feedback": [], "lifecycle": [f"{now()}: convened"], "change_log": [],
+             "provenance": {"Content owner": args.owner, "Original writing agent": args.agent,
+                            "Original writing LLM": args.model, "Created": datetime.now().date().isoformat(),
+                            "Artifact role": "Verbatim Buzz council record"}}
+    log(state, args, "Created", "Council convened")
+    write(path, state, exclusive=True)
+    print(path)
+
+
+def edit(args):
+    path = Path(args.artifact).resolve()
+    with record_lock(path):
+        edit_locked(args, path)
+
+
+def edit_locked(args, path):
+    state = read(path)
+    if state["status"] != "convened":
+        raise ValueError("Record is not convened")
+    command = args.command
+    already_merged = False
+    if command == "start-vote":
+        if state["mode"] != "Poll" or args.voter not in {seat["agent"] for seat in state["seats"]}:
+            raise ValueError("Voter is not a Poll seat")
+        voter = segment(args.voter)
+        if voter in state.setdefault("vote_starts", {}):
+            raise ValueError("Vote already started")
+        vote_root = Path(args.workspace).resolve() / "tmp/Council" / state["subject"] / str(state["number"])
+        vote_root.mkdir(parents=True, exist_ok=True)
+        child = vote_root / f"{voter}.md"
+        stamp = utc_stamp()
+        with child.open("xb") as output:
+            output.write(f"Start: {stamp} (stamped by council helper)\n".encode("utf-8"))
+            output.flush()
+            os.fsync(output.fileno())
+        state["vote_starts"][voter] = stamp
+        log(state, args, "start-vote", f"{voter}: {stamp}")
+        try:
+            write(path, state)
+        except Exception:
+            child.unlink()
+            raise
+        print(child)
+        return
+    if command == "add-seat":
+        if any(seat["agent"] == args.seat_agent for seat in state["seats"]):
+            raise ValueError("Duplicate seat")
+        state["seats"].append({"seat": args.seat, "agent": args.seat_agent, "alias": args.alias or "None",
+                               "lab": args.lab, "model": args.seat_model, "persona": args.persona})
+        scope = args.seat_agent
+    elif command == "append-round":
+        if state["mode"] != "Debate":
+            raise ValueError("Not a Debate")
+        state["rounds"].append(Path(args.source).read_bytes().decode("utf-8"))
+        scope = f"Round {len(state['rounds'])}"
+    elif command == "merge-votes":
+        if state["mode"] != "Poll":
+            raise ValueError("Not a Poll")
+        sources = [Path(source).resolve() for source in args.sources]
+        expected = {seat["agent"] for seat in state["seats"]}
+        if len(sources) != len(expected) or {source.stem for source in sources} != expected:
+            raise ValueError("One child file per voter required")
+        vote_root = Path(args.workspace).resolve() / "tmp/Council" / state["subject"] / str(state["number"])
+        if any(source.parent != vote_root or not source.is_file() for source in sources):
+            raise ValueError("Missing or misplaced child file")
+        snapshots = {source: source.read_bytes() for source in sources}
+        if state.get("vote_starts"):
+            if set(state["vote_starts"]) != expected:
+                raise ValueError("Every voter must run start-vote")
+            if not args.first_marker_event or not re.fullmatch(r"[0-9a-fA-F]{64}", args.first_marker_event):
+                raise ValueError("Verified 64-character Buzz marker event ID required")
+            if not args.first_marker:
+                raise ValueError("Verified first Buzz marker UTC timestamp required")
+            marker = parse_stamp(args.first_marker)
+            checks = []
+            findings = []
+            for source in sources:
+                content = snapshots[source].decode("utf-8")
+                first = content.splitlines()[0] if content else ""
+                match = START.fullmatch(first)
+                expected_stamp = state["vote_starts"][source.stem]
+                if not match or match.group(1) != expected_stamp:
+                    verdict = "flagged: missing or mismatched Start line"
+                elif parse_stamp(expected_stamp) >= marker:
+                    verdict = "flagged: helper start was not before first filed marker"
+                else:
+                    verdict = "blind-proven by helper stamp and chair-verified marker"
+                checks.append(f"{source.stem}: {verdict}; helper start {expected_stamp}; first marker {args.first_marker_event} at {args.first_marker}")
+                if verdict.startswith("flagged"):
+                    findings.append(checks[-1])
+            state["vote_checks"] = checks
+            if findings:
+                prior = state["flags"].strip()
+                state["flags"] = "\n".join(([prior] if prior and prior != "None." else []) + findings)
+        if state["votes"]:
+            existing = {vote["agent"]: vote["content"].encode("utf-8") for vote in state["votes"]}
+            if existing != {source.stem: snapshots[source] for source in sources}:
+                raise ValueError("Existing merged votes differ; child files retained")
+            already_merged = True
+        else:
+            state["votes"] = [{"agent": source.stem, "content": snapshots[source].decode("utf-8")} for source in sources]
+        scope = f"{len(sources)} votes"
+    elif command == "tally":
+        if state["mode"] != "Poll" or len(state["votes"]) != len(state["seats"]):
+            raise ValueError("Poll is incomplete")
+        options = [part.strip() for part in args.options.split("|")]
+        if len(options) < 2 or len(set(options)) != len(options):
+            raise ValueError("Distinct options required")
+        scores = {option: 0 for option in options}
+        for vote in state["votes"]:
+            content = vote["content"].strip()
+            responses = [line.removeprefix("Vote:").strip() for line in content.splitlines() if line.startswith("Vote:")]
+            if content.startswith("Start:") and len(responses) != 1:
+                raise ValueError(f"Exactly one Vote line required: {vote['agent']}")
+            response = responses[0] if responses else content
+            if args.method == "majority":
+                if response not in scores:
+                    raise ValueError(f"Invalid vote: {vote['agent']}")
+                scores[response] += 1
+            else:
+                ranking = [part.strip() for part in response.split(">")]
+                if len(ranking) != len(options) or set(ranking) != set(options):
+                    raise ValueError(f"Invalid ranking: {vote['agent']}")
+                for index, option in enumerate(ranking):
+                    scores[option] += len(options) - index - 1
+        total = len(state["votes"])
+        state["tally"] = "; ".join(f"{option}: {scores[option]}/{total} ({scores[option] * 100 / total:.1f}%)" if args.method == "majority" else f"{option}: {scores[option]} Borda points" for option in options)
+        scope = args.method
+    elif command in {"feedback", "set-outcome", "set-flags"}:
+        content = Path(args.source).read_bytes().decode("utf-8")
+        if command == "feedback":
+            state["feedback"].append({"date": datetime.now().date().isoformat(), "agent": args.agent, "descriptor": args.descriptor, "body": content})
+        else:
+            state["outcome" if command == "set-outcome" else "flags"] = content
+        scope = command
+    else:
+        raise ValueError("Unknown edit command")
+    if not already_merged:
+        log(state, args, command, scope)
+        write(path, state)
+    if command == "merge-votes":
+        verified = read(path)
+        for source in sources:
+            vote = next(vote["content"] for vote in verified["votes"] if vote["agent"] == source.stem)
+            if vote.encode("utf-8") != snapshots[source] or source.read_bytes() != snapshots[source]:
+                raise ValueError("Vote mismatch; all child files retained")
+        for source in sources:
+            source.unlink()
+    print(path)
+
+
+def lifecycle(args):
+    path = Path(args.artifact).resolve()
+    state = read(path)
+    live, historical = paths(args.workspace, state["subject"])
+    is_adjourn = args.command == "adjourn"
+    source = live if is_adjourn else historical
+    destination = historical if is_adjourn else live
+    old_suffix = "_convened.md" if is_adjourn else "_adjourned.md"
+    new_suffix = "_adjourned.md" if is_adjourn else "_convened.md"
+    if path.parent != source or not path.name.endswith(old_suffix) or state["status"] != ("convened" if is_adjourn else "adjourned"):
+        raise ValueError("Lifecycle source mismatch")
+    target = destination / path.name.replace(old_suffix, new_suffix)
+    if target.exists():
+        raise ValueError("Destination collision")
+    if is_adjourn:
+        vote_root = Path(args.workspace).resolve() / "tmp/Council" / state["subject"] / str(state["number"])
+        if not state["outcome"].strip() or state["flags"].strip() not in {"", "None."}:
+            raise ValueError("Outcome or open flags block adjournment")
+        if state["mode"] == "Poll" and (not state["tally"].strip() or len(state["votes"]) != len(state["seats"]) or
+                                        (vote_root.exists() and any(vote_root.iterdir()))):
+            raise ValueError("Missing tally, votes or remaining children block adjournment")
+        if state["mode"] == "Debate" and not state["rounds"]:
+            raise ValueError("No Debate rounds recorded")
+    state["status"] = "adjourned" if is_adjourn else "convened"
+    state["lifecycle"].append(f"{now()}: {args.command} — {args.reason}")
+    log(state, args, args.command, args.reason)
+    write(path, state)
+    destination.mkdir(parents=True, exist_ok=True)
+    os.rename(path, target)
+    print(target)
+
+
+def build_parser():
+    parser = argparse.ArgumentParser()
+    commands = parser.add_subparsers(dest="command", required=True)
+    for name in ["create", "add-seat", "append-round", "start-vote", "merge-votes", "tally", "feedback", "set-outcome", "set-flags", "adjourn", "reopen"]:
+        command = commands.add_parser(name)
+        command.add_argument("--agent", required=True)
+        command.add_argument("--model", required=True)
+        if name != "create":
+            command.add_argument("--artifact", required=True)
+        if name in {"create", "start-vote", "merge-votes", "adjourn", "reopen"}:
+            command.add_argument("--workspace", required=True)
+        if name == "create":
+            for field in ["subject", "topic", "objective", "channel", "thread", "anchor", "chair", "owner"]:
+                command.add_argument(f"--{field}", required=True)
+            command.add_argument("--mode", choices=["Debate", "Poll"], required=True)
+            command.add_argument("--chair-seated", action="store_true")
+        elif name == "add-seat":
+            for field in ["seat", "seat-agent", "lab", "seat-model", "persona"]:
+                command.add_argument(f"--{field}", required=True)
+            command.add_argument("--alias", default="")
+        elif name in {"append-round", "feedback", "set-outcome", "set-flags"}:
+            command.add_argument("--source", required=True)
+            if name == "feedback":
+                command.add_argument("--descriptor", required=True)
+        elif name == "start-vote":
+            command.add_argument("--voter", required=True)
+        elif name == "merge-votes":
+            command.add_argument("--sources", nargs="+", required=True)
+            command.add_argument("--first-marker")
+            command.add_argument("--first-marker-event")
+        elif name == "tally":
+            command.add_argument("--method", choices=["majority", "borda"], required=True)
+            command.add_argument("--options", required=True)
+        else:
+            command.add_argument("--reason", required=True)
+    return parser
+
+
+def main():
+    args = build_parser().parse_args()
+    try:
+        if args.command == "create":
+            create(args)
+        elif args.command in {"adjourn", "reopen"}:
+            lifecycle(args)
+        else:
+            edit(args)
+    except (OSError, ValueError, KeyError, UnicodeError) as error:
+        print(f"Council error: {error}", file=sys.stderr)
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

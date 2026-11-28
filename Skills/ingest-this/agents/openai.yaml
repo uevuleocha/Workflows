@@ -1,0 +1,4 @@
+interface:
+  display_name: "Ingest This"
+  short_description: "Batch-ingest long threads, folders, or transcripts into resumable stamps, batches, and plain-language Run Reports."
+  default_prompt: "Use $ingest-this to plan batches, read the source end to end, save batch checkpoints, update 0.) Run Stamp.md after each save, and write the plain-language Run Report."

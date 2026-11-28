@@ -52,7 +52,12 @@ def is_exact_identity(value: Optional[str]) -> bool:
         return False
     if lowered.endswith(" agent"):
         return False
-    return any(char.isdigit() for char in candidate) and len(candidate.split()) >= 2
+    if not any(char.isdigit() for char in candidate):
+        return False
+    if " " not in candidate:
+        # A runtime slug such as `gpt-6-sol` or `claude-opus-5-5` needs family, version and variant.
+        return "[" not in candidate and len(candidate.split("-")) >= 3
+    return len(candidate.split()) >= 2
 
 
 def _ready(fingerprint: SessionFingerprint, model: str, source: str) -> Decision:

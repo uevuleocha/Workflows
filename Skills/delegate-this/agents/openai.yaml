@@ -1,7 +1,7 @@
 interface:
   display_name: "Delegate This"
-  short_description: "Route work across agents and platforms"
-  default_prompt: "Use $delegate-this to divide a substantial objective across multiple agents. It resolves an execution workspace, then creates the whole delegation artifact family (parent, delegation, mini artifacts, session-summary/return-report family) inside it using lowercase child numbering (N.), Na.), Nb.) ...). Mode A writes a durable cross-platform delegation record with one self-contained packet per authorized platform, reserves every child prefix before dispatch, mandates a return report per assignment, gives every packet a Checkpoint Policy, routes Hermes in a provider-neutral way, and defaults multi-agent skill work to centralized synchronization. Mode B coordinates native subagents directly: it is parent-optional and creates no durable delegation record merely for dispatch."
+  short_description: "Run Buzz or standalone work through its chain"
+  default_prompt: "Use $delegate-this to run this work through owner-selected stages. Honor an explicit chain, project, or standalone choice; otherwise default to Buzz Chain in Buzz and Standalone Chain elsewhere, suggesting and confirming Buzz Project for larger work. Pass direct batons with a cold-start anchor, run verify-this at review, test when selected, publish every Buzz result, and escalate after three failed correction loops. Use artifact feedback when available and conversation feedback otherwise. Buzz Project preserves separate family anchors and one slim delegation record."
 
 policy:
   allow_implicit_invocation: true

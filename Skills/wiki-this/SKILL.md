@@ -74,7 +74,7 @@ After explicit source roots are known, derive and execute a compact design witho
 - context-appropriate page types, folders, and page formats;
 - a light-history location and page format for `wiki-sync`'s automatic historical treatment;
 - the structural `wiki/unresolved-verification.md` page and its forward-only rules;
-- the `wiki/coverage-contract.json` path and version-1 coverage meanings;
+- the `wiki/coverage-contract.json` path and version-1 coverage meanings, including the exclusion of `Archive/Historical/Evidence/Wiki Syncs/` (`"Historical/Evidence/Wiki Syncs/**"` when `Archive` is a declared source root) and the durable baseline contract at `Archive/Historical/Evidence/Wiki Syncs/1.) current-baseline.json`;
 - the `wiki/` tree containing `wiki-schema.md`, `coverage-contract.json`, `unresolved-verification.md`, `index.md`, and `log.md`;
 - exact pointer lines added to root `CLAUDE.md` and `AGENTS.md` when those files exist;
 - track/ignore behavior derived from wiki-follows-sources; and
@@ -100,8 +100,8 @@ Use the Hub schema only as an adaptable example of a complete rulebook. The curr
 The schema is the single source of truth for:
 
 - declared source roots;
-- read-only role rules;
-- workspace scoping and nested-workspace exclusions;
+- read-only role rules, including the narrow authorization for `wiki-sync` to stage and atomically replace the workspace's single comparison baseline at `Archive/Historical/Evidence/Wiki Syncs/1.) current-baseline.json` after verified `workspace-full` completion;
+- workspace scoping, nested-workspace exclusions, and the explicit exclusion of `Archive/Historical/Evidence/Wiki Syncs/` from source discovery, coverage enumeration, ingestion, and source-immutability checks;
 - taxonomy, folder mapping, naming, page formats, and citation rules;
 - the history location and light-history page format that `wiki-sync`'s mandatory mine-and-fold plus light-history default requires. Derive one from the current workspace's taxonomy and report it afterward; do not copy a folder name from another workspace;
 - index and log conventions;

@@ -332,9 +332,9 @@ For reopened tasks, add or update:
 
 Every task carries a `**Delegation:**` line under `## Context`. It defaults to `N/A` and is a pointer, nothing more.
 
-If this task's work was divided among multiple agents, the `delegate-this` skill fills it with the delegation record's path. `finalize-task` reads it at closure and prompts the user to close the delegation too. That is the field's entire purpose.
+If this task belongs to a Buzz Project with a delegation record, the `delegate-this` skill fills it with the delegation record's path. `finalize-task` reads it at closure and prompts the user to close the delegation too. That is the field's entire purpose.
 
-Do not populate this field yourself. Do not reason about delegation, routing, platforms, or assignment packets in this skill — that logic lives in `delegate-this`, and this skill has no dependency on it. A task with `**Delegation:** N/A`, or a task predating this field, is complete and correct.
+Do not populate this field yourself. Do not reason about delegation routing, stage handoffs, or agent transport in this skill — that logic lives in `delegate-this`, and this skill has no dependency on it. A task with `**Delegation:** N/A`, or a task predating this field, is complete and correct.
 
 ## Child Numbering (Outside Delegation)
 

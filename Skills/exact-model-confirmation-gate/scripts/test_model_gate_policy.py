@@ -4,7 +4,8 @@ from __future__ import annotations
 
 import unittest
 
-from model_gate_policy import GateCache, SessionFingerprint, append_only, resolve
+from buzz_log_model import interpret, newest_start_model
+from model_gate_policy import GateCache, SessionFingerprint, append_only, is_exact_identity, resolve
 
 
 class ModelGatePolicyTests(unittest.TestCase):
@@ -67,6 +68,41 @@ class ModelGatePolicyTests(unittest.TestCase):
     def test_unattended_unresolvable_fallback(self) -> None:
         decision = resolve(fingerprint=self.session, interactive=False)
         self.assertEqual((decision.status, decision.model), ("fallback", "Not recorded"))
+
+    def test_buzz_runtime_slug_is_exact_but_effort_and_family_are_not(self) -> None:
+        for slug in ("gpt-6-sol", "claude-opus-5-5", "gemini-3.7-flash"):
+            with self.subTest(slug=slug):
+                self.assertTrue(is_exact_identity(slug))
+        for label in ("gpt-5.6", "gpt-6-sol[high]", "(agent default)", "sol"):
+            with self.subTest(label=label):
+                self.assertFalse(is_exact_identity(label))
+
+    def test_buzz_log_lookup_reads_only_newest_own_start_line(self) -> None:
+        me, other = "a" * 64, "b" * 64
+        lines = [
+            f"\x1b[2mT1\x1b[0m INFO buzz_acp: buzz-acp starting: relay=wss://r.example pubkey={me} model=gpt-5.6-sol[medium] agents=3",
+            f"T2 INFO buzz_acp: buzz-acp starting: relay=wss://other.example pubkey={me} model=gpt-9-x agents=3",
+            f"T3 INFO buzz_acp: buzz-acp starting: relay=wss://r.example pubkey={other} model=gpt-9-y agents=3",
+            f"T4 INFO buzz_acp: buzz-acp starting: relay=wss://r.example pubkey={me} model=gpt-6-sol[high] agents=3",
+            "T5 INFO buzz_acp: agent_pool_ready agents=3",
+        ]
+        result = interpret(newest_start_model(lines, me, "wss://r.example"))
+        self.assertEqual(result, {"status": "ok", "model": "gpt-6-sol", "effort": "high"})
+        decision = resolve(
+            fingerprint=self.session,
+            lookup_model=result["model"],
+            lookup_unavoidable=True,
+            lookup_protected=True,
+            lookup_current_session=True,
+        )
+        self.assertEqual((decision.model, decision.source), ("gpt-6-sol", "protected current-session lookup"))
+
+    def test_buzz_log_default_or_missing_model_still_asks(self) -> None:
+        me = "a" * 64
+        default_line = [f"T1 buzz-acp starting: relay=wss://r.example pubkey={me} model=(agent default) agents=3"]
+        self.assertEqual(interpret(newest_start_model(default_line, me, None))["status"], "default")
+        self.assertEqual(interpret(newest_start_model([], me, None))["status"], "missing")
+        self.assertEqual(resolve(fingerprint=self.session).status, "ask_user")
 
     def test_history_is_append_only(self) -> None:
         history = ("historical row",)

@@ -1,0 +1,7 @@
+interface:
+  display_name: "Benchmark This"
+  short_description: "Benchmark Buzz models and effort levels"
+  default_prompt: "Use $benchmark-this to compare my active Buzz model and effort lineup and any candidates against Artificial Analysis, save the dated benchmark package, and summarize the results in chat."
+
+policy:
+  allow_implicit_invocation: true

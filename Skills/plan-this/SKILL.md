@@ -330,9 +330,9 @@ Use the richer table style from existing polished finalized plans as the preferr
 
 Every plan carries a `**Delegation:**` line under `## Context`. It defaults to `N/A` and is a pointer, nothing more.
 
-If this plan's work was divided among multiple agents, the `delegate-this` skill fills it with the delegation record's path. `finalize-plan` reads it at closure and prompts the user to close the delegation too. That is the field's entire purpose.
+If this plan belongs to a Buzz Project with a delegation record, the `delegate-this` skill fills it with the delegation record's path. `finalize-plan` reads it at closure and prompts the user to close the delegation too. That is the field's entire purpose.
 
-Do not populate this field yourself. Do not reason about delegation, routing, platforms, or assignment packets in this skill — that logic lives in `delegate-this`, and this skill has no dependency on it. A plan with `**Delegation:** N/A`, or a plan predating this field, is complete and correct.
+Do not populate this field yourself. Do not reason about delegation routing, stage handoffs, or agent transport in this skill — that logic lives in `delegate-this`, and this skill has no dependency on it. A plan with `**Delegation:** N/A`, or a plan predating this field, is complete and correct.
 
 ### Child Numbering (Outside Delegation)
 

@@ -395,41 +395,11 @@ If the user asks for "EVERY SINGLE THING", interpret that as:
 - Include all unresolved items
 - Do not include irrelevant filler or generic chat
 
-## Delegated Return Reports (Session-Summary Family)
+## Buzz Project Closing Summary and Legacy Reports
 
-A **delegated return report** is a session-summary family member that a returning agent writes when its delegation assignment completes. It is reserved and mandated by `delegate-this`, but its **shape** lives here because it is a session summary.
+`delegate-this` Buzz Project reserves one closing project summary in the Summary Subject namespace, independently of Plan/Task and Delegation anchors. Use this skill's normal summary structure and automatic Buzz continuity mode, record each material contribution and integration result, and link the parent and delegation record. Honor the exact reserved prefix; never borrow another family's number.
 
-A return report:
-
-- uses **session-summary structure** — the 🎭 ACTS narrative, metadata header, Definition of Done ACT, and final-state block — exactly as a normal summary;
-- carries a **lowercase child prefix** (`Na.)`, `Nb.)`, …) from the **Summary family** master `N` (the Summary Subject namespace), reserved by the orchestrator. The orchestrator/master summary is `N.)`; return reports inherit that Summary master number (e.g. `9.)` → reports `9a.)`, `9b.)`, …);
-- has a filename that **ends in `Report.md`** (for example, `9a.) claude_packet1_wave1_Report.md`);
-- lives under `<project root>\Archive\Historical\Summaries\<Subject>\`, beside the orchestrator/master summary;
-- adds one delegation-specific section: an **append-only `## Delegation Ledger`**, placed after the session-summary body (after the `## Next Session Pickup` block).
-
-**Separate namespace anchor.** The Summary family's master `N` comes from the Summary Subject namespace only — it is independent of the delegation's Plan/Task number and of the Delegation record's own number. The families are connected by explicit path pointers, not a shared number; do not expect the Summary master `N` to match the Plan or Delegation `N`.
-
-### Delegation Ledger rules
-
-The `## Delegation Ledger` section is append-only:
-
-- **Existing report content is immutable.** Never rewrite a returned deliverable, ACT, or earlier line of the report.
-- **Earlier feedback entries are immutable.** Once written, a feedback line is never edited or deleted — corrections are added as new lines.
-- **Feedback is appendable only while the delegation is active.** The orchestrator (and, when relevant, the returning worker) may append feedback lines while the delegation is `_dispatched`.
-- **The entire report freezes when `finalize-delegation` closes the delegation.** After the record becomes `_completed`, no further feedback may be appended — the report is a closed historical artifact.
-
-Example:
-
-```markdown
-## Delegation Ledger
-
-- [2026-07-11] Orchestrator: deliverable matched DoD; one nit — rename helper.
-- [2026-07-11] Worker: helper renamed; re-validated, clean.
-```
-
-### Thin dependency
-
-This skill owns the **report/feedback shape** only. It does **not** know about delegation routing, packets, or lifecycle moves — that is `delegate-this` (reserve + mandate) and `finalize-delegation` (freeze on close). When asked to write a return report, use the reserved prefix supplied by the orchestrator, use session-summary structure, append `## Feedback`, and stop there.
+New chains do not mandate per-stage `Report.md` files or a Delegation Ledger. Stage feedback goes in the work artifact or conversation. Existing historical return reports, lowercase child prefixes, paths and append-only ledgers remain unchanged; do not migrate, renumber or reopen them. Any freeze already recorded on a completed legacy family is preserved. `finalize-delegation` now closes the index and repairs parent pointers without imposing a new summary-family freeze.
 
 ## Deterministic Markdown Table Aligner Integration
 

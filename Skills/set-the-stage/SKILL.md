@@ -74,27 +74,27 @@ Do not silently expand the original goal, prescribe optional polish as mandatory
 
 ## Output
 
-Create exactly one section for each resolved subject. One subject gets one section; several subjects get one section each. Every section must emit all six fields below — never omit a field. Field order is fixed as shown and the labels are verbatim; do not paraphrase, rename, or restructure them. When a field has no content, write the placeholder instead of dropping the line: `None identified` for **Dependencies:**, **Verification still needed:**, **Blockers or unknowns:**, and **Best next move:**; `Nothing substantive remains for this subject.` for **What is left:**. Use this compact shape:
+Create exactly one section for each resolved subject. One subject gets one section; several subjects get one section each. Number subject headings `N.)` from 1 in appearance order, increasing by one per subject; a single-subject briefing still uses `## 1.) [Subject]`. Every section must emit all six fields below — never omit a field. Field order is fixed as shown, with letters A.) through F.) restarting at A.) in every section, and the labels are verbatim; do not paraphrase, rename, or restructure them. When a field has no content, write the placeholder instead of dropping the line: `None identified` for **C.) Dependencies:**, **D.) Verification still needed:**, **E.) Blockers or unknowns:**, and **F.) Best next move:**; `Nothing substantive remains for this subject.` for **B.) What is left:**. Keep items under **B.) What is left:** in plain `1.` / `2.` list form, and keep items under **D.) Verification still needed:** as bullets. Use this compact shape:
 
 ```markdown
-## [Subject]
+## N.) [Subject]
 
-**Current position:** [brief evidence-based status]
+**A.) Current position:** [brief evidence-based status]
 
-**What is left:**
+**B.) What is left:**
 
 1. [remaining action, decision, or dependency]
 2. [next remaining item]
 
-**Dependencies:** [state each blocking relationship in words, or `None identified`]
+**C.) Dependencies:** [state each blocking relationship in words, or `None identified`]
 
-**Verification still needed:**
+**D.) Verification still needed:**
 
 - [unproven check or acceptance evidence]
 
-**Blockers or unknowns:** [items, or `None identified`]
+**E.) Blockers or unknowns:** [items, or `None identified`]
 
-**Best next move:** [single most direct next action]
+**F.) Best next move:** [single most direct next action]
 ```
 
 When nothing remains, replace the numbered list with:
@@ -103,7 +103,7 @@ When nothing remains, replace the numbered list with:
 Nothing substantive remains for this subject.
 ```
 
-Lead with the useful status, keep the wording concrete, and order remaining items by dependency and practical execution sequence. Ordering supports the briefing but does not replace the explicit **Dependencies:** field. Do not add an aggregate summary that merely repeats the subject sections.
+Lead with the useful status, keep the wording concrete, and order remaining items by dependency and practical execution sequence. Ordering supports the briefing but does not replace the explicit **C.) Dependencies:** field. Do not add an aggregate summary that merely repeats the subject sections.
 
 ## Durable Artifact Boundary
 
@@ -144,7 +144,9 @@ When creating or updating this skill:
 - confirm a multi-subject request produces one section per subject;
 - confirm chat-only context works without a durable artifact;
 - confirm a blocked item explicitly states in words which item or condition blocks it instead of relying on list order;
-- confirm every subject section emits all six fields in the fixed order with verbatim labels, using `None identified` or `Nothing substantive remains for this subject.` as placeholders instead of omitting any field;
+- confirm subject headings are numbered `N.)` from 1 in sequence, including single-subject output;
+- confirm items under **B.) What is left:** keep plain `1.` / `2.` list form and items under **D.) Verification still needed:** remain bullets;
+- confirm every subject section emits all six fields in the fixed order with verbatim labels **A.) Current position:**, **B.) What is left:**, **C.) Dependencies:**, **D.) Verification still needed:**, **E.) Blockers or unknowns:**, and **F.) Best next move:**, restarting at A.) in every section, using `None identified` or `Nothing substantive remains for this subject.` as placeholders instead of omitting any field;
 - confirm items awaiting the user's decision or input are phrased explicitly as such;
 - confirm an authoritative artifact-backed subject is briefed only after its subject section has been read in full, without widening into unrelated sections or broad repository searching; and
 - confirm artifact-backed context remains read-only and creates no linkage.

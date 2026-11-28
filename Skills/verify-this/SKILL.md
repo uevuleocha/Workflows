@@ -1,6 +1,6 @@
 ---
 name: verify-this
-description: "Confirm that work done by an implementation agent actually met its goals and definitions of done — read the contract, diff the implementation, and write a new feedback subsection into the durable artifact so the orchestrator is never blocked waiting. Use when the user explicitly invokes /verify-this, use verify-this, asks to verify the work, asks to check that goals/DoD were met, asks to confirm an implementation agent did the work well, or hands the orchestrator back to verify a prompt/plan/task that another agent implemented. Anti-over-sabi by design — report unmet goals and blatant defects, never hunt edge cases or nitpick."
+description: "Confirm that work done by an implementation agent actually met its goals and definitions of done — read the contract, diff the implementation, and write a new feedback subsection into the durable artifact so the orchestrator is never blocked waiting. Use when the user explicitly invokes /verify-this, use verify-this, asks to verify the work, asks to check that goals/DoD were met, asks to confirm an implementation agent did the work well, or hands the orchestrator back to verify a prompt/plan/task that another agent implemented. Anti-over-sabi by design — report unmet goals and blatant defects, never hunt edge cases or nitpick. Only an explicit verify-this deep request adds independent reviewer and resolver passes with proposed corrections, never applying fixes."
 ---
 
 # Verify This
@@ -13,7 +13,7 @@ The defining property of this skill is its **anti-over-sabi discipline** (see be
 
 "Over-sabi" is Nigerian slang for doing more than was asked — over-engineering, manufacturing edge cases, inventing hypothetical failure modes, or grading style. Agents tend to drift into this when told to "verify" because finding issues *looks* diligent. **It is not diligence here. It is scope creep.**
 
-This skill is governed by the opposite discipline:
+The following anti-over-sabi discipline governs the **default level only**. The opt-in Deep level below first runs this default check, then deliberately reviews edge cases, security, and complexity. A plain invocation never activates Deep.
 
 - **Verify against the stated goals, DoD, and contract only.** If the work met the goals and Definitions of Done, it **passes**. Do not invent additional criteria.
 - **Report only three things as findings:**
@@ -24,7 +24,7 @@ This skill is governed by the opposite discipline:
 - **When in doubt, do not report it as a finding.** Note genuine uncertainty plainly (e.g. "I could not confirm X because Y"), but do not escalate it to a defect.
 - **Diligence is welcome; scope expansion is not.** Checking whether the implementation actually works as the goals describe is diligence. Searching for problems the goals never asked about is scope expansion. The line is the contract.
 
-This frame is the reason this skill exists separately from `inspect` (which audits) and `subagent-verification-loops` (which runs a heavy independent review). Keep it pure.
+This default frame is the reason this skill stays distinct from `inspect` (which audits). Keep the default pure.
 
 ## Project Contract
 
@@ -46,21 +46,23 @@ Treat these as direct invocation and begin the verification workflow:
 - `check that [implementation] met [contract/DoD/North Star]`
 - clear equivalents asking to confirm that implemented work met its goals
 
+Run the **Deep level only on an explicit request**: `/verify-this deep`, `verify-this deep`, "deep verify", or "verify this deeply". A `delegate-this` review stage uses Deep only when the first handoff names it. Otherwise use the default level, even when the work is complex.
+
 ## Relationship To Sibling Skills
 
-| Skill                         | Posture               | Weight        | When                            |
-| ----------------------------- | --------------------- | ------------- | ------------------------------- |
-| `verify-this` (this skill)    | Confirm goals/DoD     | Light, 1 pass | "Did Agent B do what we asked?" |
-| `inspect`                     | Read-only audit       | Light, 1 pass | "Audit target for defects"      |
-| `subagent-verification-loops` | Indep. review+resolve | Heavy, 1-2 rd | "Deep indep. review + fixes"    |
+| Skill                 | Posture               | Weight        | When                            |
+| --------------------- | --------------------- | ------------- | ------------------------------- |
+| `verify-this` default | Confirm goals/DoD     | Light, 1 pass | "Did Agent B do what we asked?" |
+| `verify-this` Deep    | Indep. review+resolve | Heavy, 1-2 rd | "Deep review + proposed fixes"  |
+| `inspect`             | Read-only audit       | Light, 1 pass | "Audit target for defects"      |
 
 Full posture and when text:
 
-- `verify-this`: confirm goals/DoD met; anti-over-sabi; writes feedback by default. When: "Did the implementation agent actually do what we asked?"
+- `verify-this` default: confirm goals/DoD met; anti-over-sabi; writes feedback by default. When: "Did the implementation agent actually do what we asked?"
+- `verify-this` Deep: run the default check and an independent issue review with proposed corrections. When: "I want an independent deep review."
 - `inspect`: read-only; Mode B audits for issues/quality. When: "Read/understand/audit this target for defects."
-- `subagent-verification-loops`: independent reviewer+resolver, issue-finding. When: "I want a genuinely independent deep review with proposed corrections."
 
-This skill does **not** require `inspect` or `subagent-verification-loops` to be loaded. They are complementary, not coupled. If the user wants a deeper audit, point them to `inspect` Mode B; if they want independent multi-agent review with proposed fixes, point them to `subagent-verification-loops`.
+This skill does **not** require `inspect` to be loaded. Use Deep for independent multi-agent review with proposed fixes; use `inspect` Mode B for a general read-only audit.
 
 ## Required Inputs
 
@@ -76,6 +78,14 @@ Identify, in order of precedence:
 4. **Context** — any plan, task, prompt, or conversation framing needed to understand the implementation intent.
 
 Ask only for what is genuinely missing. If the target and contract are already clear from context, do not interrogate the user.
+
+## No-Artifact Conversation Path
+
+When no durable artifact is in play, use the explicit done-when or contract in the handoff/thread as the goals source. Do not require a file or pause merely to choose a writeback destination. Run workflow steps 1-3 against that source, then replace the artifact-writeback and notification steps with one published feedback message. For an explicit Deep request, also run the Deep procedure before publishing its result using the Deep conversation form below. The artifact workflow below otherwise remains unchanged and applies whenever an artifact is in play; an explicitly requested but missing artifact is BLOCKED, not permission to bypass it.
+
+Publish **Verification target**, **Goals/DoD source** (message/event or transcript anchor), **Stage**, **Result** (PASS, CHANGES NEEDED, or BLOCKED with the existing markers), **Evidence**, **Failed correction loops** (when running a chain), and **Next baton**. In Buzz, use `buzz messages send` in the current channel and supplied reply destination, notify the named next recipient, and check acceptance. Harness final text alone is not publication. Outside Buzz, post in the host conversation or return to the native orchestrator for delivery; no Buzz transport is required. Follow the handoff's PASS/failure route; never invent a recipient or claim delivery that did not occur. If no route was supplied, return the verdict to the requester. No artifact, provenance table or change-log row is created on this path.
+
+Validate that the target and criteria were read, every verdict has evidence, the feedback was actually published through the available transport, and the next action is explicit. Artifact-specific output/writeback checks below do not apply to this path.
 
 ## Verification Workflow
 
@@ -116,12 +126,7 @@ Resolve the writeback target in this order:
 
 1. **Explicit user-named artifact** — if the user said "write the feedback to [X]," use X.
 2. **The artifact used to verify** — if the user did not name one, write to the durable artifact that supplied the goals/contract/DoD (the prompt, plan, task, or North Star in context).
-3. **Fallback: pause and ask.** If there is no durable artifact in context and the user gave no explicit target, pause and offer the user three options:
-   - (a) name a durable artifact to write the feedback into;
-   - (b) have the agent create a lightweight verification artifact (only with user approval); or
-   - (c) deliver the feedback in-chat ("in-house") only, no file written.
-
-Do not guess. Do not create a new artifact without approval. The fallback exists precisely so the orchestrator is never silently blocked.
+3. **No artifact in play:** use the No-Artifact Conversation Path above. Create a lightweight artifact only if the user explicitly asks for one; never manufacture one to satisfy writeback.
 
 #### Where in the artifact
 
@@ -184,6 +189,54 @@ After writing the feedback subsection, **always** tell the user in chat:
 
 This is the only chat output that is mandatory every run. It exists so the user and orchestrator always know a verification completed and where to look, without having to ask.
 
+For Deep, also report the default verdict and marker, the reviewer verdict (`PASS`, `ISSUES_FOUND`, or `CRITICAL`), the final Readiness marker defined below, and "No fixes applied". Supported Deep findings cannot be hidden behind a default `PASS`.
+
+## Deep Level (Explicit Opt-In)
+
+Deep extends the default verification; it does not replace or silently change it. Run steps 1-3 above first, retaining their goal-focused verdict. The first loop is an independent reviewer pass, adjudication, and (when supported issues remain) one resolver pass. When a correction is material or the target is high risk, loop two is a reviewer re-evaluation of the resolver's proposal only, with no second resolver pass. Stop after at most two reviewer passes even if issues remain. Deep **proposes fixes and never applies them**; any later implementation needs its own authorization and owner.
+
+### 1. Prepare an independent review packet
+
+Provide the target or relevant diff, original requirements and DoD, the default verdict, scope limits, and only the surrounding context needed to judge it. Withhold the builder's hidden reasoning, suspected issues, desired outcome, and proposed fixes. The independent reviewer examines correctness, missing cases and failure modes, security and data safety, consistency with surrounding patterns, unnecessary complexity, and verification evidence. These checks are permitted **only in Deep**. Require a verdict (`PASS`, `ISSUES_FOUND`, or `CRITICAL`), findings ordered by severity with location and concrete evidence, recommended corrections, supported simplifications, and uncertainties. The reviewer makes no edits and runs no mutating commands; read-only inspection and its thread reply are permitted.
+
+### 2. Select separate reviewer and resolver
+
+- **Outside Buzz:** use a fresh reviewer subagent and a separate fresh resolver subagent. The builder and orchestrator fill neither seat. Do not describe two roles played by one agent as independent.
+- **In Buzz:** select a reviewer seat from a different model lab than the builder (Kemi is the default when the builder is outside Anthropic). Select a resolver seat that is neither the builder nor the reviewer. The orchestrator fills neither seat, and the builder fills neither seat. Give each seat its own read-only task and have it report in the current channel and supplied reply destination. Check the current roster rather than assuming a model or lab.
+- **Unavailable seat:** if Buzz lacks a cross-lab reviewer or a separate resolver, use fresh native subagents when available and explicitly disclose the fallback and their independence limit. If independent agents are unavailable anywhere, stop Deep as `BLOCKED`, state which role is missing, and offer a clearly labeled single-agent review only if the user wants one. Never call that substitute a Deep multi-agent run.
+
+Honor the host project's safety and product-code workflow. Review and resolution authorize read-only inspection and thread replies, not edits, tests, mutating commands, permission bypasses, or skill sync. Distinguish verified product-code defects from optional refactors, and keep suggested changes tightly scoped to the reviewed requirements. Product-code corrections remain proposals for a separately authorized implementation pass.
+
+### 3. Adjudicate and resolve
+
+The orchestrator checks every reviewer finding against the target and requirements. Keep supported findings, drop unsupported findings with reasons, and mark unresolved evidence as uncertain. A `CRITICAL` finding is surfaced promptly and remains non-mutating. Give the resolver the original target, requirements, and kept findings, without prescribing a solution. For each finding, require `ACCEPTED` with the smallest safe proposed correction, `DECLINED` with evidence, or `NEEDS_USER_DECISION` for a genuine tradeoff. The resolver makes no edits and runs no mutating commands; read-only inspection and its thread reply are permitted. If warranted, ask the independent reviewer to evaluate the **proposal** once more; this is loop two and never authorizes applying the proposal or a second resolver pass. If material issues remain, record them and request the needed design or requirements decision.
+
+### 4. Record one Deep result
+
+Write a single new `### Feedback N` entry in the resolved artifact's `## Feedback Section`, following the numbering, provenance, change-log and helper-owned writeback rules above. Include the default verdict, target and goals source, seat identities and labs (or native subagent roles), number of reviewer passes, and these headings:
+
+```markdown
+#### Issues
+
+[Kept findings with severity, location, evidence; dropped findings with reasons; or none.]
+
+#### Proposed Corrections
+
+[Resolver decision and smallest safe proposal for each kept finding; or none.]
+
+#### Uncertainties
+
+[Evidence gaps, user decisions, and independence limits; or none.]
+
+#### Readiness
+
+[Ready for next phase, changes needed, or blocked; reconcile with the default verdict and unresolved issues. State that no fixes were applied.]
+```
+
+Map Deep Readiness to the existing markers: ready for the next phase is `PASS ✅` (`READY ✅` only when the final pass confirms the artifact is ready for finalization); changes needed is `CHANGES NEEDED ⚠️`; blocked is `BLOCKED 🚫`. Report the reviewer's `PASS`, `ISSUES_FOUND`, or `CRITICAL` separately from the default verdict and final Readiness.
+
+For the no-artifact path, publish the same four headings plus the default verdict, target, goals/DoD source, Stage, Result with the existing marker, Evidence, Failed correction loops when applicable, and Next baton in **one thread message**. The conversation path creates no artifact or change-log row. In either path, never hide supported Deep findings behind a default `PASS`; explain the distinct default and Deep conclusions.
+
 ## No-Don't-Make-Me-Wait — Why It Is By Default
 
 The orchestrator agent (or a sub-agent it spawns) performs the verification. The moment that work is done, the result is written into the durable artifact's feedback section. The orchestrator then prompts the user that feedback was added.
@@ -205,7 +258,7 @@ Do not inject full provenance blocks into feedback subsections. Do not edit the 
 
 ## Boundaries
 
-Do:
+For the default level, do:
 
 - verify against the stated goals, DoD, and contract only;
 - read and diff the implementation, not the whole repository;
@@ -216,12 +269,12 @@ Do:
 - use the verdict markers exactly as defined;
 - credit the verifying sub-agent's family truthfully.
 
-Do not:
+For the default level, do not:
 
 - hunt edge cases, nitpick style, or propose optional improvements as findings;
 - invent criteria the contract does not state;
 - expand verification into a full audit — point to `inspect` Mode B if the user wants that;
-- expand into independent multi-agent review — point to `subagent-verification-loops` for that;
+- expand a plain invocation into independent multi-agent review without an explicit Deep request;
 - edit the artifact's goals, contract, plan, task, or non-feedback content;
 - edit the artifact's `## Agent Provenance` table;
 - create a new artifact without explicit user approval;
@@ -253,6 +306,8 @@ Feedback subsection written to [artifact path] under ## Feedback Section.
 ```
 
 Keep it tight. The artifact's feedback subsection carries the detail; chat carries the verdict and the pointer.
+
+For Deep, include the default verdict and marker, reviewer verdict (`PASS`, `ISSUES_FOUND`, or `CRITICAL`), final Readiness marker (`PASS ✅`, `READY ✅`, `CHANGES NEEDED ⚠️`, or `BLOCKED 🚫`), and "No fixes applied". Explain any difference between the default verdict and Deep Readiness.
 
 ## Checklist Tick Discipline
 

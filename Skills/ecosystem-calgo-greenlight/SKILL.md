@@ -124,10 +124,10 @@ Before closing, run a source check across the approved targets for `Group = "DEB
 
 Use these standing evidence roots without asking the user to repeat them.
 
-| What              | Path                                                                           |
-|-------------------|--------------------------------------------------------------------------------|
-| Databases & state | `C:\Users\Admin\Uzzys Universe\MilkyWay\Trading\Uzzy Ecosystem\Tools\Outputs`  |
-| Runtime logs      | `C:\Users\Admin\OneDrive\Documents\cAlgo\Data`                                 |
+| What              | Path                                                                          |
+| ----------------- | ----------------------------------------------------------------------------- |
+| Databases & state | `C:\Users\Admin\Uzzys Universe\MilkyWay\Trading\Uzzy Ecosystem\Tools\Outputs` |
+| Runtime logs      | `C:\Users\Admin\OneDrive\Documents\cAlgo\Data`                                |
 
 Tool outputs — databases, bridge files, and state files:
 
@@ -252,12 +252,12 @@ Use the corpus to resolve a target-specific convention when this section does no
 
 Before writing:
 
-1. **Observe** - inspect the target's imports, namespace, indentation, region spine, parameter groups, neighboring methods, helper types, and comments.
-2. **Map** - decide the exact existing region and neighboring symbol where each addition belongs. Create a region only when the responsibility is genuinely new and substantial.
+1. **Observe** - inspect the target's imports, namespace, indentation, region spine, responsibility boundaries, existing peer parameter declarations (native cAlgo types and UI `Group`s), neighboring methods, helper types, and comments. Consult the standing corpus when the target has no local peer.
+2. **Map** - before editing, name the matched peer parameter declaration(s) for any new parameter and the intended target region(s) and neighboring symbol(s) for every addition. Create new regions only when a responsibility is genuinely new and substantial; when adding a substantial new subsystem, mirror the target file's existing responsibility split into dedicated, clearly named regions (such as `#region <Subsystem> Engine` and `#region <Subsystem> Data Management`, keeping models and enums in `#region Helper Classes & Enums`) instead of using one catch-all region or scattering methods across legacy regions. If an active plan's provisional parameter table uses an informal type or group where the target file already follows a native peer pattern, follow the target file's native pattern (or flag the discrepancy before editing).
 3. **Place** - add the code in that location using the target's naming and formatting conventions. Do not append unrelated members at the end merely because it is convenient.
 4. **Document** - add concise XML documentation to behavioral members and helper types, plus only the inline comments needed to explain non-obvious intent.
 5. **Prune** - remove draft narration, redundant comments, stale change tags, unused imports, and documentation that only repeats the code.
-6. **Verify** - review the final file spine, region balance, documentation coverage, comment density, diff scope, and build-sensitive syntax.
+6. **Verify** - review the final synchronized source for file spine, exact parameter types and UI `Group`s against matched peers, final region placement against the pre-edit map, region balance, documentation coverage, comment density, diff scope, and build-sensitive syntax.
 
 ### File Spine
 
@@ -276,6 +276,8 @@ Preserve the target's established structure when it is coherent. For a new file,
 11. shared bridge code last when the tool embeds it.
 
 This is a responsibility order, not a demand that every file contain every region. Use short, descriptive region names already established in neighboring tools, such as `Indicator Lifecycle`, `cBot Lifecycle`, `Core Logic`, `Data Management`, `UI Management`, `Event Handlers`, `Timeframe Logic`, and `Helper Classes & Enums`.
+
+When an approved task adds a substantial new subsystem (for example, a dedicated calculation engine plus persistence or journaling), mirror the target file's existing responsibility boundaries into dedicated, clearly named subsystem regions — such as `#region <Subsystem> Engine` and `#region <Subsystem> Data Management` — placed at their matching positions in the file spine, while keeping the subsystem's enums, structs, and data models in `#region Helper Classes & Enums`. Keep shared lifecycle and drawing paths concise so they call into those subsystem regions rather than absorbing subsystem internals, and do not dump all subsystem methods into one catch-all region or scatter them across legacy regions.
 
 Use nested subregions only when they make a large parent responsibility easier to navigate. Do not create a region around one trivial member or fragment a small method collection into many decorative regions.
 
@@ -355,6 +357,8 @@ Use `cAlgo.Indicators`, the `[Indicator]` attribute, and indicator lifecycle reg
 - Give each meaningful UI `Group` its matching parameter subregion and keep related parameters together.
 - Follow the target's existing subregion naming form, commonly `#region Group: <name>` or the exact established group name.
 - Place directory and operational configuration early, feature and visual settings in coherent groups, and `DEBUGGING` near the end when present.
+- Inspect existing peer parameters in the target file (and the standing corpus when the target has no local peer) before declaring any new parameter. Match the target's native cAlgo parameter type (for example `Color`, `LineStyle`, `TimeFrame`, or an enum) and exact existing UI `Group` — for instance, declare a new color parameter as `Color` inside `Visual Settings` beside existing color properties rather than using `string` with custom parsing and fallback logic.
+- When an active plan's provisional parameter table uses a generic or informal type (such as `string` for a color) or places a visual or shared setting into a new feature group where the target file already has an established native type and UI `Group` pattern, follow the target file's native pattern (or flag the discrepancy before editing if matching the native type could alter a locked contract) and record the matched peer declaration in the Change Ledger and Parameter And Debug Ledger.
 - Put a new parameter beside the settings that consume the same behavior; do not collect unrelated new parameters in a generic catch-all group.
 - Preserve parameter labels, `Group` strings, public property names, defaults, ranges, persistence behavior, and ordering unless the approved task requires a change.
 - Do not add XML summaries to every parameter property. Use a short summary or one-line comment only when a non-obvious contract, safety instruction, or persistence behavior cannot be expressed clearly by its label and group.
@@ -422,11 +426,17 @@ Avoid:
 - Preserve established ecosystem acronyms and domain vocabulary instead of renaming them for generic style purity.
 - Separate logical groups with one blank line. Avoid whitespace-only churn and broad formatter changes outside the approved edit.
 
+### JSON Output Format
+
+- Write human-read JSON files (snapshots, databases, and state) with `WriteIndented = true` and UTF-8 without a BOM (`new UTF8Encoding(false)`).
+- Write JSONL journals as one compact JSON object per line in UTF-8 without a BOM.
+
 ### Code-Shape Verification
 
-Before reporting an edit complete, confirm:
+Before reporting an edit complete, confirm against the final synchronized source:
 
-- every addition is in the correct responsibility region and parameter group;
+- every new parameter matches its inspected peer declaration's native cAlgo parameter type and exact existing UI `Group` (including any native-pattern resolution of an informal provisional plan type);
+- every addition — including substantial new subsystems split across dedicated responsibility regions such as `#region <Subsystem> Engine` and `#region <Subsystem> Data Management` (with models and enums in `#region Helper Classes & Enums`) — sits in its mapped target region and parameter group;
 - every region and subregion is balanced and meaningfully named;
 - new or materially changed methods and helper types have concise, accurate XML summaries;
 - ordinary fields and obvious parameter properties did not receive blanket XML documentation;
@@ -471,6 +481,7 @@ Create one entry per logical change, using stable identifiers such as `C-01`, `C
 - **Final line pointer(s):** Exact clickable file-and-line links from the final synchronized source
 - **Operation:** Added | Materially changed | Removed
 - **Symbols affected:** Fields, methods, types, parameters, calls, or blocks
+- **Matched peer declaration(s) and target region(s):** Matched existing peer parameter declaration(s) (native type and UI `Group`) and intended/final target region(s) mapped before editing for new parameters or subsystems, or `Not applicable`
 - **Before:** Previous behavior or structure
 - **After and how it works:** New behavior and control/data flow
 - **Reason:** Requirement, defect, or acceptance criterion satisfied
@@ -483,6 +494,7 @@ Record additions, material changes, and removals separately. Do not hide a remov
 Report each check with **Check**, **Result**, and **Evidence**. Include every subsection even when it is not applicable:
 
 - **Source and diff scope:** Syntax-sensitive review, stale references, conflict markers, whitespace, interface/schema/payload preservation, and actual result
+- **Code-shape, parameter parity, and region placement:** Verification against the final synchronized source confirming exact native cAlgo parameter types and UI `Group`s against matched peers, dedicated subsystem region separation and final region placement against the pre-edit map, and region balance (`Not applicable` only when no parameters, members, or subsystems were added or moved)
 - **Build:** Per-component command or user evidence, passed/failed/not run, and the exact errors or warnings that matter
 - **Live-to-workspace parity:** Every mapped pair, live hash, workspace hash, and PASS/FAIL parity result
 - **Automatic restart or reload:** Build time, expected cBot stop/start or indicator reload, observed log transition, and observation timestamps
@@ -494,7 +506,7 @@ Report each check with **Check**, **Result**, and **Evidence**. Include every su
 ### 5. Parameter And Debug Ledger
 
 - **Existing defaults changed:** Tool, parameter, old value, requested value, workflow result, builds, persistence action, and final value
-- **New parameters:** Declaration, default, purpose, and final line pointer
+- **New parameters:** Declaration (exact native type and UI `Group`), matched peer declaration, default, purpose, and final line pointer
 - **Debug parameters enabled:** Parameter and reason
 - **Debug parameters reverted:** Parameter and final `false` evidence
 - **Approved stay-on exceptions:** Parameter and user approval, or `None`
@@ -529,6 +541,7 @@ As relevant, check:
 - exact diff and scope
 - compile-sensitive syntax and signatures
 - braces, regions, conflict markers, and whitespace
+- exact parameter types and UI `Group`s against matched peers, and final region placement against the pre-edit map
 - stale fields, methods, calls, or signatures
 - parameters, schemas, payloads, and public interfaces expected to remain unchanged
 - live-cAlgo/workspace-mirror parity for every mapped pair
@@ -696,5 +709,8 @@ When creating or updating this skill itself, validate the folder-style skill wit
 - successful agent builds never create a routine user restart/reload gate;
 - user builds allow a targeted manual restart request only after confirmed build success and a failed automatic-evidence check;
 - user-controlled parameter gates name the exact parameter, value, runtime context, reason, and confirmation required;
-- every post-build log/database/output review invokes `inspect` using its Ecosystem runtime-evidence profile; and
+- every post-build log/database/output review invokes `inspect` using its Ecosystem runtime-evidence profile;
+- new parameters inspect and match native cAlgo peer types and existing UI `Group`s (following the target's native pattern over informal provisional plan types unless a locked contract requires flagging first);
+- substantial new subsystems mirror the target file's responsibility boundaries into dedicated regions (such as `#region <Subsystem> Engine` and `#region <Subsystem> Data Management`, keeping models/enums in `#region Helper Classes & Enums`);
+- pre-edit mapping, the Change Ledger, Code-Shape Verification, and the Verification Ledger explicitly record and verify matched peer declarations and final region placement against the final synchronized source; and
 - every phase, batch, full-run, and completion response uses all six mandatory report sections, exact final line pointers, actual results, and explicit empty states instead of omitted fields.

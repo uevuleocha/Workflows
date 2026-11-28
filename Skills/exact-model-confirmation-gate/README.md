@@ -2,6 +2,8 @@
 
 Resolves the exact current model once before a first-party durable-artifact write, reuses it during an unchanged session, and safely re-resolves it when the model context changes. Durable-artifact skills call this gate; it does not write their artifacts or provenance itself.
 
+On Buzz-managed agents, `scripts/buzz_log_model.py` reads the model from the agent's own runtime log after a session restart, so the gate does not need to ask the user again.
+
 ## Related skills
 
 - `tread-lightly` is required only for the rare field-minimized sensitive lookup branch.

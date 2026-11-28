@@ -40,8 +40,9 @@ Run these steps before the caller's first durable-artifact write:
 1. Check whether the current session already carries a gate result for the same stable-session context. If so, return it unchanged.
 2. Otherwise inspect only authoritative current runtime or session metadata supplied by the active platform, task, or session. A current-model field is valid evidence; a model catalog, provider label, agent name, remembered value from another task, or configured default is not.
 3. If authoritative evidence supplies a full exact identity, cache and return it.
-4. If authoritative evidence cannot safely establish the exact identity and an interactive user is available, stop the pending artifact write and ask once: `What exact model is running this chat?` Validate the answer, then cache and return it.
-5. If the user cannot identify the model, no user is available, or the identity remains safely unresolvable after the permitted attempt, return `Not recorded` as the honest fallback.
+4. **Buzz-managed agents only:** when steps 2-3 found nothing and the agent runs under Buzz's `buzz-acp` harness, run the protected Buzz runtime-log lookup below before asking. If it returns `status: ok`, cache and return its `model` with source `protected current-session lookup`.
+5. If authoritative evidence cannot safely establish the exact identity and an interactive user is available, stop the pending artifact write and ask once: `What exact model is running this chat?` Validate the answer, then cache and return it.
+6. If the user cannot identify the model, no user is available, or the identity remains safely unresolvable after the permitted attempt, return `Not recorded` as the honest fallback.
 
 The gate returns the exact model identity and its source category: `authoritative session`, `user confirmed`, `protected current-session lookup`, or `unresolved fallback`. It never substitutes the acting-agent label for the model.
 
@@ -76,6 +77,20 @@ Only when the active platform genuinely requires a file-backed lookup, the looku
 4. reject the result if it cannot be tied authoritatively to the current session.
 
 Callers do not acquire a blanket `tread-lightly` dependency. This gate alone owns the optional sensitive branch.
+
+### Buzz Runtime-Log Lookup
+
+A Buzz agent session restarts whenever its idle pool is torn down or rotated, and the fresh session usually carries no model field. The `buzz-acp` harness records the model it launched the agent with on every `buzz-acp starting:` line of the agent's own log, so this is the one pre-approved file-backed lookup:
+
+```text
+python -X utf8 <skill>/scripts/buzz_log_model.py
+```
+
+- It identifies the caller through `buzz users get`, or `--pubkey`, and reads only `<pubkey>__*.log` under `%APPDATA%\xyz.block.buzz.app\agents\logs`. When `BUZZ_RELAY_URL` is set, it also filters on that relay.
+- It takes the **newest** start line for that identity, which describes the running harness process, and prints one JSON object: `status`, `model`, `effort`. Nothing else from the log is printed.
+- A bracketed suffix such as `gpt-6-sol[high]` is reasoning effort. The model is `gpt-6-sol`. Never record the effort as part of the model.
+- `status: default` (`model=(agent default)`) or `status: missing` is not evidence. A configured default is not proof of the running model, so fall through to asking the user once.
+- Run it under `tread-lightly`, and only for your own identity. Never read, quote, or search another agent's log for this purpose, and never display surrounding log lines.
 
 ## Caller Contract
 
@@ -118,7 +133,7 @@ python -X utf8 scripts/test_model_gate_policy.py
 python -X utf8 scripts/validate_carriers.py --workspace-root <Workflows-root>
 ```
 
-The policy suite must cover authoritative runtime resolution, user confirmation, stable-session reuse, proactive model change, agent/task/environment invalidation, reasoning-effort exclusion, unsafe lookup refusal, protected field-minimized lookup, unattended fallback, and append-only history.
+The policy suite must cover the Buzz runtime-log lookup (newest own start line, relay filter, effort stripped, default and missing still ask), authoritative runtime resolution, user confirmation, stable-session reuse, proactive model change, agent/task/environment invalidation, reasoning-effort exclusion, unsafe lookup refusal, protected field-minimized lookup, unattended fallback, and append-only history.
 
 The carrier validator must confirm the complete expected carrier set uses the byte-identical canonical caller block from `references/canonical-caller-block.md`, every carrier README names this dependency, both creator-governance skills enforce future adoption, and no unexpected carrier variant exists.
 

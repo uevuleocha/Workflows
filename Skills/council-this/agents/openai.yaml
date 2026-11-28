@@ -1,0 +1,6 @@
+interface:
+  display_name: "Council This"
+  short_description: "Convene a Buzz debate or blind poll with a durable record"
+  default_prompt: "Use council-this to propose a Buzz council setup, wait for user approval, then chair a Debate or Poll and save its verbatim Council Record."
+policy:
+  allow_implicit_invocation: true

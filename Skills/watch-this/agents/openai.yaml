@@ -1,0 +1,7 @@
+interface:
+  display_name: "Watch This"
+  short_description: "Watch selected video frames and write a cited report"
+  default_prompt: "Use /watch-this for the supplied public YouTube URL. Prepare full-size selected frames and captions, show the frame-count check-in before image reads, then register fresh helper IDs and inspect every approved frame. On every run, pilot a short report-shaped draft with required headings and one frame citation through the writer's own tool route to <stage>/report_input.md. If refused, choose orchestrator-saves immediately without a full draft or retry. If accepted, replace that file through the same route with at least 20,000 characters and run save-report --probe --input <stage>/report_input.md; the short draft alone cannot pass. Do not cache host refusals. Both save paths use the fixed draft. On orchestrator-saves, require the returned report between standalone <<<WATCH_THIS_REPORT_START>>> and <<<WATCH_THIS_REPORT_END>>> lines; write the complete response unchanged to the draft. Save-report recognizes each marker in literal or HTML-escaped form and extracts the bounded report. After one failed writer save, return the report between those markers with the exact error outside them. Correct saved reports only with --overwrite. The orchestrator records prompts, usage, the probe step reached, draft size actually written, outcome, measured or unavailable probe usage, and any report-retyping cost."
+
+policy:
+  allow_implicit_invocation: false

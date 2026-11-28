@@ -22,7 +22,7 @@ It is the third member of a family:
 
 `prompt-this` calls `prompt-contracts`. It does **not** call `finalize-prompt` — that skill is the user's to run, and it is the only thing that may close a prompt.
 
-`prompt-this` has **no dependency on `delegate-this`.** Prompt files carry a `**Delegation:** N/A` pointer field and nothing more. No routing, no packets, no platforms, no subagents.
+`prompt-this` has **no dependency on `delegate-this`.** Prompt files carry a `**Delegation:** N/A` pointer field and nothing more. No routing, no stage handoffs, no transport, no subagents.
 
 If you adopt `prompt-this`, adopt `prompt-contracts`, `markdown-table-aligner`, and `finalize-prompt` too.
 

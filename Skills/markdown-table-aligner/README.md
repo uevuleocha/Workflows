@@ -7,5 +7,5 @@ A clean check is authoritative for monospaced Unicode display-column alignment; 
 ## Related skills
 
 - Called by applicable durable-artifact authoring and finalization skills.
-- Requires Python plus `wcwidth` with Unicode `17.0.0` data.
+- Run from the Workflows root with `uv run --no-project --with 'wcwidth==0.2.14' python -X utf8 Skills/markdown-table-aligner/scripts/align_markdown_tables.py check <source.md> --json` for Unicode `17.0.0` data without changing a shared Python environment.
 - Pairs with `global-sync` for cross-agent installation.

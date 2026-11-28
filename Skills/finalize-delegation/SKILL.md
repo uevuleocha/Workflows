@@ -9,7 +9,7 @@ Close an existing dispatched delegation after the user confirms every assignment
 
 This skill only closes dispatched delegation records. It does not create, route, or dispatch delegations; use `delegate-this` for that.
 
-A delegation is a lifecycle artifact, sibling to plans (`_active` → `_finalized`) and tasks (`_pending` → `_done`). Its **content** is immutable after dispatch — packets are never rewritten. Its **state** is not, and this skill is the only thing that changes it.
+A delegation is a lifecycle artifact, sibling to plans (`_active` → `_finalized`) and tasks (`_pending` → `_done`). Original scopes and constraints are preserved after dispatch. The slim record index tracks returned and integrated state; this skill alone closes its lifecycle. Existing legacy assignment bodies remain immutable.
 
 ## Project Contract
 
@@ -62,7 +62,7 @@ Never finalize a `_completed.md` file. Never touch a record outside the Delegati
 
 ## Parent Artifact Gate
 
-**A Mode A delegation always has a parent plan and/or task — and it may have both.** Before finalizing, resolve **every** parent named in the record's `Parent Artifacts` table and inspect each one's lifecycle state independently. Do not stop at the first parent you find.
+**A Buzz Project delegation always has a parent plan and/or task — and it may have both.** Before finalizing, resolve **every** parent named in the record's `Parent Artifacts` table and inspect each one's lifecycle state independently. Do not stop at the first parent you find.
 
 Evaluate all named parents, then apply these rules:
 
@@ -83,7 +83,7 @@ a. Finalize that parent first (I will direct you to `finalize-plan` / `finalize-
 
 - **Any named parent is missing or unreadable** → **stop and report.** Do not guess a parent, do not skip it, and do not finalize a record whose parents cannot all be verified. A missing parent is not an absent parent.
 
-If the record names no parent at all, it predates the compulsory-parent rule, or it was a Mode B record that should never have been written. Report that, and ask the user to name the parent before proceeding.
+If the record names no parent at all, it is a legacy or malformed record. Report that, and ask the user to name the parent before proceeding.
 
 ## Completion Evidence Rules
 
@@ -96,7 +96,7 @@ Mark an assignment returned only when supported by at least one of:
 - a returned handoff, session summary, or completed mini plan/task
 - the record's own `Status` column, when the user confirms it is current
 
-Walk the record's **Assignment Overview** row by row. Every row must be accounted for. For each, establish that the assignment **returned** and that its deliverable was **integrated** — those are two different things, and dispatch is neither.
+Walk the slim record's **Child Index** (or a legacy **Assignment Overview**) row by row. Every row must be accounted for. For each, establish that the assignment **returned** and that its deliverable was **integrated** — those are two different things, and dispatch is neither.
 
 If any assignment is unreturned, partially returned, unintegrated, conflicted, or unclear, **ask the user before finalizing.** Use the prompt in `Required Prompt For Ambiguous Returns`.
 
@@ -116,34 +116,28 @@ If an unresolved conflict remains, stop. A delegation with an open conflict is n
 
 ## Finalized Delegation Presentation
 
-Finalization converts a dispatched record into a completed record. Do a small presentation pass so the record reads as completed, not merely renamed. Preserve the original structure and style — **do not restyle the whole file, and never rewrite the assignment packets.** The packets are the immutable historical artifact.
+Finalization converts a dispatched record into a completed record. Do a small presentation pass so the record reads as completed, not merely renamed. Preserve the original structure and style — **do not restyle the whole file, and never rewrite original child scopes or legacy assignment bodies.** Preserve that historical record.
 
 Use these conventions where the matching sections exist:
 
 - status line: `Status: COMPLETED ✅ — dispatched [YYYY-MM-DD], completed [YYYY-MM-DD].`
 - if the dispatched date is unavailable: `Status: COMPLETED ✅ — completed [YYYY-MM-DD].`
 - lifecycle line: `Delegation lifecycle: COMPLETED on [YYYY-MM-DD]. [Past-tense integration summary.]`
-- `## Assignment Overview` → `## Assignment Overview ✅ Complete`
+- `## Child Index` → `## Child Index ✅ Complete`; retain legacy Assignment Overview headings and add the completion marker
 - in that table, each row's `Status` cell: `Dispatched` → `Returned & integrated`
 - in that table, each row's `Actual model` cell: replace `User to select` with the model the user actually selected, when known. If it was never captured, write `Not recorded` — **never guess.**
 - `## Return and Integration Instructions` → `## Return and Integration Instructions ✅ Complete`
 - `## Global Stop Conditions` → leave as-is; it is a historical record of the constraints, not a checklist
 
-Add a dated note under a `## Notes` section (create it at the end if absent) recording that the delegation was finalized under `finalize-delegation`, naming the parent artifact and its state, recording any user override from the Parent Artifact Gate, and noting that the session-summary / return-report family is now frozen.
+Add a dated note under a `## Notes` section (create it before Feedback Section if absent) recording that the delegation was finalized under `finalize-delegation`, naming the parent artifact and its state, recording any user override from the Parent Artifact Gate, and linking the project closing summary and integration evidence. Keep Notes before Feedback Section and Agent Change Log; preserve the latter as the final section.
 
 Do **not** rewrite `## Assignment Packets`, `## Shared Context`, or `## Global Constraints`. Those are what the receiving agents acted on.
 
-## Return-Report Freeze
+## Project Summary and Legacy Compatibility
 
-Closing the delegation **freezes the entire session-summary / return-report family**. Every return report (the files ending in `Report.md` at the reserved child prefixes `Na.)`, `Nb.)`, …) and its append-only `## Delegation Ledger` becomes a closed historical artifact:
+Confirm the one project closing session-summary exists and covers the integrated objective for a new Buzz Project record. Do not require per-stage `Report.md` files or freeze summary/feedback families as part of this finalizer. Summary content and subsequent authorized updates remain governed by session-summary and append-only provenance rules.
 
-- No further `## Delegation Ledger` lines may be appended to any return report after the
-  delegation is `_completed`.
-- Existing report content and earlier feedback entries were already immutable;
-  finalization does not change them, it just locks the ledger from new appends.
-- The orchestrator/master summary (`N.)`) is likewise frozen.
-
-This skill does **not** rewrite or renumber the return reports or their prefixes. The reserved child prefixes are permanent and are preserved verbatim. `session-summary` owns the report shape; this skill only enforces the freeze.
+For existing legacy records, accept their Assignment Overview as the index and their existing return evidence. Preserve assignment bodies, reserved prefixes, paths, summaries and earlier feedback verbatim; do not require migration or new legacy-format reports to close them. Any freeze already recorded in a previously completed historical artifact remains historical authority; this skill neither reopens nor rewrites it.
 
 ## File Rename And Move Rules
 
@@ -190,8 +184,8 @@ When any assignment is unreturned, unintegrated, conflicted, or unclear, use thi
 ```text
 This delegation still has assignments that are not confirmed returned and integrated:
 
-  <Wave> · <Platform> · <Role> — <Status>
-  <Wave> · <Platform> · <Role> — <Status>
+  <Wave> · <Child / Owner> · <Role> — <Status>
+  <Wave> · <Child / Owner> · <Role> — <Status>
 
 Before I finalize it, please confirm:
 
@@ -223,7 +217,7 @@ Do:
 
 - verify every assignment returned **and** was integrated before closing
 - resolve and inspect **every** named parent artifact, always
-- preserve `N.)`, the Subject folder name, and the assignment packets verbatim
+- preserve `N.)`, the Subject folder name, and original child scopes and legacy assignment bodies verbatim
 - move the record Live → Historical and update **every** parent pointer in the same pass
 - record overrides, abandonments, and conflicts in the completed record's notes, naming the parent each override applies to
 
@@ -235,7 +229,7 @@ Do not:
 - treat one parent's override as covering another open parent
 - finalize ahead of an open parent without an explicit user override for that parent
 - renumber `N`, or reclaim a gap left by a completed record
-- rewrite assignment packets, shared context, or global constraints
+- rewrite original child scopes, legacy assignment bodies, shared context, or global constraints
 - guess an actual model that was never captured — write `Not recorded`
 - renumber `N`, number a Subject folder, or overwrite a colliding Historical file
 - leave the parent pointer at the stale Live path
@@ -272,9 +266,9 @@ When same-stem Markdown, HTML, or PDF siblings exist, apply the same provenance 
 
 ## Durable Artifact Format Handling
 
-This skill still owns every return, integration, parent, feedback-freeze, and completion gate. Before finalizing, discover same-stem `.md`, `.html`, and `.pdf` siblings for the delegation and its format-managed family members. Preflight every destination, apply completed status through the applicable format skill, rename every sibling's lifecycle suffix, and move the complete delegation set together without changing permanent prefixes.
+This skill still owns every return, integration, parent, and completion gate. Before finalizing, discover same-stem `.md`, `.html`, and `.pdf` siblings for the delegation and its format-managed family members. Preflight every destination, apply completed status through the applicable format skill, rename every sibling's lifecycle suffix, and move the complete delegation set together without changing permanent prefixes.
 
-HTML-only or PDF-only artifacts remain in that format; do not manufacture Markdown. Stop rather than finalize only part of a sibling set. Extension-only search and `Report.md` examples become format-neutral for this run.
+HTML-only or PDF-only artifacts remain in that format; do not manufacture Markdown. Stop rather than finalize only part of a sibling set. Extension-only search and legacy report references become format-neutral for this run.
 
 ## Checklist Tick Discipline
 
@@ -334,12 +328,12 @@ After finalizing a delegation:
 - confirm the filename ends in `_completed.md` and retains its original `N.) ` prefix
 - confirm the Subject folder name is unchanged and unnumbered
 - confirm the file contains `Status: COMPLETED ✅` and a `Delegation lifecycle: COMPLETED` note
-- confirm every Assignment Overview row shows a returned/integrated, abandoned, or cancelled status — none left `Dispatched`
+- confirm every Child Index (or legacy Assignment Overview) row shows a returned/integrated, abandoned, or cancelled status — none left `Dispatched`
 - confirm no `Actual model` cell still reads `User to select`
-- confirm the assignment packets are byte-for-byte unchanged from the dispatched record
+- confirm original child scopes, constraints and any legacy assignment bodies are byte-for-byte unchanged
 - confirm **every** named parent's `Delegation` pointer names the new Historical path
 - confirm every named parent was inspected, and that each open parent carried its own explicit override recorded in the notes
-- confirm the session-summary / return-report family is frozen: no return report (files ending in `Report.md` at the reserved child prefixes) remains appendable, and no child prefix was stripped or renumbered
+- confirm the new project closing summary is linked, no per-stage reports or new freeze were required, legacy evidence was preserved, and no child prefix was stripped or renumbered
 - confirm no unresolved conflict remains
 - confirm UTF-8 text was used
 - report any user overrides, abandoned assignments, or unresolved items

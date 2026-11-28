@@ -96,7 +96,7 @@ section for being empty.>
 
 **`## Context` — all three fields, always.** Keep `Parent Plan`, `Parent Task`, and `Delegation` present even when empty; write `N/A`. Never delete a field. A prompt does not require a parent of any kind.
 
-**`**Delegation:**` is a pointer and nothing more.** If the prompt belongs to a formal delegation, `delegate-this` or the orchestrator fills it. No routing rule, assignment-packet field, platform name, or subagent instruction ever enters a prompt file.
+**`**Delegation:**` is a pointer and nothing more.** If the prompt belongs to a formal delegation, `delegate-this` or the orchestrator fills it. No routing rule, stage-handoff field, platform name, or subagent instruction ever enters a prompt file.
 
 **Four sections, four distinct jobs.** Do not collapse them:
 

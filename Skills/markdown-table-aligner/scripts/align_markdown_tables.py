@@ -54,13 +54,13 @@ def _width_function():
     except ImportError as exc:
         raise OperationalError(
             "wcwidth is required; raw character count is unsafe; "
-            "install with: python -m pip install wcwidth"
+            "use the isolated wcwidth==0.2.14 runner in SKILL.md"
         ) from exc
     versions = set(wcwidth.list_versions())
     if UNICODE_VERSION not in versions:
         raise OperationalError(
             f"wcwidth lacks required Unicode data {UNICODE_VERSION} "
-            f"(upgrade with: python -m pip install --upgrade wcwidth); "
+            f"(use the isolated wcwidth==0.2.14 runner in SKILL.md); "
             f"available={sorted(versions)}"
         )
 

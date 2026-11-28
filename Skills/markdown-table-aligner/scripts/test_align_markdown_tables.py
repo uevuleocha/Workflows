@@ -11,6 +11,7 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 SCRIPT = Path(__file__).with_name("align_markdown_tables.py")
 SPEC = importlib.util.spec_from_file_location("align_markdown_tables", SCRIPT)
@@ -61,6 +62,11 @@ class TransformTests(unittest.TestCase):
         second, second_findings = ALIGNER.transform(output)
         self.assertEqual(second, output)
         self.assertEqual(second_findings, [])
+
+    def test_unsupported_unicode_dataset_fails_explicitly(self):
+        with patch("wcwidth.list_versions", return_value=["18.0.0"]):
+            with self.assertRaisesRegex(ALIGNER.OperationalError, "Unicode data 17.0.0"):
+                ALIGNER.transform("| A | B |\n| --- | --- |\n| x | y |\n")
 
     def test_over_cap_is_report_only(self):
         long_cell = "x" * 81

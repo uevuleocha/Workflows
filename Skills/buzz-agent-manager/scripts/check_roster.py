@@ -20,10 +20,13 @@ DEFAULT_DIGEST = Path(r"C:\Users\Admin\.buzz\AGENTS.md")
 CONTEXT_KEYS = ("BUZZ_ACP_CONTEXT_MESSAGE_LIMIT", "BUZZ_AGENT_MAX_CONTEXT_TOKENS")
 DISPLAY_ENV_KEYS = (*CONTEXT_KEYS, "CLAUDE_CODE_EFFORT_LEVEL")
 VALID_EFFORTS = {"low", "medium", "high", "xhigh", "max"}
+ANTIGRAVITY_EFFORTS = {"low", "medium", "high", "xhigh"}  # xhigh: Gemini 4 Hydrogen
+# Doc 3's roster column was shortened to "Effort" to fit the table width cap; accept the old name too.
+EFFORT_COLUMNS = ("Effort", "Effort level")
 VALID_PRONOUNS = {"she/her", "he/him", "they/them"}
 BARE_ALIASES = {"opus", "sonnet", "haiku", "fable"}
 BUILTIN_PERSONAS = {"Pollen", "Fizz", "Honey"}
-EXPECTED_COMMAND = {"claude": "buzz-acp", "codex": "buzz-acp", "buzz-agent": "buzz-acp"}
+EXPECTED_COMMAND = {"claude": "buzz-acp", "codex": "buzz-acp", "buzz-agent": "buzz-acp", "antigravity": "buzz-acp"}
 KNOWN_COMPAT_HOSTS = {"api.z.ai": "Z.ai", "api.deepseek.com": "DeepSeek"}
 
 
@@ -138,6 +141,16 @@ def parse_doc(path: Path) -> tuple[dict[str, dict], dict[str, dict], dict[str, s
     return entries, rows, standards
 
 
+def parse_test_seats(path: Path) -> frozenset[str]:
+    """Read deliberately kept test agents from doc 3's single `Test seats:` line."""
+    state = section(path.read_text(encoding="utf-8"), "## Current Roster State", "## Delegation Notes")
+    lines = re.findall(r"(?m)^Test seats:[ \t]*(.*)$", state)
+    if len(lines) > 1:
+        raise ValueError("expected at most one Test seats line")
+    names = [part.strip().strip("`") for part in lines[0].split(",")] if lines else []
+    return frozenset(name for name in names if name and safe_name(name) == name)
+
+
 def parse_digest(path: Path) -> dict[str, dict[str, str]]:
     text = path.read_text(encoding="utf-8")
     marker = "<!-- END BUZZ MANAGED -->"
@@ -163,12 +176,24 @@ def parse_digest(path: Path) -> dict[str, dict[str, str]]:
     return result
 
 
+def row_effort(row: dict) -> str:
+    for column in EFFORT_COLUMNS:
+        if column in row:
+            return safe_token(row.get(column))
+    return safe_token(None)
+
+
 def model_and_effort(definition: dict) -> tuple[str, str]:
     runtime = safe_token(definition.get("runtime"))
     raw = safe_token(definition.get("model"))
     match = re.fullmatch(r"(.+)\[([A-Za-z]+)\]", raw)
     if runtime == "codex" and match:
         return match.group(1), match.group(2).lower()
+    if runtime == "antigravity":
+        base, separator, effort = raw.rpartition("-")
+        if separator and base and effort in ANTIGRAVITY_EFFORTS:
+            return base, effort
+        return raw, "[unknown effort suffix]"
     if runtime == "claude":
         env = definition.get("env_vars")
         value = env.get("CLAUDE_CODE_EFFORT_LEVEL") if isinstance(env, dict) else None
@@ -232,8 +257,8 @@ def check_adapter(definitions: dict[str, dict]) -> tuple[int, int]:
             print(f"{name} | Adapter model {model} | found=unverified")
             unknowns += 1
             continue
-        print(f"{name} | Adapter model {model} | found={'yes' if found else 'no'}")
-        differences += not found
+        status = "yes" if found else "no (informational; pinned IDs pass through)"
+        print(f"{name} | Adapter model {model} | bundled list={status}")
     return differences, unknowns
 
 
@@ -285,10 +310,33 @@ def diff(name: str, field: str, panel: str, file: str) -> None:
     print(f"{name} | {field} | panel={panel} | file={file}")
 
 
-def check(definitions: dict[str, dict], instances: dict[str, dict], entries: dict[str, dict], rows: dict[str, dict], standards: dict[str, str], digest: dict[str, dict[str, str]]) -> tuple[int, int]:
+def expected_context_value(spec: str | None, runtime: str) -> str:
+    """Resolve a doc 3 context-limit cell supporting optional `(runtime: value)` overrides."""
+    if spec is None:
+        return safe_int(None)
+    match = re.fullmatch(r"\s*([^()]+?)(?:\s*\(([^)]+)\))?\s*", spec)
+    if match:
+        base = match.group(1).strip()
+        overrides: dict[str, str] = {}
+        if match.group(2):
+            for item in re.split(r"[,;]", match.group(2)):
+                if ":" in item:
+                    rt, val = item.split(":", 1)
+                    overrides[rt.strip().lower()] = val.strip()
+        raw = overrides.get(runtime.lower(), base)
+    else:
+        raw = spec.strip()
+    return "1000000" if raw == "1M" else safe_int(raw)
+
+
+def check(definitions: dict[str, dict], instances: dict[str, dict], entries: dict[str, dict], rows: dict[str, dict], standards: dict[str, str], digest: dict[str, dict[str, str]], test_seats: frozenset[str] = frozenset()) -> tuple[int, int]:
     differences = unknowns = 0
     for name in sorted(set(definitions) | set(instances) | set(entries) | set(rows) | set(digest)):
         definition, instance, entry, row = definitions.get(name), instances.get(name), entries.get(name), rows.get(name)
+        # A listed test seat is checked for nothing else.
+        if name in test_seats:
+            print(f"{name} | Test seat | panel={'/'.join('yes' if x else 'no' for x in (definition, instance))} | status=informational (doc 3 Test seats)")
+            continue
         if not all((definition, instance, entry, row, name in digest)):
             diff(name, "Name/record presence", "/".join("yes" if x else "no" for x in (definition, instance)), "/".join("yes" if x else "no" for x in (entry, row, name in digest)))
             differences += 1
@@ -300,6 +348,12 @@ def check(definitions: dict[str, dict], instances: dict[str, dict], entries: dic
             differences += 1
         model, effort = model_and_effort(definition)
         file_model = safe_token(row.get("Model"))
+        # Doc 3 may retain the full Antigravity selection, including its effort.
+        # Strip only a suffix consistent with the separate Effort level column.
+        if definition.get("runtime") == "antigravity":
+            file_base, suffix = model_and_effort({"runtime": "antigravity", "model": file_model})
+            if suffix in ANTIGRAVITY_EFFORTS and suffix == row_effort(row).lower():
+                file_model = file_base
         if model != file_model:
             diff(name, "Model", model, file_model)
             differences += 1
@@ -307,8 +361,11 @@ def check(definitions: dict[str, dict], instances: dict[str, dict], entries: dic
             if runtime == "claude" and model in BARE_ALIASES:
                 print(f"{name} | Model alias {model} | exact model=unverified until agent asked")
                 unknowns += 1
-        file_effort = safe_token(row.get("Effort level"))
+        file_effort = row_effort(row)
         if runtime == "claude" and effort not in VALID_EFFORTS:
+            diff(name, "Effort level", effort, file_effort)
+            differences += 1
+        elif runtime == "antigravity" and effort not in ANTIGRAVITY_EFFORTS:
             diff(name, "Effort level", effort, file_effort)
             differences += 1
         elif effort.lower() != file_effort.lower():
@@ -326,7 +383,7 @@ def check(definitions: dict[str, dict], instances: dict[str, dict], entries: dic
             print(f"{name} | CLAUDE_EFFORT | panel=present | status=not an input")
         if runtime != "claude" and "CLAUDE_CODE_EFFORT_LEVEL" in env:
             print(f"{name} | CLAUDE_CODE_EFFORT_LEVEL | panel=present | status=not used by runtime")
-        expected_lab = {"claude": "Anthropic", "codex": "OpenAI"}.get(runtime)
+        expected_lab = {"claude": "Anthropic", "codex": "OpenAI", "antigravity": "Google"}.get(runtime)
         if runtime == "buzz-agent":
             expected_lab = compatible_lab(env)
         if expected_lab and expected_lab != "unverified" and lab != expected_lab:
@@ -383,7 +440,7 @@ def check(definitions: dict[str, dict], instances: dict[str, dict], entries: dic
             differences += 1
         for key in CONTEXT_KEYS:
             observed = safe_int(env.get(key))
-            expected_value = "1000000" if standards.get(key) == "1M" else safe_int(standards.get(key))
+            expected_value = expected_context_value(standards.get(key), runtime)
             if key == "BUZZ_AGENT_MAX_CONTEXT_TOKENS" and runtime != "buzz-agent":
                 expected_value = "absent"
             if observed != expected_value:
@@ -410,8 +467,9 @@ def main() -> int:
         definitions, instances, count = load_app(args.app or app_path())
         entries, rows, standards = parse_doc(args.doc)
         digest = parse_digest(args.digest)
-        differences, unknowns = check(definitions, instances, entries, rows, standards, digest)
-        adapter_differences, adapter_unknowns = check_adapter(definitions)
+        test_seats = parse_test_seats(args.doc)
+        differences, unknowns = check(definitions, instances, entries, rows, standards, digest, test_seats)
+        adapter_differences, adapter_unknowns = check_adapter({name: item for name, item in definitions.items() if name not in test_seats})
         differences += adapter_differences
         unknowns += adapter_unknowns
     except (OSError, ValueError, json.JSONDecodeError) as exc:

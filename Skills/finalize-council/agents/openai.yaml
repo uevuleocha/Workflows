@@ -1,0 +1,6 @@
+interface:
+  display_name: "Finalize Council"
+  short_description: "Close an accepted Council Record"
+  default_prompt: "Use finalize-council to verify one exact Council Record and adjourn it through the council state helper after explicit user acceptance."
+policy:
+  allow_implicit_invocation: false

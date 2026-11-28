@@ -25,12 +25,12 @@ The script requires Python and `wcwidth` data for Unicode `17.0.0`. If that exac
 
 ## Commands
 
-From this skill folder:
+From the Workflows root, use an isolated runner pinned to the Unicode 17 dataset:
 
 ```text
-python -X utf8 scripts/align_markdown_tables.py check <source.md> --json
-python -X utf8 scripts/align_markdown_tables.py format <source.md> --output <staged.md> --json
-python -X utf8 scripts/test_align_markdown_tables.py
+uv run --no-project --with 'wcwidth==0.2.14' python -X utf8 Skills/markdown-table-aligner/scripts/align_markdown_tables.py check <source.md> --json
+uv run --no-project --with 'wcwidth==0.2.14' python -X utf8 Skills/markdown-table-aligner/scripts/align_markdown_tables.py format <source.md> --output <staged.md> --json
+uv run --no-project --with 'wcwidth==0.2.14' python -X utf8 Skills/markdown-table-aligner/scripts/test_align_markdown_tables.py
 ```
 
 Exit meanings:
@@ -83,17 +83,17 @@ The script itself never performs the editorial truncation or note creation descr
 
 ## Runtime Dependencies
 
-The helper script imports the third-party packages below. It checks them before doing work and, when one is missing, stops with a one-line message naming the package and its install command. Always install with `python -m pip install <install-name>` — never bare `pip`, which can resolve to a different interpreter than the one running the helper. To restore every Skills dependency in one command, run `python -m pip install -r Skills/requirements.txt` from the workspace root.
+The helper script imports the third-party package below. Use the isolated `uv run` commands above so other Python environments stay unchanged. The shared `Skills/requirements.txt` also pins the compatible version for anyone restoring all Skills dependencies.
 
-| Import name | Install name | Used for             | Minimum version |
-| ----------- | ------------ | -------------------- | --------------- |
-| wcwidth     | wcwidth      | Unicode width tables | 0.2.14          |
+| Import name | Install name | Used for             | Pinned version |
+| ----------- | ------------ | -------------------- | -------------- |
+| wcwidth     | wcwidth      | Unicode width tables | 0.2.14         |
 
-Note (wcwidth floor): the helper measures cells with `wcwidth.wcswidth(..., unicode_version="17.0.0")` and verifies `"17.0.0" in wcwidth.list_versions()` before any work. wcwidth 0.2.14 (released 2025-09-22) is the first release whose data tables include Unicode 17.0.0, so it is the demonstrated minimum; older releases hard-fail the version check.
+The helper measures cells with `wcwidth.wcswidth(..., unicode_version="17.0.0")` and verifies `"17.0.0" in wcwidth.list_versions()` before any work. Version 0.2.14 includes Unicode 17.0.0; version 0.9.4 exposes only Unicode 18.0.0 and fails this check. The minimum-only constraint allowed that incompatible release.
 
 ## Validation
 
-- Run `python -X utf8 scripts/test_align_markdown_tables.py` and require exit `0`.
+- Run the pinned test command above and require exit `0`.
 - Run the official folder-skill `quick_validate.py` with UTF-8 mode and require exit `0`.
 - Confirm the portable `## Markdown Table Alignment` section remains present.
 - Confirm formatting never overwrites its input or an existing output path.
