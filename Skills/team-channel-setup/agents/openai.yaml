@@ -1,0 +1,7 @@
+interface:
+  display_name: "Team Channel Setup"
+  short_description: "Write channel routing text for Buzz or OpenBot"
+  default_prompt: "Use $team-channel-setup to write a channel's routing text. Buzz Mode: one continuous paste-ready description line, Part 1 workspace routing block plus Part 2 channel purpose, with a mandatory character count against the 500-character cap; never calls the Buzz CLI. OpenBot Mode: the same text as the channel's instructions plus a short title, written with update_channel only on Uzo's word and read back."
+
+policy:
+  allow_implicit_invocation: true

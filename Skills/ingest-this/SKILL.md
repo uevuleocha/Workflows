@@ -1,6 +1,6 @@
 ---
 name: ingest-this
-description: Read, batch-digest, and synthesize any long source (a Buzz thread, a folder of documents, or a single long file/transcript) into durable batch checkpoints with per-batch Reread markers, a resumable run stamp, a standing re-entry prompt, and a plain-language Run Report under a dated ingest folder Archive\Live\Ingest\Subject\YYYY-MM-DD Topic\. Defaults to a single run (Run A) per ingest, with multi-run (B, C, ...) on request, and pairs with finalize-ingest to close and move the dated ingest folder to Archive\Historical\Ingest\Subject\. Use when the user invokes /ingest-this, $ingest-this, ingest this, do a process run, continue Run X, new run, make this multi-run, slash ingest this, or asks to resume or run a batched ingestion pass across a long thread, document folder, or transcript.
+description: Read, batch-digest, and synthesize any long source (a Buzz thread or OpenBot channel, a folder of documents, or a single long file/transcript) into durable batch checkpoints with per-batch Reread markers, a resumable run stamp, a standing re-entry prompt, and a plain-language Run Report under a dated ingest folder Archive\Live\Ingest\Subject\YYYY-MM-DD Topic\. Defaults to a single run (Run A) per ingest, with multi-run (B, C, ...) on request, and pairs with finalize-ingest to close and move the dated ingest folder to Archive\Historical\Ingest\Subject\. Use when the user invokes /ingest-this, $ingest-this, ingest this, do a process run, continue Run X, new run, make this multi-run, slash ingest this, or asks to resume or run a batched ingestion pass across a long thread, document folder, or transcript.
 ---
 
 # Ingest This
@@ -30,7 +30,7 @@ If the user asks to finalize, close, or move a completed ingest folder to `Archi
 | `doc-this`        | Writes reference docs in `Documentation` | Tracks batch progress and resume state in `Ingest`  |
 | `finalize-ingest` | Closes a completed dated ingest folder   | Creates, resumes, and updates live ingest runs      |
 
-`ingest-this` may call `markdown-table-aligner`, `exact-model-confirmation-gate`, and, when running inside Buzz, the Buzz CLI (`buzz-cli`).
+`ingest-this` may call `markdown-table-aligner`, `exact-model-confirmation-gate`, and, when running inside Buzz, the Buzz CLI (`buzz-cli`). Inside OpenBot it uses the OpenBot Mode below instead.
 
 ## Supported v1 Sources And Image Safety Rule
 
@@ -177,20 +177,20 @@ Every file created or updated by `ingest-this` (`0.) Run Stamp.md`, `1.) Process
 2. `## Agent Provenance` (5-row canonical table).
 3. `## Current Position` table with these mandatory fields:
 
-| Field                               | Required Content                                                   |
-| ----------------------------------- | ------------------------------------------------------------------ |
-| `Source type`                       | `Buzz thread`, `Document folder`, or `Single file / transcript`    |
-| `Source location`                   | Channel name + UUID + thread root ID, or workspace-relative path   |
-| `Local snapshot path`               | Path to the cached `<Workspace>\tmp\...` dump (when applicable)    |
-| `Dated ingest folder`               | `<YYYY-MM-DD> <Topic>`                                             |
-| `Run mode`                          | `Single-run (default)` or `Multi-run`                              |
-| `Active run`                        | `Run A`, `Run B`, etc.                                             |
-| `Run status`                        | `In progress (<done>/<total> batches)` or `Complete (...)`         |
-| `Last batch saved`                  | Relative path to the last saved batch file (and report when done)  |
-| `Last item/message processed (no.)` | Sequential integer index (`1`-based) of the last completed item    |
-| `Last item/message processed (ID)`  | Event ID, relative file path, or line range of the last item       |
-| `Last item/message processed time`  | ISO timestamp or file mtime of the last completed item             |
-| `Next item/message to process`      | Exact next integer index (`N+1`) or `None unless new items arrive` |
+| Field                               | Required Content                                                                |
+| ----------------------------------- | ------------------------------------------------------------------------------- |
+| `Source type`                       | `Buzz thread`, `OpenBot channel`, `Document folder`, `Single file / transcript` |
+| `Source location`                   | Channel name + UUID + thread root ID, or workspace-relative path                |
+| `Local snapshot path`               | Path to the cached `<Workspace>\tmp\...` dump (when applicable)                 |
+| `Dated ingest folder`               | `<YYYY-MM-DD> <Topic>`                                                          |
+| `Run mode`                          | `Single-run (default)` or `Multi-run`                                           |
+| `Active run`                        | `Run A`, `Run B`, etc.                                                          |
+| `Run status`                        | `In progress (<done>/<total> batches)` or `Complete (...)`                      |
+| `Last batch saved`                  | Relative path to the last saved batch file (and report when done)               |
+| `Last item/message processed (no.)` | Sequential integer index (`1`-based) of the last completed item                 |
+| `Last item/message processed (ID)`  | Event ID, relative file path, or line range of the last item                    |
+| `Last item/message processed time`  | ISO timestamp or file mtime of the last completed item                          |
+| `Next item/message to process`      | Exact next integer index (`N+1`) or `None unless new items arrive`              |
 
 4. `## Run <Letter> Batch Plan` table (`Batch | Items / Scope | File | Status | Reread`) for each run, where `Reread` is `SETTLED` or `OPEN`.
 5. `## Reading Level Summary` table (`Source / File | Reading Level | Scope / Notes`).
@@ -198,11 +198,21 @@ Every file created or updated by `ingest-this` (`0.) Run Stamp.md`, `1.) Process
 
 See `references/templates.md` for copy-ready Markdown templates for all four file types.
 
+## OpenBot Mode
+
+Runs when this skill is invoked inside OpenBot; the Buzz steps above and below stay the Buzz Mode. Only these points differ:
+
+- **Source type `OpenBot channel`** (in place of a Buzz thread): export the channel once with `openbot.channel_history` (page back with `beforeSequence`; read a long message in full with `messageId` and `offset` while `nextOffset` is set) into `<Workspace>\tmp\`, order by `sequence` (channel history carries no time), and number from `1`. Never re-fetch per batch. Batch sizing follows the Buzz thread rule.
+- **Batch plan and progress:** announce the batch plan and post the one-line progress note after every 1 to 2 batches as plain text in the current OpenBot chat or channel task. When answering an assigned channel task, the final result goes once with `openbot.channel_result`.
+- **Exact model:** see step 2 of Agent Provenance And Exact Model Gate below.
+- Record `Source type` as `OpenBot channel`.
+
 ## Agent Provenance And Exact Model Gate
 
 Before creating or updating any durable file under `Archive\Live\Ingest\` or `Archive\Historical\Ingest\`:
 1. Run `exact-model-confirmation-gate` once per stable session to resolve the exact active model identifier (`Original writing LLM` / `Model` column).
 2. If runtime-log fallback is required in Buzz, protect the log read with `tread-lightly` (`buzz_log_model.py --pubkey <64-hex>`) and include the `Mode = Tread Lightly (re-armed: runtime log)` footer in the turn response.
+   In OpenBot Mode there is no runtime log: the gate's OpenBot own-record lookup (`openbot.read_agent` with no agent ID, model only) is the fallback, so `buzz_log_model.py` and the runtime-log `tread-lightly` re-arm are not used.
 3. Populate `Original writing agent` with the acting identity (including any `Acting Agent (for Scheduled Agent)` substitution attribution) and `Original writing LLM` with the gate-verified model string.
 
 ## Checklist Tick Discipline
@@ -240,7 +250,7 @@ If any table reports misalignment, run `format --output "<tmp-file>" "<target-ma
 All Markdown pipe tables produced by `ingest-this` must obey the workspace table contract:
 - Pad cells with spaces so every `|` column delimiter aligns vertically across the header, separator, and all data rows.
 - Use ASCII-only table syntax and punctuation (`|`, `-`, `:`, `->`, `--`, `...`) inside tables so column alignment stays identical across editors and terminals.
-- Keep every individual cell to **80 characters or fewer** and total table width within **~120 display columns**. Move long prose or multi-sentence explanations into bullets below the table.
+- Keep every individual cell to **80 characters or fewer** and total table width within **~160 display columns (up to 175 passes)**. Move long prose or multi-sentence explanations into bullets below the table.
 - **Validation check**: every generated or modified Markdown file containing a pipe table must pass `align_markdown_tables.py check` with `misaligned_tables = 0` and exit code `0`.
 
 ## Validation

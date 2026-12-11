@@ -1,6 +1,6 @@
 ---
 name: finalize-idea
-description: Move a completed idea from the subject's Archive/Live/Ideas/1.) Ideas.md to its Archive/Historical/Ideas/1.) Finalized Ideas.md, keeping its number unchanged, cleaning the entry for readability if it was written by hand, and reconciling that subject's Next idea number counter upward when a hand-written entry has left it stale. In Buzz mode, also finds that idea's Ideas-channel message by its number and subject and marks it done with a fixed set of ten reactions, never by editing the message. Use when the user invokes /finalize-idea, asks to finalize an idea, or marks an idea complete by number.
+description: Move a completed idea from the subject's Archive/Live/Ideas/1.) Ideas.md to its Archive/Historical/Ideas/1.) Finalized Ideas.md, keeping its number unchanged, cleaning the entry for readability if it was written by hand, and reconciling that subject's Next idea number counter upward when a hand-written entry has left it stale. In Buzz mode, also finds that idea's Ideas-channel message by its number and subject and marks it done with a fixed set of ten reactions, never by editing the message. In OpenBot mode, OpenBot channels have no reactions, so it posts one DONE ✅ message naming the idea number and subject in the Ideas channel instead. Use when the user invokes /finalize-idea, asks to finalize an idea, or marks an idea complete by number.
 ---
 
 # Finalize Idea
@@ -32,6 +32,8 @@ Are you running in native (this chat) or Buzz?
 ```
 
 Auto-detection may be offered as a suggestion but never decides.
+
+Inside OpenBot the runtime itself says so (authoritative, not a guess), so use OpenBot mode without asking: step 5 then follows Marking Done In OpenBot.
 
 ## The Two Idea Files
 
@@ -94,7 +96,7 @@ substitute for a number.
 2. Clean the entry for readability if it has not already been cleaned. See Cleaning On Move below.
 3. Move the entry from that subject's `1.) Ideas.md` to that subject's `1.) Finalized Ideas.md`, keeping its number unchanged.
 4. Reconcile that subject's `Next idea number` line. See Reconciling The Counter below.
-5. In Buzz mode only: find the idea's message in the Ideas channel by its number and subject and mark it done with reactions. See Marking Done In Buzz below.
+5. In Buzz mode only: find the idea's message in the Ideas channel by its number and subject and mark it done with reactions. See Marking Done In Buzz below. In OpenBot mode, see Marking Done In OpenBot below instead.
 6. Report what moved, where, whether cleaning was applied, and whether the counter was corrected.
 
 Never decrement the `Next idea number` line. Numbers are permanent identifiers, not slots.
@@ -198,6 +200,23 @@ The full set is the marker. A fixed, complete set means "finalized" is a single 
 
 The emoji list is configuration, not doctrine -- the user may change it. Keep it as the single list above so there is one place to edit.
 
+## Marking Done In OpenBot
+
+OpenBot mode only, a separate mode; Marking Done In Buzz stays the Buzz behaviour. This runs after the entry has already been moved and the counter reconciled.
+
+OpenBot channels have no reactions (`openbot.react_to_user_message` reacts only to the current user message), and agents cannot edit channel messages, so the ten-reaction marker has no OpenBot equivalent. In its place, the done mark is one new message in the Ideas channel, exactly:
+
+```text
+DONE ✅ Idea N: <Subject>
+```
+
+`N` is the idea's number and `<Subject>` its subject folder, so the number and subject resolve to one idea as the mirror does. The mirror itself is never touched, found, quoted, or replied to.
+
+1. Take the Ideas channel ID from the current channel's instructions (`openbot.list_channels`), never from memory and never by name: several channels share the name `1.) Ideas`. If the instructions do not name it, ask.
+2. If this run is **in** that Ideas channel, post the done line as your own result (`openbot.channel_result` when answering a channel task), and nothing else in that message.
+3. If this run is anywhere else, call `openbot.send_to_channel` once with that Ideas channel ID and `recipientAgentIds` set to one member of that Ideas channel (yourself when `openbot.list_channels` lists you as a member, otherwise the channel's lead). The text is the whole brief: the member must publish exactly the done line as its result and nothing else (no sign-off, no footer, no comment), and must not act on the idea. Report the done line as handed to that member, not as posted, until its result comes back.
+4. If neither way works, do nothing visual: report that the idea files are finalized and the Ideas channel has no done mark. Never edit the mirror and never post anything but the done line.
+
 ## Boundaries
 
 - Never modify `wiki-schema.md` or write into `wiki/`.
@@ -207,6 +226,7 @@ The emoji list is configuration, not doctrine -- the user may change it. Keep it
 - Never rewrite, paraphrase, or improve an idea while cleaning it, and never clean an entry that is already clean.
 - Never invent a channel UUID; take it from the current channel's description or ask.
 - Never edit a mirrored idea message; mark it done with reactions only.
+- In OpenBot mode, mark an idea done only with the one `DONE ✅ Idea N: <Subject>` message; send the Ideas channel nothing else.
 - Never mark a message whose number and subject do not match exactly, and never guess between duplicates -- except a legacy mirror carrying no `Subject:` line, resolved by number alone when exactly one such message exists.
 - Never resolve a number-only match to a legacy mirror when more than one message carries that number.
 - Never leave a dangling or doubled `---` separator in either idea file after a move.

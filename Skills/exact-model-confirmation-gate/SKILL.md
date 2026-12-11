@@ -41,6 +41,7 @@ Run these steps before the caller's first durable-artifact write:
 2. Otherwise inspect only authoritative current runtime or session metadata supplied by the active platform, task, or session. A current-model field is valid evidence; a model catalog, provider label, agent name, remembered value from another task, or configured default is not.
 3. If authoritative evidence supplies a full exact identity, cache and return it.
 4. **Buzz-managed agents only:** when steps 2-3 found nothing and the agent runs under Buzz's `buzz-acp` harness, run the protected Buzz runtime-log lookup below before asking. If it returns `status: ok`, cache and return its `model` with source `protected current-session lookup`.
+   **OpenBot agents only:** when steps 2-3 found nothing and the agent runs inside OpenBot, run the OpenBot own-record lookup below before asking. If it returns `status: ok`, cache and return its `model` with source `protected current-session lookup`.
 5. If authoritative evidence cannot safely establish the exact identity and an interactive user is available, stop the pending artifact write and ask once: `What exact model is running this chat?` Validate the answer, then cache and return it.
 6. If the user cannot identify the model, no user is available, or the identity remains safely unresolvable after the permitted attempt, return `Not recorded` as the honest fallback.
 
@@ -92,6 +93,16 @@ python -X utf8 <skill>/scripts/buzz_log_model.py
 - `status: default` (`model=(agent default)`) or `status: missing` is not evidence. A configured default is not proof of the running model, so fall through to asking the user once.
 - Run it under `tread-lightly`, and only for your own identity. Never read, quote, or search another agent's log for this purpose, and never display surrounding log lines.
 
+### OpenBot Own-Record Lookup
+
+Inside OpenBot, the agent record names the model the app runs this agent with. This is the OpenBot equivalent of the Buzz start line, and it is a tool result, not a file, so it needs no `tread-lightly`:
+
+- Call `openbot.read_agent` with **no** `agentId`, so it returns only your own record. Never use another agent's record as evidence of your model.
+- Pass the record to `interpret_openbot_agent` in `scripts/model_gate_policy.py`, or apply its rule by hand: it keeps only `provider`, `model`, and `reasoningEffort`, and returns `status`, `model`, and `effort`.
+- `status: ok` only when `model` is an exact identity and `usageLimitReturn` is empty. A set `usageLimitReturn` means the agent is on a backup model after a usage limit or provider error, so the record may not name the running model: `status: backup` is not evidence, so fall through to asking the user once.
+- `reasoningEffort` is effort, never part of the model. A missing or family-only `model` gives `status: missing`, which is not evidence.
+- Use only the model field. Never copy, quote, or log the rest of the record (profile, account, folders, routines, servers).
+
 ## Caller Contract
 
 The calling durable-artifact skill must:
@@ -133,9 +144,11 @@ python -X utf8 scripts/test_model_gate_policy.py
 python -X utf8 scripts/validate_carriers.py --workspace-root <Workflows-root>
 ```
 
-The policy suite must cover the Buzz runtime-log lookup (newest own start line, relay filter, effort stripped, default and missing still ask), authoritative runtime resolution, user confirmation, stable-session reuse, proactive model change, agent/task/environment invalidation, reasoning-effort exclusion, unsafe lookup refusal, protected field-minimized lookup, unattended fallback, and append-only history.
+The policy suite must cover the Buzz runtime-log lookup (newest own start line, relay filter, effort stripped, default and missing still ask), the OpenBot own-record lookup (exact model accepted, effort kept apart, backup, missing, and family-only still ask), authoritative runtime resolution, user confirmation, stable-session reuse, proactive model change, agent/task/environment invalidation, reasoning-effort exclusion, unsafe lookup refusal, protected field-minimized lookup, unattended fallback, and append-only history.
 
 The carrier validator must confirm the complete expected carrier set uses the byte-identical canonical caller block from `references/canonical-caller-block.md`, every carrier README names this dependency, both creator-governance skills enforce future adoption, and no unexpected carrier variant exists.
+
+The local master's `scripts/validate_carriers.py` is the reference carrier set. A platform copy whose set differs is out of date (as of 2026-12-10 the Claude and Codex copies lack `benchmark-this`, which does carry the canonical block); the global sync brings it into step, and a platform copy is never edited first.
 
 ## Validation
 

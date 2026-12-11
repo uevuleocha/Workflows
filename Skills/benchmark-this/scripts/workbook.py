@@ -21,7 +21,7 @@ def append_observations(sheet, observations):
     return {pair: n for n, pair in enumerate(observations, 2)}
 
 
-def new_workbook(models, obs, raw, indexes, seats, quota, prior, changes, provenance, event, previous_label):
+def new_workbook(models, obs, raw, indexes, seats, quota, prior, changes, provenance, event, previous_label, platform="Buzz"):
     workbook = Workbook()
     raw_sheet = workbook.active
     raw_sheet.title = "Raw Scores"
@@ -30,7 +30,7 @@ def new_workbook(models, obs, raw, indexes, seats, quota, prior, changes, proven
     weights = workbook.create_sheet("Role Weights")
     role = workbook.create_sheet("Role Scores")
     pareto = workbook.create_sheet("Cost Speed Pareto")
-    mapping = workbook.create_sheet("Buzz Seat Mapping")
+    mapping = workbook.create_sheet(f"{platform} Seat Mapping")
 
     append_text(norm, ("Model x Effort", *raw))
     append_text(weights, ("Profile", *raw, "Total"))

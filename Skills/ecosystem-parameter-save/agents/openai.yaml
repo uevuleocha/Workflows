@@ -1,0 +1,4 @@
+interface:
+  display_name: "Ecosystem Parameter Save"
+  short_description: "Reset cTrader saves to code defaults, then propagate"
+  default_prompt: "Use $ecosystem-parameter-save to reset one asset's cTrader save to the code defaults, or propagate the owner's example to the assets he names."

@@ -86,8 +86,8 @@ def markdown_table(headers: list[str], rows: list[list[object]]) -> list[str]:
         max(display_width(row[index]) for row in normalized)
         for index in range(len(headers))
     ]
-    if sum(widths) + (3 * len(widths)) + 1 > 120:
-        raise BrainstormError("Markdown table exceeds 120 display columns.")
+    if sum(widths) + (3 * len(widths)) + 1 > 175:  # aim for 160; up to 175 passes
+        raise BrainstormError("Markdown table exceeds 175 display columns.")
 
     def render_row(row: list[str]) -> str:
         cells = [

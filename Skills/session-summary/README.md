@@ -8,6 +8,10 @@ Explicit invocation runs in one pass: the skill infers the required values, save
 
 The skill selects its mode automatically from runtime context. Outside Buzz it stays platform-neutral (Mode A). When authoritative runtime context establishes that the writer is a named agent operating inside Buzz, Mode B activates automatically: the ACTS narrative additionally names material actors and preserves assignment, contribution, correction, approval, handoff, and ownership context, and the summary gains a compact `## Buzz Resume Cues` section (per-agent prior contribution, open ownership, first pickup source). Mode B is evidence-honest - it records only evidenced participation and never reconstructs hidden reasoning or lost session state.
 
+## OpenBot continuity mode
+
+Inside OpenBot, Mode C activates automatically on authoritative OpenBot context. It adds the same participation narrative as Mode B and an `## OpenBot Resume Cues` section, reads further back with OpenBot's channel or chat history only when the scope needs it, and ends by telling Uzo he can press New conversation or start a new chat with the summary path. It never starts one itself.
+
 ## Depended on by
 
 Other skills call `session-summary` as a mandatory closing step. If you adopt any of these, adopt `session-summary` too:

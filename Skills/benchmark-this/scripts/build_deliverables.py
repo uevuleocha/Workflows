@@ -11,7 +11,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 from benchmark_data import CHARTS, comparison_table, deltas, index_rows, key, load_run, markdown_table
-from benchmark_data import prior_observations, roster_from_doc, scoring
+from benchmark_data import platform_label, prior_observations, roster_for, scoring
 from workbook import new_workbook
 
 
@@ -89,7 +89,7 @@ def summary(run, models, scores, indexes, changes, prior, previous_label, limit)
     return "\n".join([
         cohort, "", caveat, "", comparison_table(models, scores, indexes), "",
         "### Subscription and quota", "", *quota_bullets(run), "",
-        "### Buzz seat verdicts", "", *seat_bullets(run["seats"], models, scores), "",
+        f"### {platform_label(run)} seat verdicts", "", *seat_bullets(run["seats"], models, scores), "",
         "### Changes since the prior run", "", *delta_bullets(changes, prior, previous_label, limit),
     ])
 
@@ -210,7 +210,7 @@ def new_deck(run, models, scores, indexes, charts, fields, event, changes, prior
     efforts = sorted({pair[1] for pair in models})
     text_slides("AI Model x Effort Benchmark", [
         f"{run['topic']} · {run['date']}",
-        f"{len(models)} variants · {len(run['seats'])} Buzz seats · {len(charts)} native charts",
+        f"{len(models)} variants · {len(run['seats'])} {platform_label(run)} seats · {len(charts)} native charts",
         ("Mixed efforts" if len(efforts) > 1 else "Matched effort label") + " · " + ", ".join(efforts),
         "Role scores are cohort-relative. API cost and subscription quota are separate measures.",
     ])
@@ -222,7 +222,7 @@ def new_deck(run, models, scores, indexes, charts, fields, event, changes, prior
     for i, path in sorted(charts.items()):
         picture_slide(f"Native chart {i} · {CHARTS[i - 1]}", path)
     text_slides("Subscription evidence", quota_bullets(run))
-    text_slides("Buzz seat verdicts", seat_bullets(run["seats"], models, scores))
+    text_slides(f"{platform_label(run)} seat verdicts", seat_bullets(run["seats"], models, scores))
     text_slides("Changes since the prior run", delta_bullets(changes, prior, previous_label, 4))
     text_slides("Agent provenance", [f"{field} — {value}" for field, value in fields])
     text_slides("Agent change log", [" · ".join(event)])
@@ -278,7 +278,7 @@ def generate(args):
     with TemporaryDirectory(prefix="benchmark-package-", dir=args.scratch) as stage:
         folder = Path(stage)
         workbook_path = folder / f"1.) AI Model x Effort Benchmark Workbook{suffix}.xlsx"
-        deck_path = folder / f"2.) AI Model x Effort Analysis & Buzz Roster Deck{suffix}.pptx"
+        deck_path = folder / f"2.) AI Model x Effort Analysis & {platform_label(run)} Roster Deck{suffix}.pptx"
         report_path = folder / f"3.) AI Model x Effort Benchmark Report{suffix}.md"
         body = summary(run, models, scores, indexes, changes, prior, previous_label, 25)
         report_path.write_text(report_text(run, obs, charts, fields, event, body, args.archive_images), encoding="utf-8")
@@ -287,7 +287,7 @@ def generate(args):
         if check.returncode:
             raise ValueError(f"Markdown aligner failed ({check.returncode}): {check.stdout} {check.stderr}")
         workbook = new_workbook(models, obs, raw, indexes, run["seats"], run.get("quota", []), prior,
-                                changes, fields, event, previous_label)
+                                changes, fields, event, previous_label, platform_label(run))
         workbook.save(workbook_path)
         workbook.close()
         new_deck(run, models, scores, indexes, charts, fields, event, changes, prior, previous_label).save(deck_path)
@@ -300,9 +300,9 @@ def generate(args):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--list-roster", type=Path, help="Print current Doc 3 seats as JSON without writing")
+    parser.add_argument("--list-roster", type=Path, help="Print current Doc 3 or OpenBot roster seats as JSON without writing")
     parser.add_argument("--data", type=Path)
-    parser.add_argument("--roster", type=Path, help="Doc 3 to reconcile against the input seats")
+    parser.add_argument("--roster", type=Path, help="Doc 3 or the OpenBot roster doc to reconcile against the input seats")
     parser.add_argument("--images", type=Path, help="Directory of staged native PNGs, or an empty directory")
     parser.add_argument("--output", type=Path, help="New data output directory, with an existing parent")
     parser.add_argument("--archive-images", type=Path, help="Matching new archive images directory")
@@ -315,7 +315,7 @@ def main():
         if args.list_roster:
             import json
 
-            print(json.dumps(roster_from_doc(args.list_roster), ensure_ascii=False, indent=2))
+            print(json.dumps(roster_for(args.list_roster), ensure_ascii=False, indent=2))
             return 0
         for field in ("data", "images", "output", "scratch", "aligner"):
             if getattr(args, field) is None:

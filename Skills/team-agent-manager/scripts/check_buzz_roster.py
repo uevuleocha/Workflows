@@ -15,6 +15,18 @@ from pathlib import Path
 from urllib.parse import urlparse
 from urllib.request import urlopen
 
+from roster_common import (
+    VALID_PRONOUNS,
+    diff_line,
+    parse_table,
+    safe_description,
+    safe_int,
+    safe_name,
+    safe_pronouns,
+    safe_token,
+    section,
+)
+
 DEFAULT_DOC = Path(r"C:\Users\Admin\Uzzys Universe\Archive\Live\Documentation\Personal\Buzz\3.) Buzz Agent Instructions.md")
 DEFAULT_DIGEST = Path(r"C:\Users\Admin\.buzz\AGENTS.md")
 CONTEXT_KEYS = ("BUZZ_ACP_CONTEXT_MESSAGE_LIMIT", "BUZZ_AGENT_MAX_CONTEXT_TOKENS")
@@ -23,7 +35,6 @@ VALID_EFFORTS = {"low", "medium", "high", "xhigh", "max"}
 ANTIGRAVITY_EFFORTS = {"low", "medium", "high", "xhigh"}  # xhigh: Gemini 4 Hydrogen
 # Doc 3's roster column was shortened to "Effort" to fit the table width cap; accept the old name too.
 EFFORT_COLUMNS = ("Effort", "Effort level")
-VALID_PRONOUNS = {"she/her", "he/him", "they/them"}
 BARE_ALIASES = {"opus", "sonnet", "haiku", "fable"}
 BUILTIN_PERSONAS = {"Pollen", "Fizz", "Honey"}
 EXPECTED_COMMAND = {"claude": "buzz-acp", "codex": "buzz-acp", "buzz-agent": "buzz-acp", "antigravity": "buzz-acp"}
@@ -35,33 +46,6 @@ def app_path() -> Path:
     if not root:
         raise ValueError("APPDATA is unavailable")
     return Path(root) / "xyz.block.buzz.app" / "agents" / "managed-agents.json"
-
-
-def safe_name(value: object) -> str:
-    text = str(value or "")
-    return text if re.fullmatch(r"[A-Za-z][A-Za-z0-9_-]{0,39}", text) else "[invalid name]"
-
-
-def safe_token(value: object) -> str:
-    text = str(value or "")
-    return text if re.fullmatch(r"[A-Za-z0-9_.\[\]-]{1,80}", text) else "[unsafe or absent]"
-
-
-def safe_int(value: object) -> str:
-    text = str(value or "")
-    return text if re.fullmatch(r"[0-9]{1,10}", text) else "absent"
-
-
-def safe_description(value: object) -> str:
-    """Display a public description only if it has a small, plain-text shape."""
-    if not isinstance(value, str) or not re.fullmatch(r"[A-Za-z0-9 ,.'()/-]{1,200}|[A-Za-z0-9 ,.'()/-]+ --> [A-Za-z0-9 ,.'()/-]+", value):
-        return "[unsafe or absent]"
-    return value if not re.search(r"(?i)(api.?key|token|secret|password|https?://)", value) else "[unsafe or absent]"
-
-
-def safe_pronouns(value: object) -> str:
-    text = str(value or "")
-    return text if text in VALID_PRONOUNS else "[invalid or absent]"
 
 
 def load_app(path: Path) -> tuple[dict[str, dict], dict[str, dict], int]:
@@ -88,16 +72,6 @@ def load_app(path: Path) -> tuple[dict[str, dict], dict[str, dict], int]:
     return definitions, instances, len(records)
 
 
-def section(text: str, start: str, end: str) -> str:
-    before, marker, tail = text.partition(start)
-    if not marker:
-        raise ValueError("required documentation section missing")
-    body, marker, after = tail.partition(end)
-    if not marker:
-        raise ValueError("documentation section end missing")
-    return body
-
-
 def parse_doc(path: Path) -> tuple[dict[str, dict], dict[str, dict], dict[str, str]]:
     text = path.read_text(encoding="utf-8")
     roster = section(text, "## Roster\n", "## Current Roster State")
@@ -121,18 +95,7 @@ def parse_doc(path: Path) -> tuple[dict[str, dict], dict[str, dict], dict[str, s
             "description": (re.search(r"(?m)^\| Description\s*\|\s*`?([^|`]+?)`?\s*\|", block).group(1).strip() if re.search(r"(?m)^\| Description\s*\|\s*`?([^|`]+?)`?\s*\|", block) else None),
             "charter_complete": bool(full and all(re.search(r"(?m)^" + re.escape(key) + r":?", full.group(1)) for key in ("Name", "Pronouns", "Personality", "Nationality & Dialect", "Role", "Model", "Sign off for Agent Provenance and Changelog"))),
         }
-    rows: dict[str, dict] = {}
-    header = None
-    for line in state.splitlines():
-        if not line.startswith("|"):
-            continue
-        cells = [cell.strip().strip("`") for cell in line.strip().strip("|").split("|")]
-        if cells and cells[0] == "Seat":
-            header = cells
-        elif header and len(cells) == len(header) and not set(cells[0]) <= {"-", ":", " "}:
-            row = dict(zip(header, cells))
-            if row.get("Agent"):
-                rows[row["Agent"]] = row
+    rows: dict[str, dict] = parse_table(state, "Seat", "Agent")
     config = section(text, "## Standard Configuration For Every Agent", "## Roster")
     standards = {}
     for key in ("Parallelism", *CONTEXT_KEYS):
@@ -307,7 +270,7 @@ def compatible_lab(env: dict) -> str:
 
 
 def diff(name: str, field: str, panel: str, file: str) -> None:
-    print(f"{name} | {field} | panel={panel} | file={file}")
+    diff_line(name, field, panel, file, "panel")
 
 
 def expected_context_value(spec: str | None, runtime: str) -> str:

@@ -93,8 +93,63 @@ def roster_from_doc(path):
     return roster
 
 
+EFFORTS = {"minimal", "low", "medium", "high", "xhigh", "max"}
+
+
+def roster_from_openbot_doc(path):
+    """Read active seats from the OpenBot roster doc's `## Roster` table (Agent, Seat, Provider, MxEL)."""
+    source = path.read_text(encoding="utf-8-sig")
+    section = re.search(r"(?ms)^## Roster[ \t]*\r?\n(.*?)(?=^## |\Z)", source)
+    if not section:
+        raise ValueError("Roster heading missing in the OpenBot roster doc")
+    fields = ("Agent", "Seat", "Provider", "MxEL")
+    headers = None
+    roster = []
+    for line in section[1].splitlines():
+        if not line.startswith("|"):
+            if roster:
+                break
+            continue
+        cells = [cell.strip().strip(chr(96) + "*") for cell in line.strip().strip("|").split("|")]
+        if headers is None:
+            if set(fields).issubset(cells):
+                headers = cells
+            continue
+        if cells and all(re.fullmatch(r":?-+:?", cell) for cell in cells):
+            continue
+        if len(cells) != len(headers):
+            raise ValueError("Malformed OpenBot Roster row")
+        mxel = cells[headers.index("MxEL")].split()
+        if len(mxel) != 2 or mxel[1].lower() not in EFFORTS:
+            raise ValueError(f"OpenBot MxEL must be '<model> <effort>': {' '.join(mxel)}")
+        row = {"seat": cells[headers.index("Seat")], "agent": cells[headers.index("Agent")],
+               "model": mxel[0], "effort": mxel[1], "lab": cells[headers.index("Provider")]}
+        require_text(row, "seat", "agent", "model", "effort", "lab")
+        roster.append(row)
+    if not roster:
+        raise ValueError("OpenBot Roster table is empty or its schema changed")
+    unique(roster, lambda r: (r["seat"], r["agent"]), "roster seat")
+    return roster
+
+
+def roster_for(path):
+    """Buzz Doc 3 when it has Current Roster State; otherwise the OpenBot roster doc."""
+    source = path.read_text(encoding="utf-8-sig")
+    if re.search(r"(?m)^## Current Roster State[ \t]*\r?$", source):
+        return roster_from_doc(path)
+    return roster_from_openbot_doc(path)
+
+
+def platform_label(run):
+    platform = run.get("platform", "buzz")
+    if platform not in ("buzz", "openbot"):
+        raise ValueError("platform must be buzz or openbot")
+    return "OpenBot" if platform == "openbot" else "Buzz"
+
+
 def load_run(path, roster_path=None):
     run = json.loads(path.read_text(encoding="utf-8-sig"))
+    platform_label(run)
     require_text(run, "date", "topic", "content_owner", "agent", "writing_model")
     if date.fromisoformat(run["date"]).isoformat() != run["date"]:
         raise ValueError("Run date must be YYYY-MM-DD")
@@ -118,7 +173,7 @@ def load_run(path, roster_path=None):
             raise ValueError(f"Invalid model, role profile, or verdict for {row['seat']}")
     unique(seats, lambda r: (r["seat"], r["agent"]), "seat")
     if roster_path:
-        actual = {(r["seat"], r["agent"], r["lab"], *key(r)) for r in roster_from_doc(roster_path)}
+        actual = {(r["seat"], r["agent"], r["lab"], *key(r)) for r in roster_for(roster_path)}
         received = {(r["seat"], r["agent"], r["lab"], *key(r)) for r in seats}
         if actual != received:
             raise ValueError(f"Manifest seats differ from Doc 3; missing={sorted(actual - received)}, extra={sorted(received - actual)}")
@@ -218,7 +273,7 @@ def markdown_table(headers, rows, caps=None):
     for i in range(len(headers)):
         if any(row[i] != " ".join(str(source[i]).split()) for source, row in zip(rows, raw)):
             widths[i] = max(widths[i], 24)
-    while sum(widths) + 3 * len(headers) + 1 > 120:
+    while sum(widths) + 3 * len(headers) + 1 > 160:  # aim for 160; up to 175 passes
         available = [i for i, width in enumerate(widths) if width > max(len(headers[i]), 26)]
         if not available:
             break

@@ -5,7 +5,7 @@ from __future__ import annotations
 import unittest
 
 from buzz_log_model import interpret, newest_start_model
-from model_gate_policy import GateCache, SessionFingerprint, append_only, is_exact_identity, resolve
+from model_gate_policy import GateCache, SessionFingerprint, append_only, interpret_openbot_agent, is_exact_identity, resolve
 
 
 class ModelGatePolicyTests(unittest.TestCase):
@@ -102,6 +102,29 @@ class ModelGatePolicyTests(unittest.TestCase):
         default_line = [f"T1 buzz-acp starting: relay=wss://r.example pubkey={me} model=(agent default) agents=3"]
         self.assertEqual(interpret(newest_start_model(default_line, me, None))["status"], "default")
         self.assertEqual(interpret(newest_start_model([], me, None))["status"], "missing")
+        self.assertEqual(resolve(fingerprint=self.session).status, "ask_user")
+
+    def test_openbot_own_record_gives_exact_model_without_effort(self) -> None:
+        record = {"provider": "claude", "model": "claude-opus-5-5", "reasoningEffort": "high",
+                  "usageLimitReturn": None, "description": "never copied", "mcpServers": [{"name": "x"}]}
+        result = interpret_openbot_agent(record)
+        self.assertEqual(result, {"status": "ok", "model": "claude-opus-5-5", "effort": "high"})
+        decision = resolve(
+            fingerprint=self.session,
+            lookup_model=result["model"],
+            lookup_unavoidable=True,
+            lookup_protected=True,
+            lookup_current_session=True,
+        )
+        self.assertEqual((decision.model, decision.source), ("claude-opus-5-5", "protected current-session lookup"))
+
+    def test_openbot_backup_missing_or_family_only_still_asks(self) -> None:
+        backup = {"model": "claude-opus-5-5", "reasoningEffort": "high", "usageLimitReturn": {"model": "claude-opus-5-5"}}
+        self.assertEqual(interpret_openbot_agent(backup)["status"], "backup")
+        self.assertEqual(interpret_openbot_agent({"model": None})["status"], "missing")
+        self.assertEqual(interpret_openbot_agent({"model": "claude"})["status"], "missing")
+        self.assertEqual(interpret_openbot_agent({"model": "gpt-6-sol[high]"})["status"], "missing")
+        self.assertEqual(interpret_openbot_agent("not a record")["status"], "missing")
         self.assertEqual(resolve(fingerprint=self.session).status, "ask_user")
 
     def test_history_is_append_only(self) -> None:

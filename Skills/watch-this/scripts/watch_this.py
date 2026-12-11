@@ -62,8 +62,8 @@ def aligned_table(rows: list[list[str]]) -> list[str]:
 def validate_table_widths(lines: list[str]) -> None:
     for line in lines:
         if line.startswith("|") and line.endswith("|"):
-            if display_width(line) > 120:
-                raise ValueError("Markdown table exceeds 120 columns")
+            if display_width(line) > 175:  # aim for 160; up to 175 passes
+                raise ValueError("Markdown table exceeds 175 columns")
             if any(display_width(cell) > 80 for cell in table_cells(line)):
                 raise ValueError("Markdown table cell exceeds 80 columns")
 
@@ -816,7 +816,7 @@ def self_test() -> None:
         assert [cell for cell in table_cells(saved_report.splitlines()[-1])][1:4] == ["Orchestrator Agent", "exact-orchestrator-model", "Saved"]
         log_lines = saved_report.split("## Agent Change Log\n", 1)[1].splitlines()
         assert len({display_width(line) for line in log_lines if line.startswith("|")}) == 1
-        assert all(display_width(line) <= 120 for line in log_lines if line.startswith("|"))
+        assert all(display_width(line) <= 175 for line in log_lines if line.startswith("|"))
         fails(lambda: save_report(save_args), "report already exists")
         save_args.overwrite = True
         report_input.write_text(report, encoding="utf-8")
@@ -876,10 +876,10 @@ def self_test() -> None:
         with patch.object(sys, "stdin", StringIO("\ufeff" + report)):
             save_report(save_args)
         save_args.input = report_input
-        overwide = report.replace("## Overview\n\n", "## Overview\n\n| A | B |\n| --- | --- |\n| value | " + "x" * 125 + " |\n\n")
-        rejected_report(overwide, "Markdown table exceeds 120 columns")
-        save_args.model = "m" * 70
-        rejected_report(report, "Markdown table exceeds 120 columns")
+        overwide = report.replace("## Overview\n\n", "## Overview\n\n| A | B |\n| --- | --- |\n| value | " + "x" * 175 + " |\n\n")
+        rejected_report(overwide, "Markdown table exceeds 175 columns")
+        save_args.model = "m" * 110
+        rejected_report(report, "Markdown table exceeds 175 columns")
         save_args.model = "writer-model"
         assert report_input.exists()
 

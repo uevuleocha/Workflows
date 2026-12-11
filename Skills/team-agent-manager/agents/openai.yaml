@@ -1,0 +1,7 @@
+interface:
+  display_name: "Team Agent Manager"
+  short_description: "Check and manage the agent roster in Buzz or OpenBot"
+  default_prompt: "Use $team-agent-manager to check the agent roster, prepare a new agent, record an app change, or sync roster documentation toward the authority I name. Use Buzz Mode inside Buzz and OpenBot Mode inside OpenBot. Start with tread-lightly. Never write to Buzz; read OpenBot's database read-only."
+
+policy:
+  allow_implicit_invocation: true

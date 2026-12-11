@@ -14,7 +14,8 @@ from typing import Iterable
 
 UNICODE_VERSION = "17.0.0"
 DEFAULT_CELL_CAP = 80
-DEFAULT_TABLE_CAP = 120
+DEFAULT_TABLE_CAP = 160  # the width to aim for
+GRACE_TABLE_CAP = 175  # widths up to this pass silently; above it is a finding
 
 
 class OperationalError(RuntimeError):
@@ -258,9 +259,14 @@ def _render_table(table: Table, width) -> tuple[list[str], list[Finding]]:
         rendered_width += 2
     if table.rows[0].outer_right:
         rendered_width += 2
-    if rendered_width > DEFAULT_TABLE_CAP:
+    if rendered_width > GRACE_TABLE_CAP:
         findings.append(
-            Finding("table_over_cap", table.rows[0].line_index + 1, f"table is {rendered_width} display columns")
+            Finding(
+                "table_over_cap",
+                table.rows[0].line_index + 1,
+                f"table is {rendered_width} display columns "
+                f"(aim for {DEFAULT_TABLE_CAP}; above {GRACE_TABLE_CAP} fails)",
+            )
         )
     if findings:
         return [], findings

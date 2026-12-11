@@ -29,6 +29,8 @@ finalize-delegation  →  Archive\Historical\Delegations\<Subject>\N.) <Topic>_c
 
 ## Two Gates That Will Stop You
 
+**OpenBot records.** Records made by `delegate-this` in OpenBot close the same way; a channel result, an assigned task's result, or a DM reply recorded in the Child Index counts as return evidence.
+
 **The parent gate.** A Buzz Project delegation always has a parent plan and/or task — sometimes both. This skill inspects **every** named parent, not just the first. If any is still open, it will not close the delegation silently — it asks, because a parent is what proves the returned work was integrated. Each open parent needs its **own** override; one does not cover another. A parent that is missing or unreadable stops the skill outright.
 
 **Returned ≠ integrated.** An assignment that came back is not an assignment that landed. The skill walks the Child Index (or legacy Assignment Overview) row by row and requires evidence of both. Dispatch is neither.

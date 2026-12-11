@@ -1,7 +1,7 @@
 interface:
   display_name: "Delegate This"
-  short_description: "Run Buzz or standalone work through its chain"
-  default_prompt: "Use $delegate-this to run this work through owner-selected stages. Honor an explicit chain, project, or standalone choice; otherwise default to Buzz Chain in Buzz and Standalone Chain elsewhere, suggesting and confirming Buzz Project for larger work. Pass direct batons with a cold-start anchor, run verify-this at review, test when selected, publish every Buzz result, and escalate after three failed correction loops. Use artifact feedback when available and conversation feedback otherwise. Buzz Project preserves separate family anchors and one slim delegation record."
+  short_description: "Run Buzz, OpenBot, or standalone work through its chain"
+  default_prompt: "Use $delegate-this to run this work through owner-selected stages. Honor an explicit chain, project, or standalone choice; otherwise default to Buzz Chain in Buzz, OpenBot Chain in OpenBot, and Standalone Chain elsewhere, suggesting and confirming Buzz Project or OpenBot Project for larger work. In OpenBot, hand stages on only with Uzo's sign-off and a lab-usage check. Pass direct batons with a cold-start anchor, run verify-this at review, test when selected, publish every Buzz result, and escalate after three failed correction loops. Use artifact feedback when available and conversation feedback otherwise. Buzz Project preserves separate family anchors and one slim delegation record."
 
 policy:
   allow_implicit_invocation: true

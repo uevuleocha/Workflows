@@ -1,0 +1,7 @@
+interface:
+  display_name: "Everyday People"
+  short_description: "Plain language with full detail"
+  default_prompt: "Use $everyday-people to enter Everyday People mode and explain necessary technical terms in plain words with short analogies."
+
+policy:
+  allow_implicit_invocation: true

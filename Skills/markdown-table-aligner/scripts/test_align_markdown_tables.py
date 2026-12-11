@@ -21,6 +21,17 @@ sys.modules[SPEC.name] = ALIGNER
 SPEC.loader.exec_module(ALIGNER)
 
 
+def table_of_width(total: int) -> str:
+    """Return an already aligned three-column table exactly `total` display columns wide."""
+    third = total - 60 - 80 - 3 * 2 - 4
+    assert 3 <= third <= 80, total
+    widths = (60, 80, third)
+    header = "| " + " | ".join("h".ljust(w) for w in widths) + " |\n"
+    delimiter = "| " + " | ".join("-" * w for w in widths) + " |\n"
+    row = "| " + " | ".join("x" * w for w in widths) + " |\n"
+    return header + delimiter + row
+
+
 class TransformTests(unittest.TestCase):
     def test_ascii_outer_pipes_and_idempotence(self):
         source = "| Name | State |\n|---|:---:|\n| A | Done |\n"
@@ -80,6 +91,19 @@ class TransformTests(unittest.TestCase):
         _, findings = ALIGNER.transform(source)
         self.assertFalse(any(f.code == "cell_over_cap" for f in findings))
 
+    def test_table_width_aim_and_grace_band(self):
+        self.assertEqual(ALIGNER.DEFAULT_TABLE_CAP, 160)
+        self.assertEqual(ALIGNER.GRACE_TABLE_CAP, 175)
+        for total in (160, 161, 165, 175):
+            _, findings = ALIGNER.transform(table_of_width(total))
+            self.assertFalse(any(f.code == "table_over_cap" for f in findings), total)
+        for total in (176, 180):
+            _, findings = ALIGNER.transform(table_of_width(total))
+            over = [f for f in findings if f.code == "table_over_cap"]
+            self.assertEqual(len(over), 1, total)
+            self.assertIn(f"table is {total} display columns", over[0].message)
+            self.assertIn("aim for 160; above 175 fails", over[0].message)
+
     def test_trailing_spaces_after_outer_pipe_are_preserved(self):
         source = "| A | B |  \n|---|---|  \n| x | y |  \n"
         output, _ = ALIGNER.transform(source)
@@ -126,6 +150,17 @@ class CliTests(unittest.TestCase):
             self.assertIn("refusing overwrite", collision.stderr)
             in_place = self.run_cli("format", str(source), "--output", str(source), "--json")
             self.assertEqual(in_place.returncode, 2)
+
+    def test_check_exit_codes_for_165_and_180_wide_tables(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            for total, expected in ((165, 0), (180, 1)):
+                source = root / f"width_{total}.md"
+                source.write_text(table_of_width(total), encoding="utf-8")
+                check = self.run_cli("check", str(source), "--json")
+                self.assertEqual(check.returncode, expected, (total, check.stdout, check.stderr))
+                codes = [item["code"] for item in json.loads(check.stdout)]
+                self.assertEqual(codes, [] if expected == 0 else ["table_over_cap"], total)
 
     def test_check_json_and_format_blocker(self):
         with tempfile.TemporaryDirectory() as directory:

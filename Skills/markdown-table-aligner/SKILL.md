@@ -66,7 +66,7 @@ The script:
 - measures rendered width for wide glyphs, combining marks, emoji, variation selectors, and zero-width joiners;
 - changes only safe cell-edge padding and delimiter-row hyphen padding;
 - preserves UTF-8 BOM state, LF/CRLF endings, final-newline state, and bytes outside proven tables;
-- reports cells above 80 display columns and tables above 120 display columns without rewriting them; and
+- reports cells above 80 display columns and tables above 175 display columns without rewriting them (the aim is 160; widths from 161 to 175 pass with no finding); and
 - is idempotent: formatting normalized input produces byte-identical output.
 
 ## Content Ownership Boundary
@@ -77,7 +77,7 @@ This helper does not create semantic tables. It never rewrites words, truncates 
 
 Every Markdown table this skill writes - inside a durable artifact or into chat - must obey the portable workspace rule:
 
-- **All Markdown tables must be visually pipe-aligned.** Cap every cell at 80 characters, including any overflow marker. If a cell's full content would exceed 80 characters, truncate it at the nearest word boundary within the cap, append a pointer such as `-> see note [row-id]` using that row's identifier, and place the full original text as a note below the table. Pad columns for monospaced rendered alignment. Rendered Unicode display width is authoritative; raw `|` indices are diagnostic only. Prefer ASCII-only characters (`->`, `--`, `...`) inside table cells. Keep tables near 120 display columns by moving editorial detail to notes.
+- **All Markdown tables must be visually pipe-aligned.** Cap every cell at 80 characters, including any overflow marker. If a cell's full content would exceed 80 characters, truncate it at the nearest word boundary within the cap, append a pointer such as `-> see note [row-id]` using that row's identifier, and place the full original text as a note below the table. Pad columns for monospaced rendered alignment. Rendered Unicode display width is authoritative; raw `|` indices are diagnostic only. Prefer ASCII-only characters (`->`, `--`, `...`) inside table cells. Keep tables near 160 display columns (anything up to 175 passes) by moving editorial detail to notes.
 
 The script itself never performs the editorial truncation or note creation described above; it reports those cases for the owning agent.
 

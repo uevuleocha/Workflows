@@ -13,6 +13,7 @@ from pathlib import Path
 MARKER = "\n## Council State\n\n```json\n"
 NUMBER = re.compile(r"^(\d+)\.\) ")
 START = re.compile(r"^Start: (\S+) \(stamped by council helper\)$")
+OPENBOT_MESSAGE = re.compile(r"(?:[a-z][a-z-]*-)?[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}(?:-[a-z]+-\d+)?")
 
 
 @contextmanager
@@ -117,7 +118,9 @@ def render(state):
                 f"Council lifecycle: {state['lifecycle'][-1]}", "", "## Agent Provenance", "",
                 table(["Field", "Value"], [[key, provenance[key]] for key in ["Content owner", "Original writing agent", "Original writing LLM", "Created", "Artifact role"]]),
                 "", "## Objective", "", state["objective"], "", "## Mode", "", state["mode"],
-                "", "## Thread", "", f"Channel: {state['channel']}", f"Root event: {state['thread']}", f"Anchor event: {state['anchor']}",
+                "", "## Thread", "", f"Channel: {state['channel']}",
+                *([f"Root task: {state['thread']}", f"Anchor message: {state['anchor']}"] if state.get("platform") == "openbot"
+                  else [f"Root event: {state['thread']}", f"Anchor event: {state['anchor']}"]),
                 "", "## Chair", "", f"{state['chair']} ({'seated' if state['chair_seated'] else 'moderating'})",
                 "", "## Seats", "",
                 table(["Seat", "Real agent", "Alias", "Lab", "Model", "Persona"],
@@ -196,6 +199,9 @@ def create(args):
              "provenance": {"Content owner": args.owner, "Original writing agent": args.agent,
                             "Original writing LLM": args.model, "Created": datetime.now().date().isoformat(),
                             "Artifact role": "Verbatim Buzz council record"}}
+    if args.platform == "openbot":
+        state["platform"] = "openbot"
+        state["provenance"]["Artifact role"] = "Verbatim OpenBot council record"
     log(state, args, "Created", "Council convened")
     write(path, state, exclusive=True)
     print(path)
@@ -261,10 +267,16 @@ def edit_locked(args, path):
         if state.get("vote_starts"):
             if set(state["vote_starts"]) != expected:
                 raise ValueError("Every voter must run start-vote")
-            if not args.first_marker_event or not re.fullmatch(r"[0-9a-fA-F]{64}", args.first_marker_event):
-                raise ValueError("Verified 64-character Buzz marker event ID required")
-            if not args.first_marker:
-                raise ValueError("Verified first Buzz marker UTC timestamp required")
+            if state.get("platform") == "openbot":
+                if not args.first_marker_event or not OPENBOT_MESSAGE.fullmatch(args.first_marker_event):
+                    raise ValueError("Verified OpenBot marker message ID required")
+                if not args.first_marker:
+                    raise ValueError("Verified first OpenBot marker UTC timestamp required")
+            else:
+                if not args.first_marker_event or not re.fullmatch(r"[0-9a-fA-F]{64}", args.first_marker_event):
+                    raise ValueError("Verified 64-character Buzz marker event ID required")
+                if not args.first_marker:
+                    raise ValueError("Verified first Buzz marker UTC timestamp required")
             marker = parse_stamp(args.first_marker)
             checks = []
             findings = []
@@ -391,6 +403,7 @@ def build_parser():
                 command.add_argument(f"--{field}", required=True)
             command.add_argument("--mode", choices=["Debate", "Poll"], required=True)
             command.add_argument("--chair-seated", action="store_true")
+            command.add_argument("--platform", choices=["buzz", "openbot"], default="buzz")
         elif name == "add-seat":
             for field in ["seat", "seat-agent", "lab", "seat-model", "persona"]:
                 command.add_argument(f"--{field}", required=True)

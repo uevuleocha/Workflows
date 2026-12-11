@@ -6,5 +6,5 @@ Invoke with `/buzz-pulse-this` or "post this to Pulse".
 
 ## Related skills
 
-- `buzz-agent-setup`, `buzz-channel-description` — sibling Buzz skills for agent configuration and channel descriptions; this skill owns only the Pulse posting workflow.
+- `team-agent-manager`, `team-channel-setup` — sibling Buzz skills for agent configuration and channel descriptions; this skill owns only the Pulse posting workflow.
 - Standalone otherwise: one helper script (`scripts/check_content.py`), no network calls of its own, no durable artifacts.

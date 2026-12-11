@@ -120,6 +120,7 @@ This ingest folder is not yet ready to finalize. Before I close it, please confi
 Before writing the finalization update to `0.) Run Stamp.md`:
 1. Run `exact-model-confirmation-gate` once per stable session to resolve the exact active model identifier (`Model` column in `## Agent Change Log`).
 2. If runtime-log fallback is required in Buzz, protect the log read with `tread-lightly` (`buzz_log_model.py --pubkey <64-hex>`) and include `Mode = Tread Lightly (re-armed: runtime log)` in the turn footer.
+   In OpenBot Mode (this skill invoked inside OpenBot) there is no runtime log: the gate's OpenBot own-record lookup (`openbot.read_agent` with no agent ID, model only) is the fallback, so `buzz_log_model.py` and the runtime-log `tread-lightly` re-arm are not used. Everything else in this skill is the same in both apps.
 3. Preserve `## Agent Provenance` verbatim and append one row to `## Agent Change Log` using the acting agent identity (including any `Acting Agent (for Scheduled Agent)` substitution attribution) and the gate-verified model string.
 
 ## Checklist Tick Discipline
@@ -154,7 +155,7 @@ If any table reports misalignment, run `format --output "<tmp-file>" "<path-to-0
 Every Markdown table touched by this skill must obey the workspace pipe-alignment rule:
 - Pad cells with spaces so every `|` column delimiter aligns vertically across header, separator, and data rows.
 - Use ASCII-only characters (`->`, `--`, `...`) inside table cells.
-- Cap every cell at **80 characters** and keep total table width within **~120 display columns**.
+- Cap every cell at **80 characters** and keep total table width within **~160 display columns (up to 175 passes)**.
 - **Validation check**: `align_markdown_tables.py check` on `0.) Run Stamp.md` must exit `0` with zero issues.
 
 ## Output Rules

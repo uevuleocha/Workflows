@@ -10,7 +10,7 @@ import tempfile
 from pathlib import Path
 from unittest.mock import patch
 
-import check_roster as roster
+import check_buzz_roster as roster
 
 
 def fixture(runtime: str = "codex") -> tuple[dict, dict, dict, dict, dict, dict]:
@@ -184,7 +184,7 @@ def main() -> None:
         digest_file.write_text("<!-- END BUZZ MANAGED -->\nAgents: Probe (he/him): Test --> probes.\n", encoding="utf-8")
         binary = root / "claude.exe"
         binary.write_bytes(b"claude-opus-5-5")
-        argv = ["check_roster.py", "check", "--app", str(app_file), "--doc", str(doc_file), "--digest", str(digest_file)]
+        argv = ["check_buzz_roster.py", "check", "--app", str(app_file), "--doc", str(doc_file), "--digest", str(digest_file)]
         with patch.object(roster, "adapter_paths", return_value=(root, root, binary)), patch.object(sys, "argv", argv):
             output = io.StringIO()
             with contextlib.redirect_stdout(output):

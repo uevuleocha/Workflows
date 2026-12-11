@@ -1,6 +1,6 @@
 # Ingest This -- Durable Artifact Templates
 
-Use these four templates when creating or updating files under `<Workspace>\Archive\Live\Ingest\<Subject>\<YYYY-MM-DD> <Topic>\`. Keep every Markdown table aligned (`align_markdown_tables.py check` exit `0`), use ASCII-only punctuation inside table cells (`->`, `--`, `...`), keep cells `<= 80` characters, and keep table width `<= 120` display columns.
+Use these four templates when creating or updating files under `<Workspace>\Archive\Live\Ingest\<Subject>\<YYYY-MM-DD> <Topic>\`. Keep every Markdown table aligned (`align_markdown_tables.py check` exit `0`), use ASCII-only punctuation inside table cells (`->`, `--`, `...`), keep cells `<= 80` characters, and keep table width near 160 display columns (`<= 175` passes).
 
 ---
 
@@ -32,7 +32,7 @@ created: YYYY-MM-DD
 
 | Field                               | Value                                              |
 | ----------------------------------- | -------------------------------------------------- |
-| Source type                         | <Buzz thread / Document folder / Single file>      |
+| Source type                         | <Buzz thread / OpenBot channel / Document folder / Single file> |
 | Source location                     | <Channel + UUID + thread root, or relative path>   |
 | Local snapshot path                 | <tmp path or N/A>                                  |
 | Dated ingest folder                 | `<YYYY-MM-DD> <Topic>`                             |
@@ -103,7 +103,7 @@ All run files for this ingest live in `<Workspace>\Archive\Live\Ingest\<Subject>
 
 ## Source
 
-- **Source type**: <Buzz thread / Document folder / Single file>
+- **Source type**: <Buzz thread / OpenBot channel / Document folder / Single file>
 - **Source location**: <Channel + UUID + thread root, or workspace-relative path>
 - **Image rule**: Never read raw image files in the orchestrator session. Log images as `Searched / sampled only (deferred image)` and route to cheap-model transcription in fresh sessions if text extraction is needed.
 

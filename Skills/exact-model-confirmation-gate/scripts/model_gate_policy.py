@@ -110,6 +110,21 @@ def resolve(
     return Decision("fallback", "Not recorded", "unresolved fallback", None, "no interactive user and no safe exact identity")
 
 
+def interpret_openbot_agent(record: object) -> dict:
+    """Reduce an OpenBot `read_agent` own record to status, model and effort only."""
+
+    if not isinstance(record, dict):
+        return {"status": "missing", "model": None, "effort": None}
+    model = record.get("model")
+    effort = record.get("reasoningEffort")
+    effort = effort if isinstance(effort, str) and effort else None
+    if not isinstance(model, str) or not is_exact_identity(model):
+        return {"status": "missing", "model": None, "effort": effort}
+    if record.get("usageLimitReturn"):
+        return {"status": "backup", "model": None, "effort": effort}
+    return {"status": "ok", "model": " ".join(model.split()), "effort": effort}
+
+
 T = TypeVar("T")
 
 

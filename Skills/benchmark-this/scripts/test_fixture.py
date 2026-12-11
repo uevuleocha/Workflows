@@ -14,7 +14,7 @@ from PIL import Image
 from pptx import Presentation
 from pptx.enum.shapes import MSO_SHAPE_TYPE
 
-from benchmark_data import CHARTS, INDEX, OBS_FIELDS, WEIGHTS, deltas, key, load_run, prior_observations, scoring
+from benchmark_data import CHARTS, INDEX, OBS_FIELDS, WEIGHTS, deltas, key, load_run, platform_label, prior_observations, roster_for, scoring
 
 
 def write_json(path, value):
@@ -87,7 +87,7 @@ def fixture(root, aligner):
         "Model x Effort", "Daily", "Coder", "Ops / COO", "Research", "Briefcase", "$/Task", "Min",
     ]
     assert "Fixture One (high)" in table[2] and "N/A" in table[-1]
-    assert all(line.isascii() and len(line) == len(table[0]) <= 120 for line in table)
+    assert all(line.isascii() and len(line) == len(table[0]) <= 160 for line in table)
     assert "see note" in table[-1] and "Weekly" in result.stdout
     assert "Keep" in result.stdout and "changed version/units" in result.stdout.lower()
     assert len(list(output.iterdir())) == 3
@@ -144,7 +144,30 @@ def fixture(root, aligner):
     else:
         raise AssertionError("A stale quota claim allowed an Upgrade verdict")
     print("\n".join(table))
-    print("PASS: synthetic JSON/CSV, dynamic roster, nine native PNGs, XLSX formulas, PPTX, Markdown, prior delta, and collision protection.")
+    openbot_doc = root / "2.) Fixture OpenBot Roster.md"
+    openbot_doc.write_text(
+        "\n".join([
+            "# Fixture", "", "## Roster", "",
+            "| Agent | Pronouns | Seat | Provider | MxEL | Stage |",
+            "| --- | --- | --- | --- | --- | --- |",
+            "| Fixture Agent | they/them | Lead Engineer | Synthetic | fixture-one high | set |", "",
+            "| Agent | Access |", "| --- | --- |", "| Fixture Agent | full |", "",
+        ]),
+        encoding="utf-8",
+    )
+    assert roster_for(openbot_doc) == [dict(seat="Lead Engineer", agent="Fixture Agent", model="fixture-one",
+                                            effort="high", lab="Synthetic")]
+    assert roster_for(roster)[0]["agent"] == "Fixture Agent"
+    assert platform_label({}) == "Buzz" and platform_label({"platform": "openbot"}) == "OpenBot"
+    for bad in ({"platform": "slack"},):
+        try:
+            platform_label(bad)
+        except ValueError:
+            pass
+        else:
+            raise AssertionError("unknown platform accepted")
+    assert "OpenBot" not in result.stdout and "Buzz seat verdicts" in result.stdout
+    print("PASS: synthetic JSON/CSV, dynamic roster, nine native PNGs, XLSX formulas, PPTX, Markdown, prior delta, collision protection, and the OpenBot roster and label.")
 
 
 def main():

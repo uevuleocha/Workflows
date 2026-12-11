@@ -1,11 +1,13 @@
 ---
 name: council-this
-description: Convene a Buzz-only council of real agents for a chaired Debate or blind Poll, saving a verbatim durable Council Record in the channel workspace. Use when the user invokes /council-this, asks to convene a council, or explicitly requests a Buzz agent round table.
+description: Convene a council of real agents in Buzz or an OpenBot channel for a chaired Debate or blind Poll, saving a verbatim durable Council Record in the channel workspace. Use when the user invokes /council-this, asks to convene a council, or explicitly requests a Buzz or OpenBot agent round table.
 ---
 
 # Council This
 
 Convene real Buzz agents to explore a question or choose among options. The chair owns procedure and the durable Council Record; each seat speaks for itself. There is no native, subagent, or API fallback.
+
+The sections from Resolve The Workspace And Seats through Poll are **Buzz Mode**. Inside OpenBot, use the separate **OpenBot Mode** below; Buzz Mode is unchanged by it.
 
 ## Invocation And Mode
 
@@ -50,6 +52,31 @@ Each responding seat mentions **only the chair** in its reply, never fellow seat
 4. The chair checks every expected file and `Vote filed` post. If any is absent, end the turn without merging or tallying. Verify the earliest marker's full Buzz event ID and UTC timestamp using the CLI, then pass both to `merge-votes` as `--first-marker` and `--first-marker-event`. The helper compares each child's `Start:` line with its authoritative record stamp and compares that stamp with the first marker time. It records `blind-proven` only when the lines match and the helper start precedes the marker; otherwise it records an Open Flag. The helper embeds every file's bytes verbatim, re-reads the record, compares every embedded vote byte-for-byte with the original and current child, and deletes children only after **all** checks pass. A mismatch keeps every child file.
 5. Run `tally` with the approved method and options. A helper stamp bounds when the command ran if `start-vote` was the voter's first action; it does not independently prove when the turn began or that no sibling file was read. Save the Outcome and any further Open Flags through the helper, report the tally and uncertainties, and leave the record open until explicit finalization. For each user-disposed flag, preserve its original text and disposition in the Outcome through `set-outcome`, then remove that flag through `set-flags`; unresolved flags block adjournment.
 
+## OpenBot Mode
+
+Runs when the council is convened inside an OpenBot channel. It is a separate mode. These parts are the same as in Buzz Mode: the record path and numbering, the helper and every command in the Helper Command Contract, the `tmp/` rules, the chair moderating unless seated, the seated chair voting first, the Debate cap and `Nothing new` rule, the Poll `Vote:` format and tally, Artifact Integrity, and table alignment. Only the transport and evidence below differ. A council needs a channel; in a DM, say so and ask Uzo to start it in a channel.
+
+**Setup.**
+
+1. Read the channel's instructions with `openbot.list_channels` (it shows only the first 300 characters). The named workspace is the default record location; honor another only when the user names one, and read its `CLAUDE.md` and `AGENTS.md` in full. If no workspace is named, ask. Never pick a channel by name: several OpenBot channels share a name.
+2. Read the OpenBot roster (`Archive/Live/Documentation/Personal/OpenBot/2.) OpenBot Agent Roster.md`) at run time. Judge each seat's lab by the model it runs, not its provider (an Antigravity seat can run a Claude model), and confirm the live model with `openbot.read_agent` for that seat, reading only its model and never changing it. Propose only members of this channel (`openbot.list_channels` lists them); another agent needs Uzo to add it first. Check each seat's lab usage as the house rules say before calling it.
+3. Propose the setup in one message and get the user's approval, as in Buzz Mode. That approval is the handoff sign-off the house rules require for these seat assignments; assign no seat without it. Aliases map to real agents; OpenBot messages still come from real agents.
+4. Run `create` with `--platform openbot`, `--channel <channel ID>`, `--thread <this council's root task ID>`, and `--anchor <message ID of the user's request>`. The record then shows `Root task` and `Anchor message`, and its Artifact role is `Verbatim OpenBot council record`.
+
+**Calling seats.** OpenBot has no mention that wakes several agents with one post, so the chair gives each seat its own `openbot.channel_assign` with the same call text (objective, round question, persona, any alias, and the reply rule), `sourceMessageIds` set to the user's request, and no `dependencies` between seats. Never give a Poll vote task a `workspace:` resource: tasks that share a resource run one after another, and a voter who starts after another's `Vote filed` cannot be shown to have voted blind. Each seat answers only with `openbot.channel_result` for its own task, which goes back to the chair as owner (this replaces the chair-only mention); it never assigns or replies to another seat. After the calls, the chair ends its turn. When results come back, check every expected result or child file; if any is missing, end the turn with no text, without changing the record or announcing completion.
+
+**Debate.** When every seat's result for the round is in, read each one in full with `openbot.channel_history` by `messageId` (page with `offset` while `nextOffset` is set), plus any user message posted in the channel during the round. Copy their text and message IDs **verbatim** into one UTF-8 round snapshot in the workspace `tmp/`, run `append-round --source <snapshot>`, and inspect the record. A next round is a new set of assignments under the same rules. Save the Outcome through `set-outcome` and report it with the chair's own `openbot.channel_result`; the record stays `_convened` until `finalize-council`.
+
+**Poll.** Each voter runs `start-vote` as its first action, appends `Vote: <response>` to its own child file, and publishes only `Vote filed` as its channel result. When every child file and result is in, find the `Vote filed` results with `openbot.channel_history`, then read each one's UTC time read-only:
+
+```text
+python -X utf8 <council-this>/scripts/openbot_message_time.py --message-id <message ID> --channel <channel ID>
+```
+
+It prints the message ID, channel, sequence, author, and `createdAt`, never the message text, and exits 0 only on `status: ok`. Pass the earliest `createdAt` as `--first-marker` and its message ID as `--first-marker-event` to `merge-votes`; any other status stops the merge. If OpenBot ran the voters one after another, the later starts come after the first marker and the helper flags them: report those flags, never hide them.
+
+**Paper dry run.** Uzo approves a three-seat Poll on `A|B` in a channel. The chair creates the record with `--platform openbot`, adds the seats, and assigns three vote tasks with no shared resource. Each voter stamps, votes, and returns `Vote filed`. On an early return the chair ends its turn silently. After the third, it looks up the three result times, merges with the earliest, tallies, and reports with its channel result.
+
 ## Paper Dry Runs
 
 Debate: user approves three seats from three labs, an alias and a three-round cap; chair creates/adds seats, posts round 1, receives one chair-only mention from each seat, waits for all three, snapshots the exact messages and appends the round. A user interjection enters the snapshot before the next round. Chair records the agreed outcome after round 2. No transcript is synthesized in place of the original messages.
@@ -64,7 +91,7 @@ Apply Checklist Tick Discipline to any completion checklist created through this
 
 ## Markdown Table Alignment
 
-Every Markdown table this skill writes, in a record or chat, must be visually pipe-aligned. Cap each cell at 80 characters; if longer, truncate at a word boundary with `-> see note [row-id]` and put the full text in a keyed note below the table. Pad for monospaced rendered alignment; Unicode display width is authoritative over raw pipe indices. Prefer ASCII inside cells and keep total width near 120 columns. After each material record write, run `python -X utf8 <markdown-table-aligner>/scripts/align_markdown_tables.py check <record> --json` and require exit 0. If it fails, correct the offending input through the helper and recheck; never hand-edit the record.
+Every Markdown table this skill writes, in a record or chat, must be visually pipe-aligned. Cap each cell at 80 characters; if longer, truncate at a word boundary with `-> see note [row-id]` and put the full text in a keyed note below the table. Pad for monospaced rendered alignment; Unicode display width is authoritative over raw pipe indices. Prefer ASCII inside cells and keep total width near 160 columns (anything up to 175 passes). After each material record write, run `python -X utf8 <markdown-table-aligner>/scripts/align_markdown_tables.py check <record> --json` and require exit 0. If it fails, correct the offending input through the helper and recheck; never hand-edit the record.
 
 ## Validation
 

@@ -1,4 +1,6 @@
 import importlib.util
+import json
+import sqlite3
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 import subprocess
@@ -13,6 +15,9 @@ specification = importlib.util.spec_from_file_location("council_state", SCRIPT)
 council = importlib.util.module_from_spec(specification)
 specification.loader.exec_module(council)
 WORKSPACE_TMP = Path(__file__).resolve().parents[3] / "tmp"
+LOOKUP = Path(__file__).with_name("openbot_message_time.py")
+OB_CHANNEL = "f8d9c9e8-0000-4ff6-8637-527dd757c860"
+OB_MARKER = "channel-result-cadb3e25-0000-4ff6-8637-527dd757c860-revision-0"
 
 
 def command(*arguments, expect=0):
@@ -27,6 +32,30 @@ def create(workspace, topic, mode):
                         "--mode", mode, "--objective", "Select the best option", "--channel", "channel-1",
                         "--thread", "thread-1", "--anchor", "event-1", "--chair", "Chair", "--owner", "Uzo",
                         "--agent", "Heavy Agent", "--model", "GPT 6 Sol"))
+
+
+def create_openbot(workspace, topic):
+    return Path(command("create", "--workspace", workspace, "--subject", "Skills", "--topic", topic,
+                        "--mode", "Poll", "--objective", "Select the best option", "--channel", OB_CHANNEL,
+                        "--thread", "d674e240-0000-4824-a808-afd081bac86b", "--anchor", "c605143a-0000-4767-bcea-ccaa40d6ca00",
+                        "--chair", "Chair", "--owner", "Uzo", "--platform", "openbot",
+                        "--agent", "Mickey OpenBot Agent", "--model", "claude-opus-5-5"))
+
+
+def lookup_db(path, created_at):
+    connection = sqlite3.connect(path)
+    connection.execute("CREATE TABLE projection_channel_messages (channel_id TEXT, message_id TEXT, sequence INTEGER, message_json TEXT)")
+    record = {"id": OB_MARKER, "channelId": OB_CHANNEL, "author": {"kind": "agent", "name": "Sade"}, "sequence": 7,
+              "message": {"id": OB_MARKER, "text": "SECRET-TEXT-NEVER-PRINTED Vote filed", "createdAt": created_at}}
+    connection.execute("INSERT INTO projection_channel_messages VALUES (?, ?, ?, ?)", (OB_CHANNEL, OB_MARKER, 7, json.dumps(record)))
+    connection.commit()
+    connection.close()
+
+
+def run_lookup(*arguments):
+    result = subprocess.run([sys.executable, "-X", "utf8", str(LOOKUP), *map(str, arguments)],
+                            capture_output=True, text=True, encoding="utf-8")
+    return result.returncode, result.stdout
 
 
 def seat(path, agent):
@@ -193,12 +222,57 @@ def main():
                 "--first-marker", marker, "--first-marker-event", "c" * 64,
                 "--agent", "Heavy Agent", "--model", "GPT 6 Sol")
         assert "missing or mismatched" in council.read(eighth)["flags"]
+        buzz_record = fifth.read_text(encoding="utf-8")
+        assert "Verbatim Buzz council record" in buzz_record and "Root event: thread-1" in buzz_record
+        assert '"platform"' not in buzz_record
+        ninth = create_openbot(root, "Ninth")
+        ninth_text = ninth.read_text(encoding="utf-8")
+        assert "Verbatim OpenBot council record" in ninth_text and "Root task: d674e240" in ninth_text
+        assert "Anchor message: c605143a" in ninth_text
+        for agent in ("A", "B"):
+            seat(ninth, agent)
+        ob_children = [Path(command("start-vote", "--artifact", ninth, "--workspace", root, "--voter", agent,
+                                    "--agent", "Mickey OpenBot Agent", "--model", "claude-opus-5-5")) for agent in ("A", "B")]
+        for child in ob_children:
+            with child.open("ab") as output:
+                output.write(b"Vote: Yes\n")
+        ob_marker_time = (datetime.now(timezone.utc) + timedelta(minutes=1)).isoformat(timespec="milliseconds").replace("+00:00", "Z")
+        command("merge-votes", "--artifact", ninth, "--workspace", root, "--sources", *ob_children,
+                "--first-marker", ob_marker_time, "--first-marker-event", "a" * 64,
+                "--agent", "Mickey OpenBot Agent", "--model", "claude-opus-5-5", expect=1)
+        assert all(child.exists() for child in ob_children)
+        tenth = create(root, "Tenth", "Poll")
+        seat(tenth, "A")
+        buzz_child = Path(command("start-vote", "--artifact", tenth, "--workspace", root, "--voter", "A",
+                                  "--agent", "Heavy Agent", "--model", "GPT 6 Sol"))
+        with buzz_child.open("ab") as output:
+            output.write(b"Vote: Yes" + bytes([10]))
+        refused = subprocess.run([sys.executable, "-X", "utf8", str(SCRIPT), "merge-votes", "--artifact", str(tenth),
+                                  "--workspace", str(root), "--sources", str(buzz_child), "--first-marker", marker,
+                                  "--first-marker-event", OB_MARKER, "--agent", "Heavy Agent", "--model", "GPT 6 Sol"],
+                                 capture_output=True, text=True, encoding="utf-8")
+        assert refused.returncode == 1 and "64-character Buzz marker" in refused.stderr and buzz_child.exists()
+        database = root / "openbot.db"
+        lookup_db(database, ob_marker_time)
+        code, output = run_lookup("--db", database, "--message-id", OB_MARKER, "--channel", OB_CHANNEL)
+        found = json.loads(output)
+        assert code == 0 and found["status"] == "ok" and found["createdAt"] == ob_marker_time and found["sequence"] == 7
+        assert "SECRET-TEXT" not in output and "Vote filed" not in output
+        assert run_lookup("--db", database, "--message-id", OB_MARKER, "--channel", "00000000-0000-4000-8000-000000000000")[0] == 1
+        assert run_lookup("--db", database, "--message-id", "a" * 64, "--channel", OB_CHANNEL)[0] == 1
+        assert run_lookup("--db", database, "--message-id", OB_MARKER)[0] == 2
+        assert run_lookup("--db", root / "absent.db", "--message-id", OB_MARKER, "--channel", OB_CHANNEL)[0] == 1
+        command("merge-votes", "--artifact", ninth, "--workspace", root, "--sources", *ob_children,
+                "--first-marker", found["createdAt"], "--first-marker-event", found["messageId"],
+                "--agent", "Mickey OpenBot Agent", "--model", "claude-opus-5-5")
+        assert all(not child.exists() for child in ob_children)
+        assert all("blind-proven" in check and OB_MARKER in check for check in council.read(ninth)["vote_checks"])
         aligner = Path(__file__).resolve().parents[2] / "markdown-table-aligner/scripts/align_markdown_tables.py"
-        for record in (first_historical, second, third, fourth, fifth, sixth, seventh, eighth):
+        for record in (first_historical, second, third, fourth, fifth, sixth, seventh, eighth, ninth):
             result = subprocess.run([sys.executable, "-X", "utf8", str(aligner), "check", str(record), "--json"],
                                     capture_output=True, text=True, encoding="utf-8")
             assert result.returncode == 0, (record, result.stdout, result.stderr)
-        print("Council state verification passed: numbering, collisions, concurrent starts, duplicate refusal, verbatim votes, timing verdicts, both tallies, lifecycle, mismatch retention")
+        print("Council state verification passed: numbering, collisions, concurrent starts, duplicate refusal, verbatim votes, timing verdicts, both tallies, lifecycle, mismatch retention, OpenBot platform and marker lookup")
 
 
 if __name__ == "__main__":

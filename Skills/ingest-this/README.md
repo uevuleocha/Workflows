@@ -17,3 +17,4 @@ Defaults to **one run (`Run A`) per ingest** (with multi-run `B\`, `C\`, ... on 
 - `markdown-table-aligner` -- deterministically aligns and validates every Markdown pipe table written in stamps, prompts, batch files, and Run Reports.
 - `exact-model-confirmation-gate` -- resolves and confirms the exact writing model before the first durable write in a session.
 - `buzz-cli` -- exports Buzz thread messages (`buzz messages thread`) to `<Workspace>\tmp\` and posts 1-line progress notes during Buzz runs.
+- OpenBot Mode -- exports an OpenBot channel with `openbot.channel_history`, posts progress in the current chat, and uses the exact-model gate's `read_agent` lookup in place of the Buzz runtime log.

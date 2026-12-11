@@ -119,9 +119,9 @@ This skill summarizes the current conversation first. Do not perform a broad rep
 
 ## Buzz Continuity Mode (Automatic A/B Selection)
 
-This skill has two runtime-selected modes. Selection is automatic from runtime context and is never asked of the user.
+This skill has runtime-selected modes: Mode A and Buzz Mode B here, and OpenBot Mode C in the next section. Selection is automatic from runtime context and is never asked of the user.
 
-**Mode A - platform-neutral (default).** Outside authoritative Buzz context, the workflow in this skill applies exactly as written, with no Buzz-specific section, field, or attribution added to the artifact. Nothing in this section activates.
+**Mode A - platform-neutral (default).** Outside authoritative Buzz or OpenBot context, the workflow in this skill applies exactly as written, with no Buzz-specific section, field, or attribution added to the artifact. Nothing in this section activates.
 
 **Mode B - Buzz multi-agent continuity (automatic).** Mode B activates by itself only when authoritative runtime context establishes that the writer is a named agent operating inside Buzz - for example a harness-supplied channel-scoped context block that identifies the writer's named Buzz agent identity, channel, and relay. A guessed platform, a generic agent-family label, or a sign-off string alone is not authoritative context; when those are all that exists, stay in Mode A.
 
@@ -153,6 +153,20 @@ Mode B is evidence-honest. It may preserve only contributions, decisions, delive
 ### Attribution Under Authoritative Buzz Context
 
 Under authoritative Buzz context, use the named Buzz-agent sign-off supplied by that agent's own instructions (for example `Tunde Agent`) in place of a generic harness-family label for the provenance and change-log rows that agent writes. Outside Buzz, the existing platform-neutral attribution behavior applies unchanged. Do not retroactively rewrite historical rows.
+
+## OpenBot Continuity Mode (Mode C)
+
+**Mode C - OpenBot multi-agent continuity (automatic).** Mode C activates by itself only when authoritative runtime context establishes that the writer is a named agent operating inside OpenBot - for example OpenBot's own agent-context block naming the writer's agent and profile, or a channel-task block naming the channel and its members. A guessed platform, a generic agent-family label, or a sign-off string alone is not authoritative context; when those are all that exists, stay in Mode A. Mode B and Mode C never apply together: the runtime decides which one.
+
+Mode C preserves everything Mode A records and adds the same participation content as Mode B, with OpenBot's own places:
+
+- Name material actors naturally throughout the chronological ACTS narrative, as in Mode B: who asked for or assigned the work, who handled each material contribution, who reviewed, approved, or corrected decisions, what handoffs occurred (channel assignments and `openbot.send_message` requests), and where ownership ended or remains open.
+- Add a compact `## OpenBot Resume Cues` section in the same place and shape as Mode B's resume cues (prior contribution, open ownership, first pickup source). The first pickup source is an artifact path, or a channel name with the message to read from, or the DM it continues.
+- Never add participants to Agent Provenance or the Agent Change Log merely because they took part, exactly as in Mode B. Attribution follows the OpenBot house rules; this skill adds no sign-off rule of its own.
+
+**Scope and retrieval.** Scope stays the caller's, as in Mode B. In a channel, the writer sees a summary of older messages plus the recent ones; when the requested scope reaches further back, read it with `openbot.channel_history`. In a DM, earlier chats are found with `openbot.history_search` and read with `openbot.history_read`. Retrieval is never a mandatory part of the summary. Mode C is evidence-honest under the same rule as Mode B; when the writer's own context was compacted, say so in the summary and summarize only what is still evidenced.
+
+**New conversation flow.** A Mode C summary is usually written before Uzo starts fresh, so its `## Next Session Pickup` must stand alone for an agent that sees none of the earlier messages. After saving, tell Uzo the summary path and that he can now press **New conversation** in the channel (it resets every member's memory of that channel) or start a new DM chat, then give the new conversation the summary path first. Never press New conversation, start a new chat, or create a channel yourself; that is Uzo's call (house rules).
 
 ## Active Plan Handling
 
@@ -316,6 +330,9 @@ DoD met when:
 ## Buzz Resume Cues
 
 [Mode B only - omit this entire section outside authoritative Buzz context. Compact per-agent resume cues: prior contribution, open ownership, first pickup source, per `Buzz Continuity Mode (Automatic A/B Selection)` above.]
+## OpenBot Resume Cues
+
+[Mode C only - omit this entire section outside authoritative OpenBot context. Same cues as Mode B, per `OpenBot Continuity Mode (Mode C)` above.]
 ## Feedback Section
 
 <Always present, empty by default. Any agent appends `### Feedback N - YYYY-MM-DD - Agent - short descriptor`. Append-only; a correction is a new entry, never an edit. Never prune this section for being empty.>
@@ -411,7 +428,7 @@ Use the aligner's read-only `check` first. Treat exit `0` as authoritative deter
 
 Every Markdown table this skill writes - inside a durable artifact or into chat - must obey the workspace pipe-alignment rule, carried here so the rule stays portable after global installation:
 
-- **All Markdown tables must be visually pipe-aligned.** Cap every cell at 80 characters, including any overflow marker. If a cell's full content would exceed 80 characters, truncate it at the nearest word boundary within the cap, append a pointer such as `-> see note [row-id]` (using that row's own identifier - its `#`, `Phase`, name, or whichever column already identifies the row), and place the full original text as a plain note directly below the table, keyed by that same identifier. Pad columns so the table is aligned in a monospaced raw-text or Markdown view. Rendered visual alignment is authoritative; raw `|` indices are diagnostic only because Unicode display width (for example emoji, arrows, or wide glyphs) can differ from raw character counts. Do not flag or rework a table solely because raw pipe indices differ when the rendered table is visually aligned. Visibly uneven columns, malformed separators, or cells above 80 characters still fail. This applies to every table an agent writes, not only Estimated Effort tables. **Prefer ASCII-only characters (`->`, `--`, `...`) inside table cells**; Unicode glyphs (arrows, em/en dashes, ellipsis) render wider than one column in most viewers and silently break pipe alignment even when raw character counts match. When a table exceeds approximately 120 characters in total width, narrow the columns (truncate cells to essentials and move detail to notes) so the table renders on a single line without word-wrapping.
+- **All Markdown tables must be visually pipe-aligned.** Cap every cell at 80 characters, including any overflow marker. If a cell's full content would exceed 80 characters, truncate it at the nearest word boundary within the cap, append a pointer such as `-> see note [row-id]` (using that row's own identifier - its `#`, `Phase`, name, or whichever column already identifies the row), and place the full original text as a plain note directly below the table, keyed by that same identifier. Pad columns so the table is aligned in a monospaced raw-text or Markdown view. Rendered visual alignment is authoritative; raw `|` indices are diagnostic only because Unicode display width (for example emoji, arrows, or wide glyphs) can differ from raw character counts. Do not flag or rework a table solely because raw pipe indices differ when the rendered table is visually aligned. Visibly uneven columns, malformed separators, or cells above 80 characters still fail. This applies to every table an agent writes, not only Estimated Effort tables. **Prefer ASCII-only characters (`->`, `--`, `...`) inside table cells**; Unicode glyphs (arrows, em/en dashes, ellipsis) render wider than one column in most viewers and silently break pipe alignment even when raw character counts match. When a table exceeds approximately 160 characters in total width (anything up to 175 passes), narrow the columns (truncate cells to essentials and move detail to notes) so the table renders on a single line without word-wrapping.
 
 **Validation check:** before handoff, review every table produced this run and confirm visual pipe alignment, the 80-character cell cap with overflow pointers, ASCII-only glyphs inside cells, and single-line rendering for wide tables. Misaligned tables are corrected before delivery.
 
@@ -424,7 +441,7 @@ For every in-scope artifact:
 
 - place an `## Agent Provenance` section immediately after the artifact's opening block -- its title, status, and lifecycle lines -- carrying `Content owner`, `Original writing agent`, `Original writing LLM`, `Created`, and `Artifact role`, in that order;
 - record `Original writing LLM` as the model that produced the artifact, kept distinct from the agent family that performed the write; use `Not recorded` when the model is genuinely unknown, and never infer it from the agent label or backfill it later;
-- use a stable truthful agent-family label such as `Codex Agent`, `Claude Agent`, `Antigravity Agent`, `Hermes Agent`, or `zCode Agent`;
+- use a stable truthful agent-family label such as `Codex Agent`, `Claude Agent`, `Antigravity Agent`, `Hermes Agent`, or `zCode Agent` (Mode C: attribution follows the OpenBot house rules instead);
 - under authoritative Buzz context, use the named Buzz-agent sign-off supplied by that agent's own instructions (for example `Tunde Agent`) instead of a generic harness-family label, and never rewrite a historical row to conform;
 - keep the original writing-agent entry immutable;
 - keep an append-only `## Agent Change Log` as the last section, or immediately above any section the artifact already reserves for the last position, rendered as a five-column `Date and Time | Agent | Model | Action | Scope` table with one row per material edit;

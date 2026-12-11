@@ -1,6 +1,6 @@
 ---
 name: finalize-council
-description: Close one exact active Buzz Council Record after its outcome and flags are resolved, moving it from _convened in Live to _adjourned in Historical through the council state helper. Use only when the user explicitly invokes /finalize-council or asks to finalize a named council.
+description: Close one exact active Buzz or OpenBot Council Record after its outcome and flags are resolved, moving it from _convened in Live to _adjourned in Historical through the council state helper. Use only when the user explicitly invokes /finalize-council or asks to finalize a named council.
 ---
 
 # Finalize Council
@@ -25,13 +25,17 @@ The helper preserves the number, transcript/votes, provenance, feedback and chan
 
 If the user later resumes this council, invoke `council-this`; its helper `reopen` command moves the exact record back to Live as `_convened` with the same number and history. This finalizer does not reopen it.
 
+## OpenBot Mode
+
+Runs when this skill is invoked inside OpenBot; the sections above stay the Buzz behaviour. The checks, the gate, the helper call, and the closing rules are the same. Two things differ: a unique active record established in the current OpenBot channel task counts as "established in the current thread", and the destination and outcome are reported with `openbot.channel_result` when answering an assigned channel task, or in the chat answer otherwise. The record's platform was set by `council-this` at `create`, and `adjourn` and `reopen` treat both platforms the same.
+
 ## Artifact Integrity
 
 Preserve the original Content owner, Original writing agent, Original writing LLM and Created fields. The helper appends the current acting agent and model to the Agent Change Log with a machine-clock timestamp. Preserve every previous Feedback entry and an empty Feedback Section. Checklist Tick Discipline applies: an unticked in-pass item remains incomplete; only genuinely later real-world checks belong in Deferred Real-World Verification. Wiki and Git publication do not block closure.
 
 ## Markdown Table Alignment
 
-Every Markdown table this skill writes, in a record or chat, must be visually pipe-aligned. Cap each cell at 80 characters; if longer, truncate at a word boundary with `-> see note [row-id]` and put the full text in a keyed note below the table. Pad for monospaced rendered alignment; Unicode display width is authoritative over raw pipe indices. Prefer ASCII inside cells and keep total width near 120 columns. After closure, run `python -X utf8 <markdown-table-aligner>/scripts/align_markdown_tables.py check <record> --json` and require exit 0. If it fails, return the record to `council-this` for corrected helper input; do not hand-edit the record.
+Every Markdown table this skill writes, in a record or chat, must be visually pipe-aligned. Cap each cell at 80 characters; if longer, truncate at a word boundary with `-> see note [row-id]` and put the full text in a keyed note below the table. Pad for monospaced rendered alignment; Unicode display width is authoritative over raw pipe indices. Prefer ASCII inside cells and keep total width near 160 columns (anything up to 175 passes). After closure, run `python -X utf8 <markdown-table-aligner>/scripts/align_markdown_tables.py check <record> --json` and require exit 0. If it fails, return the record to `council-this` for corrected helper input; do not hand-edit the record.
 
 ## Validation
 

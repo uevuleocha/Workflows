@@ -1,9 +1,13 @@
 ---
-name: buzz-channel-description
-description: Generate the paste-ready description text for a Buzz channel - the one line Buzz injects into every agent's [Context] block on every turn, and the only reliable routing signal tying a channel to a workspace on disk. Use when the user invokes /buzz-channel-description, asks to write, draft, or generate a description for a Buzz channel, asks what a channel description should contain, or wants to update an existing Buzz channel description. Produces one continuous line with a mandatory character count against the 500-character cap. Never calls the Buzz CLI, never edits channel settings, needs no network or running Buzz.
+name: team-channel-setup
+description: Write a channel's routing text, with one separate mode per platform. Buzz Mode generates the paste-ready description for a Buzz channel - the one line Buzz injects into every agent's [Context] block on every turn - as one continuous line with a mandatory character count against the 500-character cap, and never calls the Buzz CLI or edits channel settings. OpenBot Mode writes an existing OpenBot channel's title and instructions with OpenBot's update_channel tool on Uzo's word. Use when the user invokes /team-channel-setup or the former /buzz-channel-description, asks to write, draft, or generate a description, title, or instructions for a channel, asks what they should contain, or wants to update them.
 ---
 
-# Buzz Channel Description
+# Team Channel Setup
+
+Formerly `buzz-channel-description`. Pick the platform mode from the runtime you are in, unless Uzo names the other one: inside Buzz use **Buzz Mode**; inside OpenBot use **OpenBot Mode**. Each mode is separate. Both share Invocation, Required Inputs, the two-part structure, the versioned staple, the budget rule, the every-turn test, Boundaries, and Validation. Buzz Mode alone uses Mechanics the description must respect, the Generation procedure, and the Worked examples, and the 500-character rules marked **Buzz Mode only**. OpenBot Mode alone uses the OpenBot Mode section.
+
+## Buzz Mode
 
 Generate the description text for a Buzz channel - the one line Buzz injects verbatim into every agent's [Context] block on every turn. Agents cannot see sidebar sections or channel grouping; the channel description is the entire routing mechanism between a Buzz channel and a workspace on disk. This skill produces that text for the user to paste into Buzz's channel settings. It does not call the Buzz CLI, does not edit channel settings, and does not require Buzz to be running.
 
@@ -17,16 +21,18 @@ Channel names collide (several workspaces can each have a `1.) Ideas`), so the d
 
 Treat these as direct invocation:
 
-- `/buzz-channel-description`
-- `use buzz-channel-description`
-- `use the buzz-channel-description skill`
+- `/team-channel-setup`
+- `use team-channel-setup`
+- `use the team-channel-setup skill`
+- the former names: `/buzz-channel-description`, `use buzz-channel-description`, `use the buzz-channel-description skill`
 
 Natural triggers:
 
 - "write a description for this channel"
 - "generate a channel description"
 - "what should this channel's description say"
-- clear equivalents asking for Buzz channel description text
+- "set this channel's title and instructions" (OpenBot)
+- clear equivalents asking for Buzz channel description text or OpenBot channel title and instructions
 
 ## Required Inputs
 
@@ -92,11 +98,24 @@ Undecided purpose, worked: with no purpose yet decided, the correct output is th
 Workspace: C:\Users\Admin\Uzzys Universe\MilkyWay\Tools\Workflows. Read its AGENTS.md and CLAUDE.md before acting. Durable artifacts go under that workspace's Archive/.
 ```
 
+## OpenBot Mode
+
+Use this mode when you run inside OpenBot. An OpenBot channel has a **title** (a short line under its name) and **instructions** (what the channel is for and how its members work; every member reads them). The instructions carry the same two-part text as a Buzz description, so the Required Inputs, the two-part structure, the versioned staple, the budget rule, and the every-turn test above apply unchanged. OpenBot allows up to 32,000 characters of instructions (parity task `Archive/Live/Tasks/OpenBot/1.) OpenBot Parity With Buzz_pending.md`, 2026-12-09), but keep them about as short as a Buzz description unless Uzo asks for more: they are read on every turn. Count the characters and report the count.
+
+1. Resolve the channel with `openbot.list_channels`. Its list shows only the first 300 characters of the instructions and no title, so show Uzo the current values it does show and say that the rest is not visible. Change only an existing channel; never create one (house rules: no new channels without Uzo's OK).
+2. Resolve the three inputs. For the sibling Ideas channel, use its name and id from `openbot.list_channels`; never invent an id.
+3. Draft Part 1 byte-identical to the other channels of the same workspace, then Part 2, as one continuous line, and count it.
+4. Draft the title as one short line naming the channel's job and workspace, for example `Work -- Workflows workspace`. Prefer ASCII.
+5. Show Uzo the current and proposed title and instructions, with the count. Write them only on Uzo's word: `openbot.update_channel` with `channelId`, `title`, and `instructions`, and no other field.
+6. Read back from the channel object that `openbot.update_channel` returns (not from `openbot.list_channels`) and confirm its title and instructions match the approved text exactly. If the reply lacks either value, report it as unverified.
+
+Do not change members, the lead, the icon, isolation, or archiving in this mode.
+
 ## Boundaries
 
 Do:
 
-- count the final line's characters and report the count against the 500 cap on every output
+- count the final line's characters and report the count on every output; in Buzz Mode only, against the 500 cap
 - keep Part 1 byte-identical across channels in the same workspace
 - emit exactly one continuous line, in a copyable code block
 - prefer ASCII; wide glyphs consume budget unpredictably
@@ -104,21 +123,23 @@ Do:
 
 Do not:
 
-- emit over-length text, or any text without its reported count
+- emit any text without its reported count, or (Buzz Mode only) text over the 500 cap
 - pad a description with invented or restated content to approach the cap
 - write a workflow-specific behavioural rule into a description - direct it to the owning skill
 - reference sidebar sections as a routing mechanism - agents cannot see them; decline and explain
 - restate workspace contract content - point at `AGENTS.md`; never paraphrase it
 - write, edit, or publish anything to Buzz; call the Buzz CLI; or require a network connection or a running Buzz instance
+- in OpenBot Mode, write a channel's title or instructions without Uzo's word, or change any other channel setting
 
 ## Validation
 
-- every generated line is exactly one line, at or under 500 characters, with its count reported
+- every generated line is exactly one line with its count reported; in Buzz Mode only, at or under 500 characters
 - Part 1 is byte-identical across same-workspace outputs
 - over-length drafts tighten Part 2 and re-count; Part 1 is never truncated
 - undecided purposes yield short workspace-only lines with unused budget declared as deliberate
 - no UUID is ever invented; sidebar sections never appear
 - no Buzz CLI command is issued and no network call is made
+- in OpenBot Mode, only `title` and `instructions` are passed to `openbot.update_channel`, after Uzo's word, and both read back exactly
 - when creating or updating this skill: validate with `quick_validate.py` run under `python -X utf8`
 
-Governance record: this skill writes no Markdown tables anywhere and creates no first-party durable artifacts. The Markdown Table Alignment section and the provenance / exact-model attribution requirements are therefore intentionally exempt here - a deliberate design decision recorded at creation, not an omission. This exemption does not extend to any future edit that adds tables or artifact writes.
+Governance record: this skill writes no Markdown tables anywhere and creates no first-party durable artifacts (OpenBot Mode writes channel settings, which are operational, not durable artifacts). The Markdown Table Alignment section and the provenance / exact-model attribution requirements are therefore intentionally exempt here - a deliberate design decision recorded at creation, not an omission. This exemption does not extend to any future edit that adds tables or artifact writes.
