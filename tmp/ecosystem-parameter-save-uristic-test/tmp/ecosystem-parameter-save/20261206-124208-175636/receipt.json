@@ -1,0 +1,38 @@
+{
+  "root": "C:\\Users\\Admin\\Uzzys Universe\\MilkyWay\\Tools\\Workflows\\tmp\\ecosystem-parameter-save-uristic-test\\Parameters",
+  "tool": "Fixture cbotset",
+  "preview_id": "f6224db3ea4033090776d14973bb557622d777ee07ad37b0e816396329beb79b",
+  "targets": [
+    {
+      "path": "Fixture cbotset\\INDICES.cbotset",
+      "action": "create",
+      "class": "INDICES",
+      "symbol": "US Tech 100",
+      "period": "m15",
+      "parameters": 10,
+      "from_original": {
+        "added": [
+          "Chart",
+          "Parameters"
+        ],
+        "removed": [],
+        "changed": []
+      },
+      "from_template": {
+        "added": [
+          "Chart.Period",
+          "Chart.Symbol"
+        ],
+        "removed": [],
+        "changed": [
+          "Parameters.DEBUGGING",
+          "Parameters.IsCrypto",
+          "Parameters.TS_AssetClassName",
+          "Parameters.TS_AssetClassSymbols"
+        ]
+      },
+      "original_sha256": null,
+      "output_sha256": "59254f22c846a3247c0ec0880c40b57a9e565c3c7e18a64fd32f7b1a0edd72fc"
+    }
+  ]
+}

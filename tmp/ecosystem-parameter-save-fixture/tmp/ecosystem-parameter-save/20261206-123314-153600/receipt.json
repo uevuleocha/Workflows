@@ -1,0 +1,44 @@
+{
+  "root": "C:\\Users\\Admin\\Uzzys Universe\\MilkyWay\\Tools\\Workflows\\tmp\\ecosystem-parameter-save-fixture\\saves",
+  "tool": "Fixture",
+  "preview_id": "c0145a5536c7690a7f312f6bd6bf456422de936516dca1503d23b4ae29939ac0",
+  "targets": [
+    {
+      "path": "Fixture\\METALZ\\GOLD.indiset",
+      "action": "update",
+      "class": "METALZ",
+      "symbol": "XAUUSD",
+      "period": null,
+      "parameters": 8,
+      "from_original": {
+        "added": [
+          "Bars",
+          "Parameters.CryptoSymbols",
+          "Parameters.DEBUGGING",
+          "Parameters.DataDir",
+          "Parameters.ForexSymbols",
+          "Parameters.IsCrypto",
+          "Parameters.IsSynthetic",
+          "Parameters.Mode",
+          "Parameters.TS_AssetClassName"
+        ],
+        "removed": [
+          "Parameters.Obsolete"
+        ],
+        "changed": [
+          "Lines"
+        ]
+      },
+      "from_template": {
+        "added": [],
+        "removed": [],
+        "changed": [
+          "Parameters.IsCrypto",
+          "Parameters.TS_AssetClassName"
+        ]
+      },
+      "original_sha256": "bff7fe7acab27359ed3f37dc863f657a04e4f35f6c3bee9c74e36337c6423c15",
+      "output_sha256": "01b9f0a7728775744edb47281adc06355b1e92abb30b06d7102c589c13268ee1"
+    }
+  ]
+}

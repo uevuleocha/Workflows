@@ -1,0 +1,563 @@
+{
+  "tool": "Uzzy QT",
+  "source_sha256": "a12b4c17fc05487667be1e008bf23a31c323a82d011510e3ae366cf8d303a6da",
+  "model_sha256": "dbedc96ad10af7a4cb0f56ffdcdb496f68a6f9eafce858db29c254e0b5860950",
+  "targets": [
+    {
+      "path": "Uzzy QT\\CRYPTO\\ETHUSD.indiset",
+      "action": "update",
+      "class": "CRYPTO",
+      "symbol": "ETHUSD",
+      "period": null,
+      "parameters": 104,
+      "from_original": {
+        "added": [],
+        "removed": [],
+        "changed": [
+          "Parameters.QuarterLinesColor"
+        ]
+      },
+      "from_template": {
+        "added": [],
+        "removed": [],
+        "changed": []
+      },
+      "original_sha256": "cd874e7d1f84a84640d8ab59a7e268e21d60e5af2cc8029c9975c426b7306b49",
+      "output_sha256": "2602e34bc96d52f1d56f4c6bdb0e7b7ff19b673675a726d37bc4392ca521c380"
+    },
+    {
+      "path": "Uzzy QT\\CRYPTO\\XRPUSD.indiset",
+      "action": "update",
+      "class": "CRYPTO",
+      "symbol": "XRPUSD",
+      "period": null,
+      "parameters": 104,
+      "from_original": {
+        "added": [],
+        "removed": [],
+        "changed": [
+          "Parameters.QuarterLinesColor"
+        ]
+      },
+      "from_template": {
+        "added": [],
+        "removed": [],
+        "changed": []
+      },
+      "original_sha256": "9812ce7d1e433b0b4cbf0b955108a03e42087bfe990095f0af2903a0d45d072d",
+      "output_sha256": "2602e34bc96d52f1d56f4c6bdb0e7b7ff19b673675a726d37bc4392ca521c380"
+    },
+    {
+      "path": "Uzzy QT\\INDICES\\US SP 500.indiset",
+      "action": "create",
+      "class": "INDICES",
+      "symbol": "US SP 500",
+      "period": null,
+      "parameters": 104,
+      "from_original": {
+        "added": [
+          "Bars",
+          "Levels",
+          "Lines",
+          "Parameters"
+        ],
+        "removed": [],
+        "changed": []
+      },
+      "from_template": {
+        "added": [],
+        "removed": [],
+        "changed": [
+          "Parameters.IsCrypto"
+        ]
+      },
+      "original_sha256": null,
+      "output_sha256": "e98217aae5801c4626c061adacc488381c775a8570f297b69e708756084aa0a5"
+    },
+    {
+      "path": "Uzzy QT\\INDICES\\US Tech 100.indiset",
+      "action": "create",
+      "class": "INDICES",
+      "symbol": "US Tech 100",
+      "period": null,
+      "parameters": 104,
+      "from_original": {
+        "added": [
+          "Bars",
+          "Levels",
+          "Lines",
+          "Parameters"
+        ],
+        "removed": [],
+        "changed": []
+      },
+      "from_template": {
+        "added": [],
+        "removed": [],
+        "changed": [
+          "Parameters.IsCrypto"
+        ]
+      },
+      "original_sha256": null,
+      "output_sha256": "e98217aae5801c4626c061adacc488381c775a8570f297b69e708756084aa0a5"
+    },
+    {
+      "path": "Uzzy QT\\INDICES\\Wall Street 30.indiset",
+      "action": "create",
+      "class": "INDICES",
+      "symbol": "Wall Street 30",
+      "period": null,
+      "parameters": 104,
+      "from_original": {
+        "added": [
+          "Bars",
+          "Levels",
+          "Lines",
+          "Parameters"
+        ],
+        "removed": [],
+        "changed": []
+      },
+      "from_template": {
+        "added": [],
+        "removed": [],
+        "changed": [
+          "Parameters.IsCrypto"
+        ]
+      },
+      "original_sha256": null,
+      "output_sha256": "e98217aae5801c4626c061adacc488381c775a8570f297b69e708756084aa0a5"
+    },
+    {
+      "path": "Uzzy QT\\METALZ\\XAUUSD.indiset",
+      "action": "update",
+      "class": "METALZ",
+      "symbol": "XAUUSD",
+      "period": null,
+      "parameters": 104,
+      "from_original": {
+        "added": [],
+        "removed": [],
+        "changed": [
+          "Parameters.EnableStaggeredStartup",
+          "Parameters.IsCrypto"
+        ]
+      },
+      "from_template": {
+        "added": [],
+        "removed": [],
+        "changed": [
+          "Parameters.IsCrypto"
+        ]
+      },
+      "original_sha256": "7facec03a8da4a5b06a1451fa6ff2a89786c547a2d5acbe75e19000f0749a29d",
+      "output_sha256": "e98217aae5801c4626c061adacc488381c775a8570f297b69e708756084aa0a5"
+    },
+    {
+      "path": "Uzzy QT\\STEP\\Step 500 Uzzy QT.indiset",
+      "action": "update",
+      "class": "SYNTHETICS",
+      "symbol": "Step Index 500",
+      "period": null,
+      "parameters": 104,
+      "from_original": {
+        "added": [
+          "Bars",
+          "Parameters.ActiveCyclesColor",
+          "Parameters.ActiveOffColor",
+          "Parameters.ActiveQsColor",
+          "Parameters.AlignmentQuarterFilter",
+          "Parameters.AllowOnTickCharts",
+          "Parameters.BandLabelColor",
+          "Parameters.BridgeDataDirectory",
+          "Parameters.ButtonColor",
+          "Parameters.ButtonFontFamily",
+          "Parameters.ButtonFontSize",
+          "Parameters.ButtonLocation",
+          "Parameters.ButtonMargin",
+          "Parameters.ButtonPanelMargin",
+          "Parameters.ButtonTextColor",
+          "Parameters.CycleLabelPosition",
+          "Parameters.CycleLinesOpacity",
+          "Parameters.CycleLinesStyle",
+          "Parameters.CycleLinesThickness",
+          "Parameters.EnableHotReloadDebug",
+          "Parameters.EnableQSCacheDebug",
+          "Parameters.EnableStaggeredStartup",
+          "Parameters.FlagBearers_L6",
+          "Parameters.FlagBearers_L7",
+          "Parameters.FlagBearers_L8",
+          "Parameters.FlagBearers_L9",
+          "Parameters.FutureInfantCycles",
+          "Parameters.FutureToddlerCycles",
+          "Parameters.HotReloadEnabled",
+          "Parameters.HotReloadIntervalSec",
+          "Parameters.LabelInsetPercent",
+          "Parameters.LowestGenesis",
+          "Parameters.LowestGenesisGapPercent",
+          "Parameters.MaxStartupDelayMs",
+          "Parameters.QSLinesOpacity",
+          "Parameters.QSLinesStyle",
+          "Parameters.QSLinesThickness",
+          "Parameters.QSLinestoShow_L3",
+          "Parameters.QSLinestoShow_L4",
+          "Parameters.QSLinestoShow_L5",
+          "Parameters.QSLinestoShow_L6",
+          "Parameters.QSLinestoShow_L7",
+          "Parameters.QSLinestoShow_L8",
+          "Parameters.QSLinestoShow_L9",
+          "Parameters.QS_CommanderState_FolderName",
+          "Parameters.QuarterLinesColor",
+          "Parameters.ShowBandLabels",
+          "Parameters.ShowFutureQuarters",
+          "Parameters.ShowH4",
+          "Parameters.ShowH6",
+          "Parameters.ShowMini",
+          "Parameters.ShowNano",
+          "Parameters.ShowOjoro",
+          "Parameters.ShowShakara",
+          "Parameters.ShowWayo",
+          "Parameters.TFDF_L3",
+          "Parameters.TFDF_L4",
+          "Parameters.TFDF_L5",
+          "Parameters.TFDF_L6",
+          "Parameters.TFDF_L7",
+          "Parameters.TFDF_L8",
+          "Parameters.TFDF_L9",
+          "Parameters.Tier1Bands",
+          "Parameters.Tier1CycleLines",
+          "Parameters.Tier1LoopsToShow",
+          "Parameters.Tier2Bands",
+          "Parameters.Tier2CycleLines",
+          "Parameters.Tier2LoopsToShow",
+          "Parameters.Tier3Bands",
+          "Parameters.Tier3CycleLines",
+          "Parameters.Tier3LoopsToShow",
+          "Parameters.Tier4Bands",
+          "Parameters.Tier4CycleLines",
+          "Parameters.Tier4LoopsToShow",
+          "Parameters.Tier5Bands",
+          "Parameters.Tier5CycleLines",
+          "Parameters.Tier5LoopsToShow",
+          "Parameters.Tier6Bands",
+          "Parameters.Tier6CycleLines",
+          "Parameters.Tier6LoopsToShow",
+          "Parameters.Tier7Bands",
+          "Parameters.Tier7CycleLines"
+        ],
+        "removed": [
+          "Parameters.HighTFs",
+          "Parameters.LowTFs",
+          "Parameters.MaxHistoricalBars",
+          "Parameters.MidTFs",
+          "Parameters.SelectedTimeZone"
+        ],
+        "changed": [
+          "Parameters.LabelFontFamily",
+          "Parameters.LabelFontSize",
+          "Parameters.Opacity"
+        ]
+      },
+      "from_template": {
+        "added": [],
+        "removed": [],
+        "changed": []
+      },
+      "original_sha256": "553d4adfb5b2d2de19c4c9e55848bad4fe9dc6a96408220b761036cccac39f78",
+      "output_sha256": "2602e34bc96d52f1d56f4c6bdb0e7b7ff19b673675a726d37bc4392ca521c380"
+    },
+    {
+      "path": "Uzzy QT\\STEP\\Step 400 Uzzy QT.indiset",
+      "action": "update",
+      "class": "SYNTHETICS",
+      "symbol": "Step Index 400",
+      "period": null,
+      "parameters": 104,
+      "from_original": {
+        "added": [
+          "Bars",
+          "Parameters.ActiveCyclesColor",
+          "Parameters.ActiveOffColor",
+          "Parameters.ActiveQsColor",
+          "Parameters.AlignmentQuarterFilter",
+          "Parameters.AllowOnTickCharts",
+          "Parameters.BandLabelColor",
+          "Parameters.BridgeDataDirectory",
+          "Parameters.ButtonColor",
+          "Parameters.ButtonFontFamily",
+          "Parameters.ButtonFontSize",
+          "Parameters.ButtonLocation",
+          "Parameters.ButtonMargin",
+          "Parameters.ButtonPanelMargin",
+          "Parameters.ButtonTextColor",
+          "Parameters.CycleLabelPosition",
+          "Parameters.CycleLinesOpacity",
+          "Parameters.CycleLinesStyle",
+          "Parameters.CycleLinesThickness",
+          "Parameters.EnableHotReloadDebug",
+          "Parameters.EnableQSCacheDebug",
+          "Parameters.EnableStaggeredStartup",
+          "Parameters.FlagBearers_L6",
+          "Parameters.FlagBearers_L7",
+          "Parameters.FlagBearers_L8",
+          "Parameters.FlagBearers_L9",
+          "Parameters.FutureInfantCycles",
+          "Parameters.FutureToddlerCycles",
+          "Parameters.HotReloadEnabled",
+          "Parameters.HotReloadIntervalSec",
+          "Parameters.LabelInsetPercent",
+          "Parameters.LowestGenesis",
+          "Parameters.LowestGenesisGapPercent",
+          "Parameters.MaxStartupDelayMs",
+          "Parameters.QSLinesOpacity",
+          "Parameters.QSLinesStyle",
+          "Parameters.QSLinesThickness",
+          "Parameters.QSLinestoShow_L3",
+          "Parameters.QSLinestoShow_L4",
+          "Parameters.QSLinestoShow_L5",
+          "Parameters.QSLinestoShow_L6",
+          "Parameters.QSLinestoShow_L7",
+          "Parameters.QSLinestoShow_L8",
+          "Parameters.QSLinestoShow_L9",
+          "Parameters.QS_CommanderState_FolderName",
+          "Parameters.QuarterLinesColor",
+          "Parameters.ShowBandLabels",
+          "Parameters.ShowFutureQuarters",
+          "Parameters.ShowH4",
+          "Parameters.ShowH6",
+          "Parameters.ShowMini",
+          "Parameters.ShowNano",
+          "Parameters.ShowOjoro",
+          "Parameters.ShowShakara",
+          "Parameters.ShowWayo",
+          "Parameters.TFDF_L3",
+          "Parameters.TFDF_L4",
+          "Parameters.TFDF_L5",
+          "Parameters.TFDF_L6",
+          "Parameters.TFDF_L7",
+          "Parameters.TFDF_L8",
+          "Parameters.TFDF_L9",
+          "Parameters.Tier1Bands",
+          "Parameters.Tier1CycleLines",
+          "Parameters.Tier1LoopsToShow",
+          "Parameters.Tier2Bands",
+          "Parameters.Tier2CycleLines",
+          "Parameters.Tier2LoopsToShow",
+          "Parameters.Tier3Bands",
+          "Parameters.Tier3CycleLines",
+          "Parameters.Tier3LoopsToShow",
+          "Parameters.Tier4Bands",
+          "Parameters.Tier4CycleLines",
+          "Parameters.Tier4LoopsToShow",
+          "Parameters.Tier5Bands",
+          "Parameters.Tier5CycleLines",
+          "Parameters.Tier5LoopsToShow",
+          "Parameters.Tier6Bands",
+          "Parameters.Tier6CycleLines",
+          "Parameters.Tier6LoopsToShow",
+          "Parameters.Tier7Bands",
+          "Parameters.Tier7CycleLines"
+        ],
+        "removed": [
+          "Parameters.HighTFs",
+          "Parameters.LowTFs",
+          "Parameters.MaxHistoricalBars",
+          "Parameters.MidTFs",
+          "Parameters.SelectedTimeZone"
+        ],
+        "changed": [
+          "Parameters.LabelFontFamily",
+          "Parameters.LabelFontSize",
+          "Parameters.Opacity"
+        ]
+      },
+      "from_template": {
+        "added": [],
+        "removed": [],
+        "changed": []
+      },
+      "original_sha256": "99f5c7e1977ac041b1e3c4d9dfe82fb8fd5a6b2066765ae63d93f101359b9097",
+      "output_sha256": "2602e34bc96d52f1d56f4c6bdb0e7b7ff19b673675a726d37bc4392ca521c380"
+    },
+    {
+      "path": "Uzzy QT\\SYNTHETICS\\VOL 25.indiset",
+      "action": "create",
+      "class": "SYNTHETICS",
+      "symbol": "Volatility 25 Index",
+      "period": null,
+      "parameters": 104,
+      "from_original": {
+        "added": [
+          "Bars",
+          "Levels",
+          "Lines",
+          "Parameters"
+        ],
+        "removed": [],
+        "changed": []
+      },
+      "from_template": {
+        "added": [],
+        "removed": [],
+        "changed": []
+      },
+      "original_sha256": null,
+      "output_sha256": "2602e34bc96d52f1d56f4c6bdb0e7b7ff19b673675a726d37bc4392ca521c380"
+    },
+    {
+      "path": "Uzzy QT\\SYNTHETICS\\STEP 3000.indiset",
+      "action": "create",
+      "class": "SYNTHETICS",
+      "symbol": "Step Index 3000",
+      "period": null,
+      "parameters": 104,
+      "from_original": {
+        "added": [
+          "Bars",
+          "Levels",
+          "Lines",
+          "Parameters"
+        ],
+        "removed": [],
+        "changed": []
+      },
+      "from_template": {
+        "added": [],
+        "removed": [],
+        "changed": []
+      },
+      "original_sha256": null,
+      "output_sha256": "2602e34bc96d52f1d56f4c6bdb0e7b7ff19b673675a726d37bc4392ca521c380"
+    },
+    {
+      "path": "Uzzy QT\\SYNTHETICS\\VOL 20 (1S).indiset",
+      "action": "create",
+      "class": "SYNTHETICS",
+      "symbol": "Volatility 20 (1s) Index",
+      "period": null,
+      "parameters": 104,
+      "from_original": {
+        "added": [
+          "Bars",
+          "Levels",
+          "Lines",
+          "Parameters"
+        ],
+        "removed": [],
+        "changed": []
+      },
+      "from_template": {
+        "added": [],
+        "removed": [],
+        "changed": []
+      },
+      "original_sha256": null,
+      "output_sha256": "2602e34bc96d52f1d56f4c6bdb0e7b7ff19b673675a726d37bc4392ca521c380"
+    },
+    {
+      "path": "Uzzy QT\\SYNTHETICS\\BOOM 75.indiset",
+      "action": "create",
+      "class": "SYNTHETICS",
+      "symbol": "Boom 75 Index",
+      "period": null,
+      "parameters": 104,
+      "from_original": {
+        "added": [
+          "Bars",
+          "Levels",
+          "Lines",
+          "Parameters"
+        ],
+        "removed": [],
+        "changed": []
+      },
+      "from_template": {
+        "added": [],
+        "removed": [],
+        "changed": []
+      },
+      "original_sha256": null,
+      "output_sha256": "2602e34bc96d52f1d56f4c6bdb0e7b7ff19b673675a726d37bc4392ca521c380"
+    },
+    {
+      "path": "Uzzy QT\\SYNTHETICS\\CRASH 75.indiset",
+      "action": "create",
+      "class": "SYNTHETICS",
+      "symbol": "Crash 75 Index",
+      "period": null,
+      "parameters": 104,
+      "from_original": {
+        "added": [
+          "Bars",
+          "Levels",
+          "Lines",
+          "Parameters"
+        ],
+        "removed": [],
+        "changed": []
+      },
+      "from_template": {
+        "added": [],
+        "removed": [],
+        "changed": []
+      },
+      "original_sha256": null,
+      "output_sha256": "2602e34bc96d52f1d56f4c6bdb0e7b7ff19b673675a726d37bc4392ca521c380"
+    },
+    {
+      "path": "Uzzy QT\\METALZ\\XAGUSD.indiset",
+      "action": "create",
+      "class": "METALZ",
+      "symbol": "XAGUSD",
+      "period": null,
+      "parameters": 104,
+      "from_original": {
+        "added": [
+          "Bars",
+          "Levels",
+          "Lines",
+          "Parameters"
+        ],
+        "removed": [],
+        "changed": []
+      },
+      "from_template": {
+        "added": [],
+        "removed": [],
+        "changed": [
+          "Parameters.IsCrypto"
+        ]
+      },
+      "original_sha256": null,
+      "output_sha256": "e98217aae5801c4626c061adacc488381c775a8570f297b69e708756084aa0a5"
+    },
+    {
+      "path": "Uzzy QT\\METALZ\\Gold Basket.indiset",
+      "action": "create",
+      "class": "METALZ",
+      "symbol": "Gold Basket",
+      "period": null,
+      "parameters": 104,
+      "from_original": {
+        "added": [
+          "Bars",
+          "Levels",
+          "Lines",
+          "Parameters"
+        ],
+        "removed": [],
+        "changed": []
+      },
+      "from_template": {
+        "added": [],
+        "removed": [],
+        "changed": [
+          "Parameters.IsCrypto"
+        ]
+      },
+      "original_sha256": null,
+      "output_sha256": "e98217aae5801c4626c061adacc488381c775a8570f297b69e708756084aa0a5"
+    }
+  ],
+  "preview_id": "6e90ef555f353c15d93d9daf43d2e2a6ed8a5501b87cc4add8e5f0a401c67dc0"
+}

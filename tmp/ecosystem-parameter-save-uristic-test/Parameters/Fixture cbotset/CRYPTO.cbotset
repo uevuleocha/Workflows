@@ -1,0 +1,21 @@
+﻿{
+ "Parameters": {
+  "IsCrypto": true,
+  "IsSynthetic": false,
+  "TS_AssetClassName": "CRYPTO",
+  "TS_AssetClassSymbols": "BTCUSD,ETHUSD",
+  "DEBUGGING": true,
+  "Lookback": 5,
+  "Scale": 0.25,
+  "OutputDirectory": "kept-for-propagate",
+  "StateFolderName": "Commander",
+  "Filter": 8
+ },
+ "Metadata": {
+  "fixture": "café"
+ },
+ "Chart": {
+  "Symbol": "BTCUSD",
+  "Period": "h1"
+ }
+}

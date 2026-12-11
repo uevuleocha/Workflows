@@ -1,0 +1,106 @@
+CWD: C:\Users\Admin\Uzzys Universe\MilkyWay\Tools\Workflows\Skills\watch-this
+HEAD: bb8b39cac3f3113a91722a17b69bb347301596ef
+Script SHA-256: 9c634e8f1547709255eced891566367077f3df2a5e2272f1916745a28da97745
+literal
+C:\Users\Admin\AppData\Local\Programs\Python\Python314\python.exe -B -X utf8 scripts\watch_this.py save-report --stage "C:\Users\Admin\Uzzys Universe\MilkyWay\Tools\Workflows\tmp\watch-this-p49-cli-kscbat9y\literal" --agent "Independent Tester" --model gpt-6.2-sol --save-context orchestrator --input "C:\Users\Admin\Uzzys Universe\MilkyWay\Tools\Workflows\tmp\watch-this-p49-cli-kscbat9y\literal\report_input.md"
+exit 0
+stdout: {"report": "C:\\Users\\Admin\\Uzzys Universe\\MilkyWay\\Tools\\Workflows\\tmp\\watch-this-p49-cli-kscbat9y\\literal\\report.md", "characters": 955, "sha256": "5aec65bf994a8e3e5f78c0ee357a1c98293a541e9f55edaed19ad57423c954a0"}
+stderr: (empty)
+
+Assertions PASS: bounded text, five entities decoded once, other entities preserved, matching SHA-256, Saved row and draft removal.
+
+escaped
+C:\Users\Admin\AppData\Local\Programs\Python\Python314\python.exe -B -X utf8 scripts\watch_this.py save-report --stage "C:\Users\Admin\Uzzys Universe\MilkyWay\Tools\Workflows\tmp\watch-this-p49-cli-kscbat9y\escaped" --agent "Independent Tester" --model gpt-6.2-sol --save-context orchestrator --input "C:\Users\Admin\Uzzys Universe\MilkyWay\Tools\Workflows\tmp\watch-this-p49-cli-kscbat9y\escaped\report_input.md"
+exit 0
+stdout: {"report": "C:\\Users\\Admin\\Uzzys Universe\\MilkyWay\\Tools\\Workflows\\tmp\\watch-this-p49-cli-kscbat9y\\escaped\\report.md", "characters": 955, "sha256": "3eabe980c7a726156bd2efc7430bc57955bbd91202fe591efe57121fe6c68c2d"}
+stderr: (empty)
+
+Assertions PASS: bounded text, five entities decoded once, other entities preserved, matching SHA-256, Saved row and draft removal.
+
+mixed-literal-start
+C:\Users\Admin\AppData\Local\Programs\Python\Python314\python.exe -B -X utf8 scripts\watch_this.py save-report --stage "C:\Users\Admin\Uzzys Universe\MilkyWay\Tools\Workflows\tmp\watch-this-p49-cli-kscbat9y\mixed-literal-start" --agent "Independent Tester" --model gpt-6.2-sol --save-context orchestrator --input "C:\Users\Admin\Uzzys Universe\MilkyWay\Tools\Workflows\tmp\watch-this-p49-cli-kscbat9y\mixed-literal-start\report_input.md"
+exit 0
+stdout: {"report": "C:\\Users\\Admin\\Uzzys Universe\\MilkyWay\\Tools\\Workflows\\tmp\\watch-this-p49-cli-kscbat9y\\mixed-literal-start\\report.md", "characters": 955, "sha256": "3eabe980c7a726156bd2efc7430bc57955bbd91202fe591efe57121fe6c68c2d"}
+stderr: (empty)
+
+Assertions PASS: bounded text, five entities decoded once, other entities preserved, matching SHA-256, Saved row and draft removal.
+
+mixed-escaped-start
+C:\Users\Admin\AppData\Local\Programs\Python\Python314\python.exe -B -X utf8 scripts\watch_this.py save-report --stage "C:\Users\Admin\Uzzys Universe\MilkyWay\Tools\Workflows\tmp\watch-this-p49-cli-kscbat9y\mixed-escaped-start" --agent "Independent Tester" --model gpt-6.2-sol --save-context orchestrator --input "C:\Users\Admin\Uzzys Universe\MilkyWay\Tools\Workflows\tmp\watch-this-p49-cli-kscbat9y\mixed-escaped-start\report_input.md"
+exit 0
+stdout: {"report": "C:\\Users\\Admin\\Uzzys Universe\\MilkyWay\\Tools\\Workflows\\tmp\\watch-this-p49-cli-kscbat9y\\mixed-escaped-start\\report.md", "characters": 955, "sha256": "3eabe980c7a726156bd2efc7430bc57955bbd91202fe591efe57121fe6c68c2d"}
+stderr: (empty)
+
+Assertions PASS: bounded text, five entities decoded once, other entities preserved, matching SHA-256, Saved row and draft removal.
+
+missing-start
+C:\Users\Admin\AppData\Local\Programs\Python\Python314\python.exe -B -X utf8 scripts\watch_this.py save-report --stage "C:\Users\Admin\Uzzys Universe\MilkyWay\Tools\Workflows\tmp\watch-this-p49-cli-kscbat9y\missing-start" --agent "Independent Tester" --model gpt-6.2-sol --save-context orchestrator --input "C:\Users\Admin\Uzzys Universe\MilkyWay\Tools\Workflows\tmp\watch-this-p49-cli-kscbat9y\missing-start\report_input.md" --overwrite
+exit 1
+stdout: (empty)
+stderr: ValueError: orchestrator report requires one ordered start and end marker
+
+Assertions PASS: marker error reached, prior report and draft byte-identical.
+
+missing-end
+C:\Users\Admin\AppData\Local\Programs\Python\Python314\python.exe -B -X utf8 scripts\watch_this.py save-report --stage "C:\Users\Admin\Uzzys Universe\MilkyWay\Tools\Workflows\tmp\watch-this-p49-cli-kscbat9y\missing-end" --agent "Independent Tester" --model gpt-6.2-sol --save-context orchestrator --input "C:\Users\Admin\Uzzys Universe\MilkyWay\Tools\Workflows\tmp\watch-this-p49-cli-kscbat9y\missing-end\report_input.md" --overwrite
+exit 1
+stdout: (empty)
+stderr: ValueError: orchestrator report requires one ordered start and end marker
+
+Assertions PASS: marker error reached, prior report and draft byte-identical.
+
+reversed
+C:\Users\Admin\AppData\Local\Programs\Python\Python314\python.exe -B -X utf8 scripts\watch_this.py save-report --stage "C:\Users\Admin\Uzzys Universe\MilkyWay\Tools\Workflows\tmp\watch-this-p49-cli-kscbat9y\reversed" --agent "Independent Tester" --model gpt-6.2-sol --save-context orchestrator --input "C:\Users\Admin\Uzzys Universe\MilkyWay\Tools\Workflows\tmp\watch-this-p49-cli-kscbat9y\reversed\report_input.md" --overwrite
+exit 1
+stdout: (empty)
+stderr: ValueError: orchestrator report requires one ordered start and end marker
+
+Assertions PASS: marker error reached, prior report and draft byte-identical.
+
+mixed-duplicate-start
+C:\Users\Admin\AppData\Local\Programs\Python\Python314\python.exe -B -X utf8 scripts\watch_this.py save-report --stage "C:\Users\Admin\Uzzys Universe\MilkyWay\Tools\Workflows\tmp\watch-this-p49-cli-kscbat9y\mixed-duplicate-start" --agent "Independent Tester" --model gpt-6.2-sol --save-context orchestrator --input "C:\Users\Admin\Uzzys Universe\MilkyWay\Tools\Workflows\tmp\watch-this-p49-cli-kscbat9y\mixed-duplicate-start\report_input.md" --overwrite
+exit 1
+stdout: (empty)
+stderr: ValueError: orchestrator report requires one ordered start and end marker
+
+Assertions PASS: marker error reached, prior report and draft byte-identical.
+
+mixed-duplicate-end
+C:\Users\Admin\AppData\Local\Programs\Python\Python314\python.exe -B -X utf8 scripts\watch_this.py save-report --stage "C:\Users\Admin\Uzzys Universe\MilkyWay\Tools\Workflows\tmp\watch-this-p49-cli-kscbat9y\mixed-duplicate-end" --agent "Independent Tester" --model gpt-6.2-sol --save-context orchestrator --input "C:\Users\Admin\Uzzys Universe\MilkyWay\Tools\Workflows\tmp\watch-this-p49-cli-kscbat9y\mixed-duplicate-end\report_input.md" --overwrite
+exit 1
+stdout: (empty)
+stderr: ValueError: orchestrator report requires one ordered start and end marker
+
+Assertions PASS: marker error reached, prior report and draft byte-identical.
+
+twice-escaped-start
+C:\Users\Admin\AppData\Local\Programs\Python\Python314\python.exe -B -X utf8 scripts\watch_this.py save-report --stage "C:\Users\Admin\Uzzys Universe\MilkyWay\Tools\Workflows\tmp\watch-this-p49-cli-kscbat9y\twice-escaped-start" --agent "Independent Tester" --model gpt-6.2-sol --save-context orchestrator --input "C:\Users\Admin\Uzzys Universe\MilkyWay\Tools\Workflows\tmp\watch-this-p49-cli-kscbat9y\twice-escaped-start\report_input.md" --overwrite
+exit 1
+stdout: (empty)
+stderr: ValueError: orchestrator report requires one ordered start and end marker
+
+Assertions PASS: marker error reached, prior report and draft byte-identical.
+
+numeric-start
+C:\Users\Admin\AppData\Local\Programs\Python\Python314\python.exe -B -X utf8 scripts\watch_this.py save-report --stage "C:\Users\Admin\Uzzys Universe\MilkyWay\Tools\Workflows\tmp\watch-this-p49-cli-kscbat9y\numeric-start" --agent "Independent Tester" --model gpt-6.2-sol --save-context orchestrator --input "C:\Users\Admin\Uzzys Universe\MilkyWay\Tools\Workflows\tmp\watch-this-p49-cli-kscbat9y\numeric-start\report_input.md" --overwrite
+exit 1
+stdout: (empty)
+stderr: ValueError: orchestrator report requires one ordered start and end marker
+
+Assertions PASS: marker error reached, prior report and draft byte-identical.
+
+Full self-test
+C:\Users\Admin\AppData\Local\Programs\Python\Python314\python.exe -B -X utf8 scripts\watch_this.py self-test
+exit 0
+stdout: {"report": "C:\\Users\\Admin\\Uzzys Universe\\MilkyWay\\Tools\\Workflows\\tmp\\watch-this-self-test-b22jam56\\report.md", "characters": 21957, "sha256": "3224c42b52eda278e23faae9bc9e9c42cc00fe5eaf055d68774aab9284dd50d8", "probe_writable": true} | {"report": "C:\\Users\\Admin\\Uzzys Universe\\MilkyWay\\Tools\\Workflows\\tmp\\watch-this-self-test-b22jam56\\report.md", "characters": 992, "sha256": "e858b20a24c69c93879f19eeceada2d76848bed4458c1bbb69b53f6478bddef8"} | {"report": "C:\\Users\\Admin\\Uzzys Universe\\MilkyWay\\Tools\\Workflows\\tmp\\watch-this-self-test-b22jam56\\report.md", "characters": 992, "sha256": "e858b20a24c69c93879f19eeceada2d76848bed4458c1bbb69b53f6478bddef8"} | {"report": "C:\\Users\\Admin\\Uzzys Universe\\MilkyWay\\Tools\\Workflows\\tmp\\watch-this-self-test-b22jam56\\report.md", "characters": 992, "sha256": "e858b20a24c69c93879f19eeceada2d76848bed4458c1bbb69b53f6478bddef8"} | {"report": "C:\\Users\\Admin\\Uzzys Universe\\MilkyWay\\Tools\\Workflows\\tmp\\watch-this-self-test-b22jam56\\report.md", "characters": 992, "sha256": "e858b20a24c69c93879f19eeceada2d76848bed4458c1bbb69b53f6478bddef8"} | {"report": "C:\\Users\\Admin\\Uzzys Universe\\MilkyWay\\Tools\\Workflows\\tmp\\watch-this-self-test-b22jam56\\report.md", "characters": 884, "sha256": "dd546a94f5889aa277ab8c42117372bb23c332e992e31017285a15abb0be04ec"} | {"report": "C:\\Users\\Admin\\Uzzys Universe\\MilkyWay\\Tools\\Workflows\\tmp\\watch-this-self-test-b22jam56\\report.md", "characters": 884, "sha256": "dd546a94f5889aa277ab8c42117372bb23c332e992e31017285a15abb0be04ec"} | {"report": "C:\\Users\\Admin\\Uzzys Universe\\MilkyWay\\Tools\\Workflows\\tmp\\watch-this-self-test-b22jam56\\report.md", "characters": 884, "sha256": "dd546a94f5889aa277ab8c42117372bb23c332e992e31017285a15abb0be04ec"} | {"ledger": "C:\\Users\\Admin\\Uzzys Universe\\MilkyWay\\Tools\\Workflows\\tmp\\watch-this-self-test-b22jam56\\session_ids.json", "batch": "batch_000.json", "session_id": "launch-nonce:1dc6de55-1c3e-4060-a7f7-971564cbc230", "action": "launch"} | {"coverage": "C:\\Users\\Admin\\Uzzys Universe\\MilkyWay\\Tools\\Workflows\\tmp\\watch-this-self-test-b22jam56\\coverage.json", "verified_count": 1, "complete": true} | {"ledger": "C:\\Users\\Admin\\Uzzys Universe\\MilkyWay\\Tools\\Workflows\\tmp\\watch-this-self-test-b22jam56\\session_ids.json", "batch": "batch_000.json", "session_id": "launch-nonce:1dc6de55-1c3e-4060-a7f7-971564cbc230", "action": "resume"} | {"ledger": "C:\\Users\\Admin\\Uzzys Universe\\MilkyWay\\Tools\\Workflows\\tmp\\watch-this-self-test-b22jam56\\session_ids.json", "batch": "batch_000.json", "session_id": "host-context-retry", "action": "retry"} | {"coverage": "C:\\Users\\Admin\\Uzzys Universe\\MilkyWay\\Tools\\Workflows\\tmp\\watch-this-self-test-b22jam56\\coverage.json", "verified_count": 1, "complete": true} | caption, update, selection, report saving, launch ledger and coverage checks: PASS
+stderr: (empty)
+
+Official validator
+C:\Users\Admin\AppData\Local\Programs\Python\Python314\python.exe -B -X utf8 C:\Users\Admin\.codex\skills\.system\skill-creator\scripts\quick_validate.py .
+exit 0
+stdout: Skill is valid!
+stderr: (empty)
+
+Cleanup: C:\Users\Admin\Uzzys Universe\MilkyWay\Tools\Workflows\tmp\watch-this-p49-cli-kscbat9y removed=True; self-test directories before=0, after=0, added=0.
+Workflows HEAD and script hash stable: True.
+11/11 CLI cases satisfied assertions.

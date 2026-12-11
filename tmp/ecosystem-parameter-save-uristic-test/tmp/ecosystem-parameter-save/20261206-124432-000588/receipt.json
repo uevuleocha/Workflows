@@ -1,0 +1,196 @@
+{
+  "root": "C:\\Users\\Admin\\Uzzys Universe\\MilkyWay\\Tools\\Workflows\\tmp\\ecosystem-parameter-save-uristic-test\\Rehearsal Parameters v2",
+  "tool": "Uzzy M1",
+  "preview_id": "4af7618b8082fb8b93f042ab8e8f2b2f5fc751d1a2f6f7240360cb1127f438b1",
+  "targets": [
+    {
+      "path": "Uzzy M1\\CRYPTO\\BTC.cbotset",
+      "action": "update",
+      "class": "CRYPTO",
+      "symbol": "BTCUSD",
+      "period": "W1",
+      "parameters": 70,
+      "from_original": {
+        "added": [
+          "Parameters.M1SweepAllowance",
+          "Parameters.MaxLiveVerdictsPerTier",
+          "Parameters.SkipEntryTfModel1OBs"
+        ],
+        "removed": [
+          "Parameters.HalfLimitFor50s",
+          "Parameters.Icon50",
+          "Parameters.MinimumBoss50"
+        ],
+        "changed": [
+          "Parameters.EnableReplayJournal",
+          "Parameters.ReplayJournalDirectory"
+        ]
+      },
+      "from_template": {
+        "added": [],
+        "removed": [],
+        "changed": [
+          "Chart.Period",
+          "Chart.Symbol",
+          "Parameters.TS_AssetClassName"
+        ]
+      },
+      "original_sha256": "2b6f7956f514e92b598b1ae8bce1f350e32bb2323932bc6b7a383184ad43b127",
+      "output_sha256": "b1bfad41423a00d152f8f832d9586fa23b98488f5a839f7002d40bc588ca51cc"
+    },
+    {
+      "path": "Uzzy M1\\INDICES\\NAS.cbotset",
+      "action": "update",
+      "class": "INDICES",
+      "symbol": "US Tech 100",
+      "period": "W1",
+      "parameters": 70,
+      "from_original": {
+        "added": [
+          "Parameters.M1SweepAllowance",
+          "Parameters.MaxLiveVerdictsPerTier",
+          "Parameters.SkipEntryTfModel1OBs"
+        ],
+        "removed": [
+          "Parameters.HalfLimitFor50s",
+          "Parameters.Icon50",
+          "Parameters.MinimumBoss50"
+        ],
+        "changed": [
+          "Parameters.EnableReplayJournal",
+          "Parameters.IsCrypto",
+          "Parameters.ReplayJournalDirectory"
+        ]
+      },
+      "from_template": {
+        "added": [],
+        "removed": [],
+        "changed": [
+          "Chart.Period",
+          "Chart.Symbol",
+          "Parameters.IsCrypto",
+          "Parameters.TS_AssetClassName"
+        ]
+      },
+      "original_sha256": "1040d2d89b478bb9a7a7900f189fed239033216e1e9a43410851e8da3663a3ab",
+      "output_sha256": "c887af43e06eb5039212daac6b94eccb534503a23f6790419e6960e9a6e40e9e"
+    },
+    {
+      "path": "Uzzy M1\\METALZ\\GOLD.cbotset",
+      "action": "update",
+      "class": "METALZ",
+      "symbol": "XAUUSD",
+      "period": "m15",
+      "parameters": 70,
+      "from_original": {
+        "added": [
+          "Parameters.M1SweepAllowance",
+          "Parameters.MaxLiveVerdictsPerTier",
+          "Parameters.SkipEntryTfModel1OBs"
+        ],
+        "removed": [
+          "Parameters.HalfLimitFor50s",
+          "Parameters.Icon50",
+          "Parameters.MinimumBoss50"
+        ],
+        "changed": [
+          "Parameters.EnableReplayJournal",
+          "Parameters.ReplayJournalDirectory"
+        ]
+      },
+      "from_template": {
+        "added": [],
+        "removed": [],
+        "changed": [
+          "Chart.Period",
+          "Chart.Symbol",
+          "Parameters.IsCrypto",
+          "Parameters.TS_AssetClassName"
+        ]
+      },
+      "original_sha256": "5268a3a1364c7ac3f7d45cbc7d5f39b5dac0ef2edd2df07898d67f6e84bc4e0d",
+      "output_sha256": "70601ca71cd3f0e5514ad7ac52e1338ba29d2da329e875002525a13c468d451e"
+    },
+    {
+      "path": "Uzzy M1\\SYNTHETICS\\STEP 400.cbotset",
+      "action": "update",
+      "class": "SYNTHETICS",
+      "symbol": "Step Index 400",
+      "period": "h1",
+      "parameters": 70,
+      "from_original": {
+        "added": [
+          "Parameters.M1SweepAllowance",
+          "Parameters.MaxLiveVerdictsPerTier"
+        ],
+        "removed": [
+          "Parameters.HalfLimitFor50s",
+          "Parameters.Icon50",
+          "Parameters.MinimumBoss50"
+        ],
+        "changed": [
+          "Parameters.CAHighColor",
+          "Parameters.CALowColor",
+          "Parameters.D1_MODEL1",
+          "Parameters.EnableReplayJournal",
+          "Parameters.H1_MODEL1",
+          "Parameters.H4_MODEL1",
+          "Parameters.MN1_MODEL1",
+          "Parameters.PrevHighColor",
+          "Parameters.ReplayJournalDirectory",
+          "Parameters.SwingHighColor",
+          "Parameters.SwingLowColor",
+          "Parameters.W1_MODEL1"
+        ]
+      },
+      "from_template": {
+        "added": [],
+        "removed": [],
+        "changed": [
+          "Chart.Period",
+          "Chart.Symbol"
+        ]
+      },
+      "original_sha256": "4127e24239dc6411386a2cee2ce03346f7cb47e80390dfaa35d080dbe15c3ab2",
+      "output_sha256": "7150cf410199a61867a09b0df43a357996b2ecc0848be9615a5914a616297d3e"
+    },
+    {
+      "path": "Uzzy M1\\SYNTHETICS\\VOL 25.cbotset",
+      "action": "update",
+      "class": "SYNTHETICS",
+      "symbol": "Volatility 25 Index",
+      "period": "m5",
+      "parameters": 70,
+      "from_original": {
+        "added": [
+          "Parameters.M1SweepAllowance",
+          "Parameters.MaxLiveVerdictsPerTier"
+        ],
+        "removed": [
+          "Parameters.HalfLimitFor50s",
+          "Parameters.Icon50",
+          "Parameters.MinimumBoss50"
+        ],
+        "changed": [
+          "Parameters.D1_MODEL1",
+          "Parameters.EnableReplayJournal",
+          "Parameters.H1_MODEL1",
+          "Parameters.H4_MODEL1",
+          "Parameters.MN1_MODEL1",
+          "Parameters.ReplayJournalDirectory",
+          "Parameters.W1_MODEL1"
+        ]
+      },
+      "from_template": {
+        "added": [],
+        "removed": [],
+        "changed": [
+          "Chart.Period",
+          "Chart.Symbol"
+        ]
+      },
+      "original_sha256": "bd7f625d7cd1920cfbfb5817e86a442fcc05779bdb79275c95321c8221b58776",
+      "output_sha256": "ecd5f0b42ac04bad738484b86f1864c1a7c706af2b8ce426f450ce6cfb6c92af"
+    }
+  ]
+}

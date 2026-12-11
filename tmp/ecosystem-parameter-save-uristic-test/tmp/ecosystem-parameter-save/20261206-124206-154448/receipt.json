@@ -1,0 +1,37 @@
+{
+  "root": "C:\\Users\\Admin\\Uzzys Universe\\MilkyWay\\Tools\\Workflows\\tmp\\ecosystem-parameter-save-uristic-test\\Parameters",
+  "tool": "Fixture indiset",
+  "preview_id": "0bd3000c0f42bd1f29c26a4077b4ab52605f4cf62c731d6f152f1d3fb0abcf8d",
+  "targets": [
+    {
+      "path": "Fixture indiset\\INDICES\\NAS.indiset",
+      "action": "create",
+      "class": "INDICES",
+      "symbol": null,
+      "period": null,
+      "parameters": 10,
+      "from_original": {
+        "added": [
+          "Bars",
+          "Levels",
+          "Lines",
+          "Parameters"
+        ],
+        "removed": [],
+        "changed": []
+      },
+      "from_template": {
+        "added": [],
+        "removed": [],
+        "changed": [
+          "Parameters.DEBUGGING",
+          "Parameters.IsCrypto",
+          "Parameters.TS_AssetClassName",
+          "Parameters.TS_AssetClassSymbols"
+        ]
+      },
+      "original_sha256": null,
+      "output_sha256": "6265f09da73befa922821c07ced1448297a20764b5d2acf08da7f6c8574df635"
+    }
+  ]
+}

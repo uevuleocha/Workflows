@@ -1,0 +1,79 @@
+{
+  "root": "C:\\Users\\Admin\\Uzzys Universe\\MilkyWay\\Tools\\Workflows\\tmp\\ecosystem-parameter-save-fixture\\saves",
+  "tool": "Fixture",
+  "preview_id": "f306bf3c23192bda67140b83dae7404c7ec362b28d801b0284d7019e08f79d6b",
+  "targets": [
+    {
+      "path": "Fixture\\METALZ.cbotset",
+      "action": "update",
+      "class": "METALZ",
+      "symbol": "XAUUSD",
+      "period": "h1",
+      "parameters": 8,
+      "from_original": {
+        "added": [
+          "Parameters.CryptoSymbols",
+          "Parameters.DEBUGGING",
+          "Parameters.DataDir",
+          "Parameters.ForexSymbols",
+          "Parameters.IsCrypto",
+          "Parameters.IsSynthetic",
+          "Parameters.Mode",
+          "Parameters.TS_AssetClassName"
+        ],
+        "removed": [
+          "Parameters.Legacy"
+        ],
+        "changed": []
+      },
+      "from_template": {
+        "added": [
+          "Chart.Period",
+          "Chart.Symbol"
+        ],
+        "removed": [],
+        "changed": [
+          "Parameters.CryptoSymbols",
+          "Parameters.DEBUGGING",
+          "Parameters.ForexSymbols",
+          "Parameters.IsCrypto",
+          "Parameters.IsSynthetic",
+          "Parameters.TS_AssetClassName"
+        ]
+      },
+      "original_sha256": "d6b328098b3d429ad76cc40ea5ed50ceaeb467a78c7e045e8ce22be6f9a9cd51",
+      "output_sha256": "bebde87a7036257eb86a5749b7d680d9a3014f624ee65f0a4afa33f86361f46a"
+    },
+    {
+      "path": "Fixture\\CRYPTO.cbotset",
+      "action": "create",
+      "class": "CRYPTO",
+      "symbol": "BTCUSD",
+      "period": "D1",
+      "parameters": 8,
+      "from_original": {
+        "added": [
+          "Chart",
+          "Parameters"
+        ],
+        "removed": [],
+        "changed": []
+      },
+      "from_template": {
+        "added": [
+          "Chart.Period",
+          "Chart.Symbol"
+        ],
+        "removed": [],
+        "changed": [
+          "Parameters.CryptoSymbols",
+          "Parameters.DEBUGGING",
+          "Parameters.IsSynthetic",
+          "Parameters.TS_AssetClassName"
+        ]
+      },
+      "original_sha256": null,
+      "output_sha256": "86ea74fd55bee1cb14dea87217038f8039fd876482c557d90c8ea4ec9b21e9ae"
+    }
+  ]
+}

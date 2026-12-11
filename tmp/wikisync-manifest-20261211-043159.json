@@ -1,0 +1,1687 @@
+{
+ "entries": [
+  {
+   "identity": "archive:Archive/Historical/Back ups/Skills/github-issue-this (pruned 2026-08-18)/agents/openai.yaml",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Back ups/Skills/github-issue-this (pruned 2026-08-18)/README.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Back ups/Skills/github-issue-this (pruned 2026-08-18)/references/issue-and-review-templates.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Back ups/Skills/github-issue-this (pruned 2026-08-18)/scripts/test_policy.py",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Back ups/Skills/github-issue-this (pruned 2026-08-18)/SKILL.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Council Records/Skills/1.) Debate Round Cap And Stopping Rule_adjourned.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Council Records/Skills/2.) Default Poll Tally Method_adjourned.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Council Records/Skills/3.) Default Poll Tally Method Stamped Rerun_adjourned.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Delegations/Skill Backlog/1.) Prompt Backlog Execution_completed.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Evidence/Video-to-Action Agentic Tests/agentic-retest-2026-11/5a6e190e6bc147c18d8d3447b4b928d0_static_03.json",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Evidence/Video-to-Action Agentic Tests/agentic-retest-2026-11/9a3394d20caf4a29a30b4efce80a73b1_static_01.json",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Evidence/Video-to-Action Agentic Tests/agentic-retest-2026-11/9a3394d20caf4a29a30b4efce80a73b1_static_02.json",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Evidence/Video-to-Action Agentic Tests/agentic-retest-2026-11/9a3394d20caf4a29a30b4efce80a73b1_static_03.json",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Evidence/Video-to-Action Agentic Tests/agentic-retest-2026-11/b7ed5fd2af48487c83c2b5a8a8b4ee4d_seq_01.json",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Evidence/Video-to-Action Agentic Tests/agentic-retest-2026-11/b7ed5fd2af48487c83c2b5a8a8b4ee4d_seq_02.json",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Evidence/Video-to-Action Agentic Tests/agentic-retest-2026-11/b7ed5fd2af48487c83c2b5a8a8b4ee4d_seq_03.json",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Evidence/Video-to-Action Agentic Tests/agentic-retest-2026-11/b7ed5fd2af48487c83c2b5a8a8b4ee4d_seq_04.json",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Evidence/Video-to-Action Agentic Tests/agentic-retest-2026-11/b7ed5fd2af48487c83c2b5a8a8b4ee4d_seq_05.json",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Evidence/Video-to-Action Agentic Tests/agentic-retest-2026-11/b7ed5fd2af48487c83c2b5a8a8b4ee4d_seq_06.json",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Evidence/Video-to-Action Agentic Tests/agentic-retest-2026-11/b7ed5fd2af48487c83c2b5a8a8b4ee4d_seq_07.json",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Evidence/Video-to-Action Agentic Tests/agentic-retest-2026-11/b7ed5fd2af48487c83c2b5a8a8b4ee4d_seq_08.json",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Evidence/Video-to-Action Agentic Tests/agentic-retest-2026-11/b7ed5fd2af48487c83c2b5a8a8b4ee4d_seq_09.json",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Evidence/Video-to-Action Agentic Tests/agentic-retest-2026-11/b7ed5fd2af48487c83c2b5a8a8b4ee4d_seq_10.json",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Evidence/Video-to-Action Agentic Tests/agentic-retest-2026-11/b7ed5fd2af48487c83c2b5a8a8b4ee4d_seq_11.json",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Evidence/Video-to-Action Agentic Tests/agentic-retest-2026-11/b7ed5fd2af48487c83c2b5a8a8b4ee4d_seq_12.json",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Evidence/Video-to-Action Agentic Tests/agentic-retest-2026-11/b7ed5fd2af48487c83c2b5a8a8b4ee4d_seq_13.json",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Evidence/Video-to-Action Agentic Tests/agentic-retest-2026-11/b7ed5fd2af48487c83c2b5a8a8b4ee4d_seq_14.json",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Evidence/Video-to-Action Agentic Tests/agentic-retest-2026-11/b7ed5fd2af48487c83c2b5a8a8b4ee4d_seq_15.json",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Evidence/Video-to-Action Agentic Tests/agentic-retest-2026-11/b7ed5fd2af48487c83c2b5a8a8b4ee4d_seq_16.json",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Evidence/Video-to-Action Agentic Tests/agentic-retest-2026-11/diagnostic.lock",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Evidence/Video-to-Action Agentic Tests/agentic-retest-2026-11/diagnostic.py",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Evidence/Video-to-Action Agentic Tests/agentic-retest-2026-11/diagnostic_d1.json",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Evidence/Video-to-Action Agentic Tests/agentic-retest-2026-11/diagnostic_d2.json",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Evidence/Video-to-Action Agentic Tests/agentic-retest-2026-11/feedback1_aligned.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Evidence/Video-to-Action Agentic Tests/agentic-retest-2026-11/harness.py",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Evidence/Video-to-Action Agentic Tests/agentic-retest-2026-11/rerun_9e74bebc78e64ff0b217d067e8082cd9_static_03.json",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Evidence/Video-to-Action Agentic Tests/agentic-retest-2026-11/tunde-log-screenshot-1.png",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Evidence/Video-to-Action Agentic Tests/agentic-retest-2026-11/tunde-log-screenshot-2.png",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Evidence/Video-to-Action Agentic Tests/agentic-retest-2026-11/tunde-log-screenshot-3.png",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Evidence/Video-to-Action Agentic Tests/agentic-retest-2026-11/tunde-screenshot-1.png",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Evidence/Video-to-Action Agentic Tests/agentic-retest-2026-11/tunde-screenshot-2.png",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Evidence/Video-to-Action Agentic Tests/agentic-retest-2026-11/tunde-screenshot-3.png",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Evidence/Video-to-Action Agentic Tests/video-agentic-retest/20261008-032713/results.json",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Evidence/Video-to-Action Agentic Tests/video-agentic-retest/20261008-034717/gemini-3.5-flash-lite-procedure.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Evidence/Video-to-Action Agentic Tests/video-agentic-retest/20261008-034717/results.json",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Evidence/Video-to-Action Agentic Tests/video-agentic-retest/retest.py",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Evidence/Video-to-Action Agentic Tests/video-agentic-retest/retest_older.py",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Evidence/Video-to-Action Agentic Tests/video-diagnostics-fix/Thumbsticks/20261008-024918-683655 - Hall Effect VS TMR Pick the Right Stick First Time/prompts.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Evidence/Video-to-Action Agentic Tests/video-diagnostics-fix/Thumbsticks/20261008-024918-683655 - Hall Effect VS TMR Pick the Right Stick First Time/report.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Evidence/Video-to-Action Agentic Tests/video-diagnostics-fix/Thumbsticks/20261008-024918-683655 - Hall Effect VS TMR Pick the Right Stick First Time/transcript.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Evidence/Video-to-Action Agentic Tests/video-static-comparison/compare.py",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Evidence/Video-to-Action Agentic Tests/video-static-comparison/fallback-3.7/results.json",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Evidence/Video-to-Action Agentic Tests/video-static-comparison/fallback_probe.py",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Evidence/Video-to-Action Agentic Tests/video-static-comparison/key-probe.json",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Evidence/Video-to-Action Agentic Tests/video-static-comparison/key_probe.py",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Evidence/Video-to-Action Agentic Tests/video-static-comparison/results.json",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/HTMLs/Ecosystem cAlgo Greenlight/1.) Ecosystem cAlgo Greenlight - Before and After.html",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/HTMLs/Skills/1.) Agent Sign-Off Skill Impact Manifest.html",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Ideas/Skills/1.) Finalized Ideas.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Ideas/Wiki/1.) Finalized Ideas.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Manifests/Antigravity/1.) antigravity_migration_manifest faulty.json",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Manifests/Antigravity/2.) antigravity_migration_manifest.json",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Manifests/Claude/1.) claude_migration_manifest_galaxies_to_milkyway_uzzy_skills.json",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Manifests/Claude/2.) claude_migration_manifest_uzzy_skills_to_workflows_8chats.json",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Manifests/Claude/3.) claude_migration_manifest_wave2b_nested_hardening.json",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Manifests/Codex/1.) codex_galaxies_to_milkyway_uzzy_skills_manifest.json",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Manifests/Codex/2.) codex_workspace_chat_migration_manifest_uzzy_skills_to_workflows.json",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Manifests/Pipeline Alignment/1.) Pipe Alignment Rule Update Manifest and Prompt.html",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Manifests/Pipeline Alignment/1.) Pipe Alignment Rule Update Manifest and Prompt.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Manifests/Skills/1.) Lowercase Local-Master Skills Path Reference Survey.html",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Manifests/Skills/2.) Manifest-This Skill Build Manifest.html",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Manifests/Skills/3.) Artifact Standards Sweep - Provenance V2, Feedback Sections and Contract Opt-In.html",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Manifests/Skills/4.) Exact Model Confirmation Gate Skill Coverage Manifest.html",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/North Stars/Skills/1.) Archive Consolidation and North-Star Artifact Workflow_finalized.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/North Stars/Skills/10.) Say More Skill_finalized.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/North Stars/Skills/11.) North Star Inactivity Threshold And Paused State Reporting_finalized.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/North Stars/Skills/12.) Set The Stage Dependency Grounding_finalized.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/North Stars/Skills/13.) Local-Master Skills Casing Migration_finalized.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/North Stars/Skills/14.) Eight-Option Session Naming and Hermes Limit_finalized.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/North Stars/Skills/15.) Finalize-Session Orchestration Skill_finalized.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/North Stars/Skills/16.) Initialize Skill Local Settings Verification And Pre Filled NA Template_finalized.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/North Stars/Skills/17.) Session-Name Skill Antigravity 70-Char Cap and Five-Platform Sync_finalized.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/North Stars/Skills/18.) Tread Lightly Triage Scoping And Footer Transparency_finalized.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/North Stars/Skills/19.) Report Send-Ready Staging And Finalize-Report Cleanup_finalized.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/North Stars/Skills/2.) Video To Action Free Tier Upgrade_finalized.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/North Stars/Skills/20.) LTNEY Read-Never-Blocks Rule_finalized.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/North Stars/Skills/21.) Manifest-This Skill And Migration Integration_finalized.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/North Stars/Skills/22.) Artifact Standards Sweep_finalized.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/North Stars/Skills/23.) Exact Model Confirmation Gate_finalized.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/North Stars/Skills/3.) Tread Lightly Skill_finalized.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/North Stars/Skills/4.) Inspect Familiarization Mode Upgrade_finalized.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/North Stars/Skills/5.) Brainstorm Superpower Implementation And Global Sync_finalized.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/North Stars/Skills/6.) HTML And PDF Durable Artifact Formats_finalized.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/North Stars/Skills/7.) HTML This And PDF This Superset Upgrade_finalized.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/North Stars/Skills/8.) Agent Provenance Rollout_finalized.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/North Stars/Skills/9.) Set The Stage Skill_finalized.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/North Stars/Workspace Setup/1.) Workflows Workspace Parity And Skill Sync Rules_finalized.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/PDFs/Ecosystem cAlgo Greenlight/1.) Ecosystem cAlgo Greenlight - Before and After.pdf",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Plans/Skills/1.) prompt_backlog_execution_finalized.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Plans/Skills/10.) Video To Action Static Default And Agentic Probe_finalized.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Plans/Skills/11.) Delegate-This Buzz Rework_finalized.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Plans/Skills/12.) Watch-This Frames And Transcript Skill Build_finalized.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Plans/Skills/13.) Council-This Buzz Round Table Skill_finalized.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Plans/Skills/14.) Verify-This Deep Level_finalized.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Plans/Skills/15.) OpenBot Skill Modes And Table Cap_finalized.md",
+   "status": "new"
+  },
+  {
+   "identity": "archive:Archive/Historical/Plans/Skills/1a.) hermes_packet_4_migration_audit_and_git_skills_mini_finalized.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Plans/Skills/1b.) lifecycle_foundation_wave1a_mini_finalized.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Plans/Skills/1c.) delegation_artifact_families_mini_finalized.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Plans/Skills/1d.) report_documentation_wave2a_mini_finalized.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Plans/Skills/1e.) zcode_packet3_wave2b_migration_correction_mini_finalized.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Plans/Skills/1f.) video_to_action_report_upgrade_mini_finalized.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Plans/Skills/1g.) session_name_skill_build_mini_finalized.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Plans/Skills/1h.) nested_workspace_migration_hardening_mini_finalized.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Plans/Skills/2.) Brainstorm Superpower Creation_finalized.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Plans/Skills/3.) North Star Full And Batch Workflow Upgrade_finalized.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Plans/Skills/4.) Artifact Standards Sweep_finalized.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Plans/Skills/4a.) Artifact Standards Sweep Verification Repairs_mini_finalized.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Plans/Skills/4b.) Deterministic Markdown Table Aligner_mini_finalized.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Plans/Skills/4c.) Exact Model Attribution Hardening_mini_finalized.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Plans/Skills/5.) GitHub Involvements Last-Checked Timestamps_finalized.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Plans/Skills/6.) Session Name Context Rich Generation Revamp_finalized.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Plans/Skills/7.) Session Name Codex Character Cap_finalized.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Plans/Skills/8.) Video To Action Model Upgrade And Subject Folders_finalized.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Plans/Skills/9.) Video To Action Agentic Processing And Custom Requests_finalized.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Plans/Wiki/1.) Autonomous Wiki Skills and Verification Discovery_finalized.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Plans/Wiki/1.) Workflows Wiki Setup and Initial Ingest_finalized.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Prompts/Skills/1.) Uzzy Skills → Workflows Rename — Workspace Reference Sweep_executed.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Prompts/Skills/10.) North Star Full Mode Finalization Check_executed.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Prompts/Skills/11.) Hard-Wrap Formatting Fix_executed.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Prompts/Skills/12.) Non-Blocking Eight-Option Session Naming and Hermes Limit_executed.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Prompts/Skills/13.) Finalize-Session Orchestration Skill_executed.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Prompts/Skills/14.) Tread Lightly Triage Scoping and Footer Transparency_executed.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Prompts/Skills/15.) Report Send-Ready Staging and Finalize-Report Cleanup_executed.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Prompts/Skills/16.) Skill Alignment and Provenance Coverage Manifest_executed.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Prompts/Skills/17.) Tread Lightly Secret-Bearing Field Detection and the No-Denylist Rule_executed.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Prompts/Skills/18.) Checklist Tick Discipline Across Artifact-Bearing Skills_executed.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Prompts/Skills/19.) Codex Independent Verification Of The Artifact Standards Sweep_executed.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Prompts/Skills/2.) Nested-Repo Git Skill Upgrades — Diff Pointer Visibility, Rename Parity & Hub Pointer Sync.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Prompts/Skills/20.) Wiki Sync Coverage Reconciliation Hardening_executed.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Prompts/Skills/21.) Exact Model Confirmation Gate For Durable Artifacts_executed.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Prompts/Skills/22.) GitHub Issue This Skill_executed.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Prompts/Skills/23.) Finalize Session Temporary File Cleanup Offer_executed.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Prompts/Skills/24.) Terminology This Skill_executed.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Prompts/Skills/25.) Buzz Channel Description Skill_executed.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Prompts/Skills/26.) Buzz Agent Setup Skill_executed.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Prompts/Skills/27.) GitHub File This Rename and GitHub Involvement Skill_executed.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Prompts/Skills/28.) Idea This and Finalize Idea Skills_executed.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Prompts/Skills/29.) Video To Action Environment Discovery And Transcript Resilience_executed.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Prompts/Skills/3.) Table Alignment_executed.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Prompts/Skills/30.) Autonomous Skill Execution Path_executed.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Prompts/Skills/31.) Video To Action Provenance Clause Removal_executed.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Prompts/Skills/32.) Buzz Agent Manager Skill_executed.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Prompts/Skills/33.) Brainstorm Helper Destructive Render And Missing Provenance_executed.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Prompts/Skills/34.) Verify This Change Log Row On Writeback_executed.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Prompts/Skills/35.) Skill Helper Dependency Declaration And Preflight_executed.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Prompts/Skills/36.) Session Summary Buzz Multi-Agent Continuity Mode_executed.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Prompts/Skills/37.) Buzz Pulse Posting Skill_executed.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Prompts/Skills/39.) Buzz Agent Manager Seven Facts And Claude Harness Upgrade_executed.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Prompts/Skills/4.) Auto-Skill Review Changes For Evaluation_executed.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Prompts/Skills/40.) New Workspace Skill_executed.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Prompts/Skills/41.) Wiki Sync Durable Baseline Retention_executed.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Prompts/Skills/42.) Video To Action Agentic Reliability Retest_executed.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Prompts/Skills/43.) Watch-This Writer Save-Report And Helper Session IDs_executed.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Prompts/Skills/44.) Markdown Table Aligner Dependency Compatibility_executed.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Prompts/Skills/45.) Buzz Agent Manager Portrait Step And Test Seat_executed.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Prompts/Skills/46.) Ingest This Skill_executed.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Prompts/Skills/47.) Benchmark This Skill_executed.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Prompts/Skills/48.) Buzz Agent Manager House Core Lines_executed.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Prompts/Skills/49.) Watch-This Escaped Report Marker Tolerance_executed.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Prompts/Skills/5.) Brainstorm Superpower Implementation Orientation_executed.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Prompts/Skills/50.) Everyday People Mode Skill_executed.md",
+   "status": "new"
+  },
+  {
+   "identity": "archive:Archive/Historical/Prompts/Skills/6.) North Star Active Pursuit Time Reporting_executed.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Prompts/Skills/7.) Workspace Setup Skill and Set The Stage Integration_executed.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Prompts/Skills/8.) North Star Provisional Timing and Finalization Integration_executed.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Prompts/Skills/9.) HTML and PDF Provenance Presentation Hardening_executed.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Prompts/Wiki/1.) Build the Wiki Skills.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Reports/Skills/1.) North Star Active Pursuit Time Reporting Implementation_reported.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Summaries/Housekeeping/1.) Uzzy Skills to Workflows Reference Sweep.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Summaries/Migration/Antigravity/1.) Antigravity Front-Door Handoff faulty.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Summaries/Migration/Antigravity/2.) Antigravity Migration Execution Summary faulty.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Summaries/Migration/Antigravity/3.) Antigravity Front-Door Handoff 2.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Summaries/Migration/Antigravity/4.) Antigravity Corrected Migration Execution Summary.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Summaries/Migration/Claude/1.) Claude Chat Migration Galaxies-to-MilkyWay.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Summaries/Migration/Claude/2.) Uzzy Skills Claude Migration Execution Summary 2.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Summaries/Migration/Claude/3.) Uzzy Skills to Workflows Front-Door Handoff.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Summaries/Migration/Claude/4.) Uzzy Skills to Workflows Execution.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Summaries/Migration/Claude/5.) Wave 2B Nested Workspace Migration Execution.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Summaries/Migration/Codex/1.) Codex Galaxies Rename Uzzy Skills Handoff Summary 1.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Summaries/Migration/Codex/2.) Claude Codex Galaxies Rename Uzzy Skills Execution Report Summary 2.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Summaries/Migration/Codex/3.) Codex Uzzy Skills To Workflows Handoff Summary 3.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Summaries/Migration/Codex/4.) Claude Codex Uzzy Skills To Workflows Execution Report Summary 4.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Summaries/Skills/0.0.) Delegate-This Subsystem Design, Build & Global Sync.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Summaries/Skills/0.1.) Prompt-This & Finalize-Prompt Build & Global Sync.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Summaries/Skills/1.) Session-Summary Inference Update.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Summaries/Skills/10.) Artifact Naming Templates, README Parity, Initialize Rotation & Full Global Sync.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Summaries/Skills/11.) doc-this Category Flexibility + Video-to-Action Transcript Upgrade.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Summaries/Skills/12.) Wiki Skills Build, Global Sync & Hub Runtime Finalization.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Summaries/Skills/15.) push-tool Tools-Sources Migration + Scanner False-Positive Fix.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Summaries/Skills/16.) North-Star Skill Build, State Helper & Five-Platform Global Sync.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Summaries/Skills/17.) Plan-Task Checklist Contract and Global Sync.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Summaries/Skills/18.) Ecosystem cAlgo Greenlight Skill Build + Five-Platform Global Sync.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Summaries/Skills/19.) Ecosystem Parameter-Change Skill Build, Greenlight Integration & Audit.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Summaries/Skills/2.) Portability + Adoption Guidance.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Summaries/Skills/20.) Ecosystem Parameter Workflow Integration, North-Star Update & Global Sync.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Summaries/Skills/21.) Ecosystem cAlgo Greenlight Runtime Evidence, Inspect Integration & Global Sync.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Summaries/Skills/22.) Archive Consolidation, North-Star Lifecycle & Global Sync.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Summaries/Skills/23.) Brainstorm Superpower Planning, Video Evidence and Handoff.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Summaries/Skills/24.) Video-to-Action Free-Tier Recovery Upgrade and Global Sync.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Summaries/Skills/25.) Tread Lightly Skill Creation, Global Sync and North-Star Correction.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Summaries/Skills/26.) Inspect Familiarization Mode, North-Star #4 and Global Sync.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Summaries/Skills/27.) Brainstorm Superpower Implementation, Finalization and Five-Platform Sync.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Summaries/Skills/28.) HTML And PDF Durable Artifact Skills, Lifecycle Integration And Five-Platform Sync.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Summaries/Skills/29.) Ecosystem cAlgo Code-Shape Second Iteration and Global Sync.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Summaries/Skills/3.) Archive Rule + Prompt Contract Integration.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Summaries/Skills/30.) Session-Summary One-Pass Save and Five-Platform Global Sync.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Summaries/Skills/31.) HTML-PDF Superset Upgrade and Five-Platform Sync.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Summaries/Skills/32.) Agent Provenance Rollout, Renderer Fixes and Five-Platform Sync.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Summaries/Skills/33.) Set-The-Stage Skill and North-Star Timing Follow-Up.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Summaries/Skills/34.) Say-More Skill Creation, Companion Integration and Five-Platform Sync.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Summaries/Skills/35.) North Star Active Pursuit Time Reporting.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Summaries/Skills/36.) Workspace-Setup Skill Execution Prompt 7 Build, Bolu Verification and Final Ledger Corrections.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Summaries/Skills/37.) North Star Provisional Timing Implementation and Nike-Verified Hardening.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Summaries/Skills/38.) HTML and PDF Provenance Hardening Finalization.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Summaries/Skills/39.) Hard-Wrap Formatting Fix, Evidence Table, and Fleet-Wide Global Sync.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Summaries/Skills/4.) For-Dummies Skill Creation.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Summaries/Skills/40.) North Star Full-Batch Workflow, Prompt Contracts, Provenance Ordering, and Five-Platform Sync.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Summaries/Skills/41.) Hard-Wrap Re-Audit, Fleet Parity, and Prompt Finalization.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Summaries/Skills/42.) Eight-Option Session Naming, Global Sync and Prompt Finalization.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Summaries/Skills/43.) Finalize-Session Skill Build, Global Sync, and Prompt Finalization.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Summaries/Skills/44.) Initialize Skill Local Settings Verification, Pre-Filled NA Defaults, and Five-Platform Sync.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Summaries/Skills/45.) Tread-Lightly Triage, Report Staging, and Prompt Finalization.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Summaries/Skills/46.) Stage-Commit-Push Auto Loud Pointer Sync and Five-Platform Global Sync.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Summaries/Skills/47.) Set-The-Stage Always-Emit Hardening & Global Sync.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Summaries/Skills/48.) LTNEY Read-Never-Blocks Rule and Language Policy Strengthening.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Summaries/Skills/49.) Migration Skills Terminology Feedback Update & Five-Platform Sync.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Summaries/Skills/5.) New Skills + Global-Sync + Hermes Target.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Summaries/Skills/50.) Session-Name Cap Hardening and Governance Rule Rescoping.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Summaries/Skills/51.) Verify-This Skill Creation, Anti-Over-Sabi Design and Five-Platform Sync.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Summaries/Skills/52.) Manifest-This Skill And Migration Integration.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Summaries/Skills/53.) Tread-Lightly No-Denylist Hardening, Cross-Agent Verification and Checklist Discipline Prompt.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Summaries/Skills/54.) Artifact Standards Sweep, Contract Alignment and Five-Platform Sync.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Summaries/Skills/55.) Hermes Auto-Patch Adoption and Prompt 4 Finalization.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Summaries/Skills/56.) Wiki-Sync and Wiki-This Historical Default Mandate and Five-Platform Sync.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Summaries/Skills/57.) Artifact Standards Verification, Aligner Rollout and Exact Model Closure.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Summaries/Skills/58.) Prompt 20 Finalization and Exact Model Confirmation Gate.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Summaries/Skills/59.) Exact Model Confirmation Gate Rollout and Prompt21 Finalization.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Summaries/Skills/6.) Session-Summary Filename Trim, File-Name-Trim Docs & Table Alignment Rule.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Summaries/Skills/60.) Finalize-Session Cleanup Extension and Report-This Footer Fix.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Summaries/Skills/61.) GitHub-Issue-This Global Sync, Prompt 22 Finalization and Skills Summary Consolidation.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Summaries/Skills/62.) Terminology-This Skill Build, Independent Verification and Prompt Finalization.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Summaries/Skills/63.) Buzz Channel Description Skill Build, Verification and Prompt Finalization.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Summaries/Skills/64.) Buzz Agent Setup Skill Build, Verification, Global Sync and Prompt Finalization.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Summaries/Skills/65.) Idea This and Finalize Idea Skills Build, Live Verification and Prompt Finalization.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Summaries/Skills/66.) GitHub File This and Involvement Skills Build, Live Verification and Prompt Finalization.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Summaries/Skills/67.) Video-to-Action Prompt 29 Hardening, Codex Model Policy, Global Sync and Finalization.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Summaries/Skills/68.) Autonomous Wiki Sync, Verification Governance, and Finalize-Session Reordering.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Summaries/Skills/69.) GitHub Involvements Last-Checked Timestamps.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Summaries/Skills/7.) Plan Filename Trim + zCode Global Target.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Summaries/Skills/70.) Autonomous GitHub Sync Build, Global Rollout and zCode Validation.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Summaries/Skills/71.) Video-to-Action Provenance Clause Removal and Prompt 31 Finalization.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Summaries/Skills/72.) Session Name Context-Rich Revamp, First Live Review and Plan 6 Finalization.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Summaries/Skills/73.) Brainstorm Schema V2 Repair, Prompt 33 Finalization and Five-Platform Sync.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Summaries/Skills/74.) Brainstorm v2 PASS, Prompt 34 And The Verify-This Change-Log Rule.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Summaries/Skills/75.) Prompt 35 Skill Helper Dependency Declaration And Preflight.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Summaries/Skills/76.) Session-Summary Buzz Multi-Agent Continuity Mode, Verification and Finalization.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Summaries/Skills/77.) Codex Session-Name 60-Character Cap and Plan 7 Finalization.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Summaries/Skills/78.) Buzz Pulse Posting Skill Build, Verification, Global Sync and Prompt 37 Finalization.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Summaries/Skills/79.) Buzz Agent Manager Replacement, Global Sync and Prompt 32 Finalization.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Summaries/Skills/8.) Global-Sync Verification Hardening.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Summaries/Skills/80.) Buzz Agent Manager Seven-Fact Upgrade And Prompt 39 Finalization.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Summaries/Skills/81.) Video-to-Action Agentic Upgrade, Recovery and Gemini Runtime Tests.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Summaries/Skills/82.) New Workspace Skill Build, Claude Verification and Global Sync.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Summaries/Skills/83.) Video-to-Action Static Default, Agentic Probe and Pycache Cleanup.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Summaries/Skills/84.) Wiki Sync Durable Baseline Retention.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Summaries/Skills/85.) Set-The-Stage Numbering And Delegate-This Buzz Rework.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Summaries/Skills/86.) Antigravity Roster Checker Via First Live Buzz Chain.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Summaries/Skills/87.) Adapter Model Check Relaxation Via OpenAI Buzz Chain.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Summaries/Skills/88.) Prompt 42 Retest, Watch-This Build, Sensitivity Levels and Closure.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Summaries/Skills/89.) Council-This and Verify-This Deep Build, Live Councils, Stamped Poll and Closure.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Summaries/Skills/90.) Watch-This Prompt 43 Rounds 1-3, Buzz Model-Gate Log Lookup and Closure.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Summaries/Skills/91.) Prompt 44 Markdown Table Aligner Unicode 17 Pin Via Buzz Chain.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Summaries/Skills/92.) Prompt 45 Buzz Agent Manager Portrait Step, Test Seat and Closure.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Summaries/Skills/93.) Ingest-This And Finalize-Ingest Skills Build, Global Sync And Prompt 46 Finalization.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Summaries/Skills/94.) Benchmark This Skill Build, Review, Global Sync and Prompt 47 Closure.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Summaries/Skills/95.) Prompt 48 Buzz Agent Manager House Core Lines Build, Sync and Closure.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Summaries/Skills/96.) Watch-This Escaped Report Markers, Prompt 49 Closure and Global Sync.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Summaries/Skills/97.) Everyday People Mode Build, Retest, and Global Sync.md",
+   "status": "new"
+  },
+  {
+   "identity": "archive:Archive/Historical/Summaries/Skills/9a.) Hermes Packet 4 Migration Audit and Git Skills Report.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Summaries/Skills/9b.) Claude Packet 1 Wave 1A Lifecycle Foundation Report.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Summaries/Skills/9c.) Delegation Artifact Families Report.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Summaries/Skills/9d.) Codex Packet 2 Wave 2A Report and Documentation Report.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Summaries/Skills/9e.) zCode Packet 3 Wave 2B Migration-Family Correction Report.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Summaries/Skills/9f.) Codex Video-to-Action Report Upgrade Report.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Summaries/Skills/9g.) Session Name Skill Build Report.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Summaries/Skills/9h.) Nested Workspace Migration Hardening Report.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Summaries/Wiki/1.) Workflows Wiki Build, Full Ingest, and Finalization.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Summaries/Workspace Setup/1.) Contract Setup + Inspect Broadening.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Summaries/Workspace Setup/2.) Workflows Parity + Durable Checklist State.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Tasks/Housekeeping/1.) summary_filenames_project_name_trim_done.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Tasks/Housekeeping/2.) workspace_rename_reference_sweep_done.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Tasks/Skills/1.) migration_skills_artifact_naming_templates_done.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Tasks/Skills/2.) session_name_skill_richer_options_and_child_suffix_done.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Tasks/Wiki/1.) wiki_skills_build_done.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Video-to-action/agentic-status.json",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Video-to-action/Demo/20261028-154334-610363 - Me at the zoo/prompts.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Video-to-action/Demo/20261028-154334-610363 - Me at the zoo/report.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Video-to-action/Demo/20261028-154334-610363 - Me at the zoo/transcript.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Video-to-action/Demo/20261028-155537-111541 - Me at the zoo/prompts.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Video-to-action/Demo/20261028-155537-111541 - Me at the zoo/report.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Video-to-action/Demo/20261028-155537-111541 - Me at the zoo/transcript.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Video-to-action/Demo/20261028-160550-683633 - Me at the zoo/prompts.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Video-to-action/Demo/20261028-160550-683633 - Me at the zoo/report.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Video-to-action/Demo/20261028-160550-683633 - Me at the zoo/transcript.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Video-to-action/Demo/20261028-180842-698154 - Me at the zoo/prompts.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Video-to-action/Demo/20261028-180842-698154 - Me at the zoo/report.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Video-to-action/Demo/20261028-180842-698154 - Me at the zoo/transcript.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Video-to-action/Demo/20261028-180901-042697 - Hall Effect VS TMR Pick the Right Stick First Time/prompts.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Video-to-action/Demo/20261028-180901-042697 - Hall Effect VS TMR Pick the Right Stick First Time/report.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Video-to-action/Demo/20261028-180901-042697 - Hall Effect VS TMR Pick the Right Stick First Time/transcript.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Video-to-action/Demo/20261028-181311-242622 - Hall Effect VS TMR Pick the Right Stick First Time/prompts.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Video-to-action/Demo/20261028-181311-242622 - Hall Effect VS TMR Pick the Right Stick First Time/report.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Video-to-action/Demo/20261028-181311-242622 - Hall Effect VS TMR Pick the Right Stick First Time/transcript.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Video-to-action/Demo/20261028-181434-122589 - Hall Effect VS TMR Pick the Right Stick First Time/prompts.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Video-to-action/Demo/20261028-181434-122589 - Hall Effect VS TMR Pick the Right Stick First Time/report.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Video-to-action/Demo/20261028-181434-122589 - Hall Effect VS TMR Pick the Right Stick First Time/transcript.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Video-to-action/Legacy/20260729-233414 - The Skill That 10xd My Claude Code Projects/prompts.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Video-to-action/Legacy/20260729-233414 - The Skill That 10xd My Claude Code Projects/report.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Historical/Video-to-action/Legacy/20260729-233414 - The Skill That 10xd My Claude Code Projects/transcript.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Live/Council Records/Skills/.1.) Debate Round Cap And Stopping Rule_convened.md.lock",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Live/Council Records/Skills/.2.) Default Poll Tally Method_convened.md.lock",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Live/Council Records/Skills/.3.) Default Poll Tally Method Stamped Rerun_convened.md.lock",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Live/Documentation/Personal/AI OS & Knowledge Bases/1.) Universal Workspace Standards + Setup & Parity Checklist_Workflows Clone.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Live/Documentation/Personal/Legacy/1.) One-Shot AI OS Setup Prompt.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Live/Documentation/Personal/Legacy/2.) Skill Portability + Adoption One-Shot Prompt.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Live/Documentation/Personal/Legacy/3.) Skill-to-Skill Calls — Pattern and Registry.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Live/Documentation/Personal/Legacy/4.) Session Summary File Name Trim — One-Shot Prompt.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Live/Documentation/Personal/Legacy/5.) Plan File Name Trim — One-Shot Prompt.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Live/Documentation/Personal/Legacy/6.) Task File Name Trim — One-Shot Prompt.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Live/Documentation/Personal/Skills/1.) Durable Artifact Skill Registry.md",
+   "status": "changed"
+  },
+  {
+   "identity": "archive:Archive/Live/Documentation/Personal/Skills/2.) Skills Dependency Manifest And Drift Checker.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Live/Documentation/Personal/Skills/3.) Delegate-This Retired References.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Live/Documentation/Personal/Workspace Chat Migration/1.) Galaxies Rename Migration Note.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Live/Ideas/Skills/1.) Ideas.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Live/Ideas/Wiki/1.) Ideas.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "archive:Archive/Live/Prompts/Skills/51.) Ecosystem Parameter Save Skill_pending.md",
+   "status": "new"
+  },
+  {
+   "identity": "archive:Archive/Live/Tasks/Skills/3.) video_to_action_transcript_and_nesting_upgrade_pending.md",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "skills:Skills/analogy",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "skills:Skills/antigravity-workspace-chat-migration",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "skills:Skills/benchmark-this",
+   "status": "changed"
+  },
+  {
+   "identity": "skills:Skills/brainstorm",
+   "status": "changed"
+  },
+  {
+   "identity": "skills:Skills/buzz-pulse-this",
+   "status": "changed"
+  },
+  {
+   "identity": "skills:Skills/claude-workspace-chat-migration",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "skills:Skills/codex-workspace-chat-migration",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "skills:Skills/council-this",
+   "status": "changed"
+  },
+  {
+   "identity": "skills:Skills/debug",
+   "status": "changed"
+  },
+  {
+   "identity": "skills:Skills/delegate-this",
+   "status": "changed"
+  },
+  {
+   "identity": "skills:Skills/doc-this",
+   "status": "changed"
+  },
+  {
+   "identity": "skills:Skills/ecosystem-calgo-greenlight",
+   "status": "changed"
+  },
+  {
+   "identity": "skills:Skills/ecosystem-default-parameter-change",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "skills:Skills/ecosystem-parameter-save",
+   "status": "new"
+  },
+  {
+   "identity": "skills:Skills/everyday-people",
+   "status": "new"
+  },
+  {
+   "identity": "skills:Skills/exact-model-confirmation-gate",
+   "status": "changed"
+  },
+  {
+   "identity": "skills:Skills/finalize-brainstorm",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "skills:Skills/finalize-council",
+   "status": "changed"
+  },
+  {
+   "identity": "skills:Skills/finalize-delegation",
+   "status": "changed"
+  },
+  {
+   "identity": "skills:Skills/finalize-idea",
+   "status": "changed"
+  },
+  {
+   "identity": "skills:Skills/finalize-ingest",
+   "status": "changed"
+  },
+  {
+   "identity": "skills:Skills/finalize-north-star",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "skills:Skills/finalize-plan",
+   "status": "changed"
+  },
+  {
+   "identity": "skills:Skills/finalize-prompt",
+   "status": "changed"
+  },
+  {
+   "identity": "skills:Skills/finalize-report",
+   "status": "changed"
+  },
+  {
+   "identity": "skills:Skills/finalize-session",
+   "status": "changed"
+  },
+  {
+   "identity": "skills:Skills/finalize-task",
+   "status": "changed"
+  },
+  {
+   "identity": "skills:Skills/for-dummies",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "skills:Skills/git-diff",
+   "status": "changed"
+  },
+  {
+   "identity": "skills:Skills/github-file-this",
+   "status": "changed"
+  },
+  {
+   "identity": "skills:Skills/github-involvement",
+   "status": "changed"
+  },
+  {
+   "identity": "skills:Skills/github-sync",
+   "status": "changed"
+  },
+  {
+   "identity": "skills:Skills/global-skills-creator",
+   "status": "changed"
+  },
+  {
+   "identity": "skills:Skills/global-skills-creator-auto",
+   "status": "changed"
+  },
+  {
+   "identity": "skills:Skills/global-sync",
+   "status": "changed"
+  },
+  {
+   "identity": "skills:Skills/green-light",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "skills:Skills/hermes-workspace-chat-migration",
+   "status": "changed"
+  },
+  {
+   "identity": "skills:Skills/html-this",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "skills:Skills/idea-this",
+   "status": "changed"
+  },
+  {
+   "identity": "skills:Skills/ingest-this",
+   "status": "changed"
+  },
+  {
+   "identity": "skills:Skills/initialize",
+   "status": "changed"
+  },
+  {
+   "identity": "skills:Skills/inspect",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "skills:Skills/ltney",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "skills:Skills/manifest-this",
+   "status": "changed"
+  },
+  {
+   "identity": "skills:Skills/markdown-table-aligner",
+   "status": "changed"
+  },
+  {
+   "identity": "skills:Skills/new-workspace",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "skills:Skills/north-star",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "skills:Skills/pdf-this",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "skills:Skills/plan-this",
+   "status": "changed"
+  },
+  {
+   "identity": "skills:Skills/prompt-contracts",
+   "status": "changed"
+  },
+  {
+   "identity": "skills:Skills/prompt-this",
+   "status": "changed"
+  },
+  {
+   "identity": "skills:Skills/push-tool",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "skills:Skills/report-this",
+   "status": "changed"
+  },
+  {
+   "identity": "skills:Skills/reverse-prompting",
+   "status": "changed"
+  },
+  {
+   "identity": "skills:Skills/say-more",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "skills:Skills/session-name",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "skills:Skills/session-summary",
+   "status": "changed"
+  },
+  {
+   "identity": "skills:Skills/set-the-stage",
+   "status": "represented-unchanged"
+  },
+  {
+   "identity": "skills:Skills/stage-commit-push",
+   "status": "changed"
+  },
+  {
+   "identity": "skills:Skills/task-this",
+   "status": "changed"
+  },
+  {
+   "identity": "skills:Skills/team-agent-manager",
+   "status": "changed",
+   "previous_paths": [
+    "Skills/buzz-agent-manager/agents/openai.yaml",
+    "Skills/buzz-agent-manager/README.md",
+    "Skills/buzz-agent-manager/scripts/check_roster.py",
+    "Skills/buzz-agent-manager/scripts/test_check_roster.py",
+    "Skills/buzz-agent-manager/SKILL.md"
+   ]
+  },
+  {
+   "identity": "skills:Skills/team-channel-setup",
+   "status": "changed",
+   "previous_paths": [
+    "Skills/buzz-channel-description/agents/openai.yaml",
+    "Skills/buzz-channel-description/README.md",
+    "Skills/buzz-channel-description/SKILL.md"
+   ]
+  },
+  {
+   "identity": "skills:Skills/terminology-this",
+   "status": "changed"
+  },
+  {
+   "identity": "skills:Skills/tread-lightly",
+   "status": "changed"
+  },
+  {
+   "identity": "skills:Skills/verify-this",
+   "status": "changed"
+  },
+  {
+   "identity": "skills:Skills/video-to-action",
+   "status": "changed"
+  },
+  {
+   "identity": "skills:Skills/watch-this",
+   "status": "changed"
+  },
+  {
+   "identity": "skills:Skills/wiki-sync",
+   "status": "changed"
+  },
+  {
+   "identity": "skills:Skills/wiki-this",
+   "status": "changed"
+  },
+  {
+   "identity": "skills:Skills/workspace-setup",
+   "status": "changed"
+  },
+  {
+   "identity": "skills:Skills/zcode-workspace-chat-migration",
+   "status": "represented-unchanged"
+  }
+ ],
+ "parent_baseline_sequence": 2,
+ "parent_baseline_sha256": "a81d213223ee74c125b46ec6163a73e3f146e6147dddb7651ced543325b93142",
+ "version": 1
+}

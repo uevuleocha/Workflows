@@ -1,0 +1,71 @@
+{
+  "root": "C:\\Users\\Admin\\Uzzys Universe\\MilkyWay\\Tools\\Workflows\\tmp\\ecosystem-parameter-save-uristic-test\\Parameters",
+  "tool": "Fixture cbotset",
+  "preview_id": "e924aad1e03c27ecef1ebe0b2c43f70b602fc8ab37e3918fd1e1850f75e195c1",
+  "targets": [
+    {
+      "path": "Fixture cbotset\\METALZ.cbotset",
+      "action": "update",
+      "class": "METALZ",
+      "symbol": "XAUUSD",
+      "period": "h4",
+      "parameters": 10,
+      "from_original": {
+        "added": [
+          "Parameters.Scale"
+        ],
+        "removed": [
+          "Parameters.Obsolete"
+        ],
+        "changed": [
+          "Parameters.DEBUGGING",
+          "Parameters.IsCrypto"
+        ]
+      },
+      "from_template": {
+        "added": [],
+        "removed": [],
+        "changed": [
+          "Chart.Period",
+          "Chart.Symbol",
+          "Parameters.DEBUGGING",
+          "Parameters.IsCrypto",
+          "Parameters.TS_AssetClassName",
+          "Parameters.TS_AssetClassSymbols"
+        ]
+      },
+      "original_sha256": "5ad88311681883c75803afd4c3976f5b961ebe4b0c4edd5113bac09528cedcc2",
+      "output_sha256": "bd9d2972b816286384d2a9d8f553bbd4bdca2ab8de06b7ccf69e56ccc73eba64"
+    },
+    {
+      "path": "Fixture cbotset\\SYNTHETICS.cbotset",
+      "action": "create",
+      "class": "SYNTHETICS",
+      "symbol": "Step Index 3000",
+      "period": "h1",
+      "parameters": 10,
+      "from_original": {
+        "added": [
+          "Chart",
+          "Metadata",
+          "Parameters"
+        ],
+        "removed": [],
+        "changed": []
+      },
+      "from_template": {
+        "added": [],
+        "removed": [],
+        "changed": [
+          "Chart.Symbol",
+          "Parameters.DEBUGGING",
+          "Parameters.IsSynthetic",
+          "Parameters.TS_AssetClassName",
+          "Parameters.TS_AssetClassSymbols"
+        ]
+      },
+      "original_sha256": null,
+      "output_sha256": "e7074f97ea2fb4843c4c22de9f4dfb787d40a3f180c768b6c4d6aa86c9fba554"
+    }
+  ]
+}

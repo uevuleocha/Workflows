@@ -1,0 +1,157 @@
+{
+  "root": "C:\\Users\\Admin\\Uzzys Universe\\MilkyWay\\Tools\\Workflows\\tmp\\ecosystem-parameter-save-uristic-test\\Rehearsal Parameters v2",
+  "tool": "Uzzy BIAS",
+  "preview_id": "dbdfc08b9cff151eef3e685609b85600c0c00ec0210588949f4171d2a344941f",
+  "targets": [
+    {
+      "path": "Uzzy BIAS\\SYNTHETICS\\STEP 400.indiset",
+      "action": "create",
+      "class": "SYNTHETICS",
+      "symbol": "Step Index 400",
+      "period": null,
+      "parameters": 65,
+      "from_original": {
+        "added": [
+          "Bars",
+          "Levels",
+          "Lines",
+          "Parameters"
+        ],
+        "removed": [],
+        "changed": []
+      },
+      "from_template": {
+        "added": [],
+        "removed": [],
+        "changed": []
+      },
+      "original_sha256": null,
+      "output_sha256": "44f08dd6739bc1c081d821656732e96c30a2a73291f9f8efd759ad8f8c68213c"
+    },
+    {
+      "path": "Uzzy BIAS\\SYNTHETICS\\VOL 25.indiset",
+      "action": "create",
+      "class": "SYNTHETICS",
+      "symbol": "Volatility 25 Index",
+      "period": null,
+      "parameters": 65,
+      "from_original": {
+        "added": [
+          "Bars",
+          "Levels",
+          "Lines",
+          "Parameters"
+        ],
+        "removed": [],
+        "changed": []
+      },
+      "from_template": {
+        "added": [],
+        "removed": [],
+        "changed": []
+      },
+      "original_sha256": null,
+      "output_sha256": "44f08dd6739bc1c081d821656732e96c30a2a73291f9f8efd759ad8f8c68213c"
+    },
+    {
+      "path": "Uzzy BIAS\\SYNTHETICS\\STEP 3000.indiset",
+      "action": "create",
+      "class": "SYNTHETICS",
+      "symbol": "Step Index 3000",
+      "period": null,
+      "parameters": 65,
+      "from_original": {
+        "added": [
+          "Bars",
+          "Levels",
+          "Lines",
+          "Parameters"
+        ],
+        "removed": [],
+        "changed": []
+      },
+      "from_template": {
+        "added": [],
+        "removed": [],
+        "changed": []
+      },
+      "original_sha256": null,
+      "output_sha256": "44f08dd6739bc1c081d821656732e96c30a2a73291f9f8efd759ad8f8c68213c"
+    },
+    {
+      "path": "Uzzy BIAS\\CRYPTO\\BTCUSD.indiset",
+      "action": "create",
+      "class": "CRYPTO",
+      "symbol": "BTCUSD",
+      "period": null,
+      "parameters": 65,
+      "from_original": {
+        "added": [
+          "Bars",
+          "Levels",
+          "Lines",
+          "Parameters"
+        ],
+        "removed": [],
+        "changed": []
+      },
+      "from_template": {
+        "added": [],
+        "removed": [],
+        "changed": []
+      },
+      "original_sha256": null,
+      "output_sha256": "44f08dd6739bc1c081d821656732e96c30a2a73291f9f8efd759ad8f8c68213c"
+    },
+    {
+      "path": "Uzzy BIAS\\INDICES\\US Tech 100.indiset",
+      "action": "create",
+      "class": "INDICES",
+      "symbol": "US Tech 100",
+      "period": null,
+      "parameters": 65,
+      "from_original": {
+        "added": [
+          "Bars",
+          "Levels",
+          "Lines",
+          "Parameters"
+        ],
+        "removed": [],
+        "changed": []
+      },
+      "from_template": {
+        "added": [],
+        "removed": [],
+        "changed": []
+      },
+      "original_sha256": null,
+      "output_sha256": "44f08dd6739bc1c081d821656732e96c30a2a73291f9f8efd759ad8f8c68213c"
+    },
+    {
+      "path": "Uzzy BIAS\\METALZ\\XAUUSD.indiset",
+      "action": "create",
+      "class": "METALZ",
+      "symbol": "XAUUSD",
+      "period": null,
+      "parameters": 65,
+      "from_original": {
+        "added": [
+          "Bars",
+          "Levels",
+          "Lines",
+          "Parameters"
+        ],
+        "removed": [],
+        "changed": []
+      },
+      "from_template": {
+        "added": [],
+        "removed": [],
+        "changed": []
+      },
+      "original_sha256": null,
+      "output_sha256": "44f08dd6739bc1c081d821656732e96c30a2a73291f9f8efd759ad8f8c68213c"
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+﻿{
+  "Chart": {
+    "Symbol": "XAUUSD",
+    "Period": "h1"
+  },
+  "Parameters": {
+    "Legacy": "value"
+  }
+}

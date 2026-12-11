@@ -1,0 +1,30 @@
+{
+  "claim": "none",
+  "claim_allowed": false,
+  "claim_errors": [],
+  "classified_count": 417,
+  "coverage_complete": false,
+  "eligible_count": 417,
+  "errors": [
+    "new identity cannot declare previous provenance: skills:Skills/team-agent-manager",
+    "new identity cannot declare previous provenance: skills:Skills/team-channel-setup",
+    "previous_paths are not stale provenance: Skills/buzz-agent-manager/agents/openai.yaml, Skills/buzz-agent-manager/README.md, Skills/buzz-agent-manager/scripts/check_roster.py, Skills/buzz-agent-manager/scripts/test_check_roster.py, Skills/buzz-agent-manager/SKILL.md, Skills/buzz-channel-description/agents/openai.yaml, Skills/buzz-channel-description/README.md, Skills/buzz-channel-description/SKILL.md"
+  ],
+  "explained_stale_provenance": [],
+  "omissions": [],
+  "out_of_scope_stale_provenance": [],
+  "phase": "before",
+  "scope": "workspace-full",
+  "skipped": [],
+  "status_counts": {
+    "changed": 48,
+    "new": 8,
+    "represented-unchanged": 361,
+    "skipped": 0,
+    "uncertain": 0
+  },
+  "uncertain": [],
+  "unexplained_stale_provenance": [],
+  "unrepaired_stale_provenance": [],
+  "version": 1
+}

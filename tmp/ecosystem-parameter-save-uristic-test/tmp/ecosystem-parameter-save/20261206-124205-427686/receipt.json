@@ -1,0 +1,70 @@
+{
+  "root": "C:\\Users\\Admin\\Uzzys Universe\\MilkyWay\\Tools\\Workflows\\tmp\\ecosystem-parameter-save-uristic-test\\Parameters",
+  "tool": "Fixture indiset",
+  "preview_id": "ed4d5fbb321abcf3bb80bd98911eb5ab09f6c20ace666583cd99d1b55f58b418",
+  "targets": [
+    {
+      "path": "Fixture indiset\\METALZ\\GOLD.indiset",
+      "action": "update",
+      "class": "METALZ",
+      "symbol": "XAUUSD",
+      "period": null,
+      "parameters": 10,
+      "from_original": {
+        "added": [
+          "Parameters.Scale"
+        ],
+        "removed": [
+          "Parameters.Obsolete"
+        ],
+        "changed": [
+          "Parameters.DEBUGGING",
+          "Parameters.IsCrypto"
+        ]
+      },
+      "from_template": {
+        "added": [],
+        "removed": [],
+        "changed": [
+          "Parameters.DEBUGGING",
+          "Parameters.IsCrypto",
+          "Parameters.TS_AssetClassName",
+          "Parameters.TS_AssetClassSymbols"
+        ]
+      },
+      "original_sha256": "f23e34e25b0e7e3271ad8ab37398f6aa3e3ebd5bb49a3a80001b2cd9c9e89322",
+      "output_sha256": "ed1851f25a64ef0addcbea60198c2e3cb5dc257584978fd73f5a8c225a2ba707"
+    },
+    {
+      "path": "Fixture indiset\\SYNTHETICS\\STEP 3000.indiset",
+      "action": "create",
+      "class": "SYNTHETICS",
+      "symbol": "Step Index 3000",
+      "period": null,
+      "parameters": 10,
+      "from_original": {
+        "added": [
+          "Bars",
+          "Levels",
+          "Lines",
+          "Metadata",
+          "Parameters"
+        ],
+        "removed": [],
+        "changed": []
+      },
+      "from_template": {
+        "added": [],
+        "removed": [],
+        "changed": [
+          "Parameters.DEBUGGING",
+          "Parameters.IsSynthetic",
+          "Parameters.TS_AssetClassName",
+          "Parameters.TS_AssetClassSymbols"
+        ]
+      },
+      "original_sha256": null,
+      "output_sha256": "0a904ec4e076d127f8ff447d4ba4f78672e3ba691a274e8e36e2e61c6497c066"
+    }
+  ]
+}

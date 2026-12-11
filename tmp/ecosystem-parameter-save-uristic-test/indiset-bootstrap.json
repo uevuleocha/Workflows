@@ -1,0 +1,16 @@
+{
+ "workspace": "C:\\Users\\Admin\\Uzzys Universe\\MilkyWay\\Tools\\Workflows\\tmp\\ecosystem-parameter-save-uristic-test",
+ "root": "C:\\Users\\Admin\\Uzzys Universe\\MilkyWay\\Tools\\Workflows\\tmp\\ecosystem-parameter-save-uristic-test\\Parameters",
+ "source": "C:\\Users\\Admin\\Uzzys Universe\\MilkyWay\\Tools\\Workflows\\tmp\\ecosystem-parameter-save-uristic-test\\Fixture.cs",
+ "tool": "Fixture indiset",
+ "mode": "bootstrap",
+ "scope": "asset",
+ "targets": [
+  {
+   "path": "Fixture indiset/INDICES/NAS.indiset",
+   "class": "INDICES",
+   "asset_class_symbols": "US Tech 100",
+   "period": "m15"
+  }
+ ]
+}

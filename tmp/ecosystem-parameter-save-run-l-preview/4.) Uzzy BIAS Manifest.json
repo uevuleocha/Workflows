@@ -1,0 +1,41 @@
+{
+  "workspace": "C:/Users/Admin/Uzzys Universe/MilkyWay/Trading/Uzzy Ecosystem",
+  "root": "C:\\Users\\Admin\\OneDrive\\Documents\\cTrader\\Parameters",
+  "tool": "Uzzy BIAS",
+  "scope": "asset",
+  "mode": "propagate",
+  "source": "C:\\Users\\Admin\\OneDrive\\Documents\\cAlgo\\Sources\\Indicators\\Uzzy BIAS\\Uzzy BIAS\\Uzzy BIAS.cs",
+  "model": "Uzzy BIAS/SYNTHETICS/STEP 500.indiset",
+  "targets": [
+    {
+      "path": "Uzzy BIAS/SYNTHETICS/STEP 400.indiset",
+      "class": "SYNTHETICS",
+      "symbol": "Step Index 400"
+    },
+    {
+      "path": "Uzzy BIAS/SYNTHETICS/VOL 25.indiset",
+      "class": "SYNTHETICS",
+      "symbol": "Volatility 25 Index"
+    },
+    {
+      "path": "Uzzy BIAS/SYNTHETICS/STEP 3000.indiset",
+      "class": "SYNTHETICS",
+      "symbol": "Step Index 3000"
+    },
+    {
+      "path": "Uzzy BIAS/CRYPTO/BTCUSD.indiset",
+      "class": "CRYPTO",
+      "symbol": "BTCUSD"
+    },
+    {
+      "path": "Uzzy BIAS/INDICES/US Tech 100.indiset",
+      "class": "INDICES",
+      "symbol": "US Tech 100"
+    },
+    {
+      "path": "Uzzy BIAS/METALZ/XAUUSD.indiset",
+      "class": "METALZ",
+      "symbol": "XAUUSD"
+    }
+  ]
+}

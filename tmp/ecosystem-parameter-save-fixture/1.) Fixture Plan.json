@@ -1,0 +1,16 @@
+{
+  "workspace": "C:\\Users\\Admin\\Uzzys Universe\\MilkyWay\\Tools\\Workflows\\tmp\\ecosystem-parameter-save-fixture",
+  "root": "C:\\Users\\Admin\\Uzzys Universe\\MilkyWay\\Tools\\Workflows\\tmp\\ecosystem-parameter-save-fixture\\saves",
+  "tool": "Fixture",
+  "source": "C:\\Users\\Admin\\Uzzys Universe\\MilkyWay\\Tools\\Workflows\\tmp\\ecosystem-parameter-save-fixture\\1.) Fixture.cs",
+  "scope": "asset",
+  "mode": "propagate",
+  "model": "Fixture/BTC.indiset",
+  "targets": [
+    {
+      "path": "Fixture/METALZ/GOLD.indiset",
+      "class": "METALZ",
+      "symbol": "XAUUSD"
+    }
+  ]
+}

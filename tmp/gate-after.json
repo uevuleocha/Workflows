@@ -1,0 +1,26 @@
+{
+  "claim": "workspace-synced",
+  "claim_allowed": true,
+  "claim_errors": [],
+  "classified_count": 417,
+  "coverage_complete": true,
+  "eligible_count": 417,
+  "errors": [],
+  "explained_stale_provenance": [],
+  "omissions": [],
+  "out_of_scope_stale_provenance": [],
+  "phase": "after",
+  "scope": "workspace-full",
+  "skipped": [],
+  "status_counts": {
+    "changed": 50,
+    "new": 6,
+    "represented-unchanged": 361,
+    "skipped": 0,
+    "uncertain": 0
+  },
+  "uncertain": [],
+  "unexplained_stale_provenance": [],
+  "unrepaired_stale_provenance": [],
+  "version": 1
+}
