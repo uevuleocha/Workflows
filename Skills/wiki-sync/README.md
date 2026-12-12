@@ -8,6 +8,7 @@ The bundled Python standard-library helper supports file identities, semantic im
 
 - `wiki-this` — creates the initial wiki, schema, source-root declaration, and workspace pointers.
 - `markdown-table-aligner` — validates Markdown tables at the file-ownership boundary.
+- `sync-this` — runs `wiki-sync` then `github-sync all` for one workspace, or from the hub for named workspaces with the hub last.
 
 ## Deterministic table dependency
 
