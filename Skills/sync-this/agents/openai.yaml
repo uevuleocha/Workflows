@@ -1,0 +1,7 @@
+interface:
+  display_name: "Sync This"
+  short_description: "Wiki sync then GitHub sync; from the hub, named workspaces, hub last"
+  default_prompt: "Use $sync-this. First run scripts/sync_this_plan.py (read-only) and stop on a stop plan. Then, for each planned workspace in order, run $wiki-sync workspace-full (skip with a note when there is no wiki/wiki-schema.md) and then $github-sync all, passing no hub sync for nested workspaces run from the hub. The hub always runs last. Make exactly one hub-pointer step at the end: the hub's own github-sync carries it, or one pointer-only commit through $stage-commit-push Particular with the exact pointer paths. Any child stop stops the whole run."
+
+policy:
+  allow_implicit_invocation: false

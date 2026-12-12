@@ -9,3 +9,4 @@ Two modes for the current repository:
 
 - `git-diff` — required read-only evidence pass (before mutation in Push mode; before and after in Pull mode).
 - `stage-commit-push` — required scoped commit, push, proof, and hub-pointer workflow (Push mode only).
+- `sync-this` — runs `wiki-sync` then `github-sync all` for one workspace, or from the hub for named workspaces with the hub last.
