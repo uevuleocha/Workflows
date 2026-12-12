@@ -1,8 +1,0 @@
-C:\Users\Admin\AppData\Local\Programs\Python\Python314\python.exe -X utf8 "C:\Users\Admin\Uzzys Universe\MilkyWay\Tools\Workflows\Skills\ecosystem-parameter-save\scripts\parameter_save.py" "C:\Users\Admin\Uzzys Universe\MilkyWay\Tools\Workflows\tmp\ecosystem-parameter-save-run-l-preview\5.) Uzzy QT Expanded Candidate.json" -> 0 
-C:\Users\Admin\AppData\Local\Programs\Python\Python314\python.exe -X utf8 "C:\Users\Admin\Uzzys Universe\MilkyWay\Tools\Workflows\Skills\ecosystem-parameter-save\scripts\parameter_save.py" "C:\Users\Admin\Uzzys Universe\MilkyWay\Tools\Workflows\tmp\ecosystem-parameter-save-uristic-test\Rehearsal 5.) Uzzy QT Expanded Candidate.json" -> 0 
-C:\Users\Admin\AppData\Local\Programs\Python\Python314\python.exe -X utf8 "C:\Users\Admin\Uzzys Universe\MilkyWay\Tools\Workflows\Skills\ecosystem-parameter-save\scripts\parameter_save.py" "C:\Users\Admin\Uzzys Universe\MilkyWay\Tools\Workflows\tmp\ecosystem-parameter-save-uristic-test\Rehearsal 5.) Uzzy QT Expanded Candidate.json" --apply 395c86bcfd1aea3ea56039f7d6741170153a53bbff15429e110e93a9075096dc -> 0 Recovery receipt: C:\Users\Admin\Uzzys Universe\MilkyWay\Tools\Workflows\tmp\ecosystem-parameter-save-uristic-test\tmp\ecosystem-parameter-save\20261206-124356-753323\receipt.json
-Traceback (most recent call last):
-  File "C:\Users\Admin\Uzzys Universe\MilkyWay\Tools\Workflows\tmp\ecosystem-parameter-save-uristic-test\2.) Run L Rehearsal.py", line 74, in <module>
-    assert set(params) == independent_keyset == set(model['Parameters'])
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-AssertionError
