@@ -129,6 +129,21 @@ def second_class_agents(state):
     return {seat["agent"] for seat in state["seats"] if seat.get("class") == "second"}
 
 
+def same_agent(left, right):
+    """Return True when two agent names match after stripping spaces and ignoring case."""
+    return left.strip().casefold() == right.strip().casefold()
+
+
+def signs_as_second_class(state, sign_off):
+    """Return True when an acting --agent sign-off is a second-class seat's real agent name, bare or followed by a space (for example "Red Buzz Agent")."""
+    sign_off = sign_off.strip().casefold()
+    for agent in second_class_agents(state):
+        name = agent.strip().casefold()
+        if name and (sign_off == name or sign_off.startswith(name + " ")):
+            return True
+    return False
+
+
 def red_team_answered(state):
     """Return True when the chair's red-team answers are recorded and not Pending."""
     return state.get("red_team_answers", "").strip() not in {"", "Pending."}
@@ -321,7 +336,7 @@ def edit_locked(args, path):
                 raise ValueError(f"Lab {args.lab} is a Challenger in the Lab Classes table; use --class first or second")
             if listed and listed.lower() == "frontier" and args.seat_class != "frontier":
                 raise ValueError(f"Lab {args.lab} is Frontier in the Lab Classes table; use --class frontier")
-            if args.seat_class == "second" and (args.seat_agent == state["chair"] or "chair" in args.seat.lower()):
+            if args.seat_class == "second" and (same_agent(args.seat_agent, state["chair"]) or "chair" in args.seat.lower()):
                 raise ValueError("A second-class seat can never chair or be the seated chair")
         new_seat = {"seat": args.seat, "agent": args.seat_agent, "alias": args.alias or "None",
                     "lab": args.lab, "model": args.seat_model, "persona": args.persona}
@@ -412,7 +427,7 @@ def edit_locked(args, path):
         state["tally"] = "\n\n".join(lines)
         scope = args.method
     elif command in {"feedback", "set-outcome", "set-flags", "set-red-team"}:
-        if command in {"set-outcome", "set-red-team"} and args.agent.strip().lower() in {agent.lower() for agent in second_class_agents(state)}:
+        if command in {"set-outcome", "set-red-team"} and signs_as_second_class(state, args.agent):
             raise ValueError("A second-class seat can never write the Outcome or the red-team answers")
         if command == "set-red-team" and not second_class_agents(state):
             raise ValueError("No second-class seats: there are no red-team points to answer")

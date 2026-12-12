@@ -43,7 +43,7 @@ def check_record(path):
         print(f"Council record check failed: {error}", file=sys.stderr)
         return 1
     second = council.second_class_agents(state)
-    if state["chair"] in second:
+    if any(council.same_agent(state["chair"], agent) for agent in second):
         print("Council record check failed: a second-class seat is the chair", file=sys.stderr)
         return 1
     if second and not council.red_team_answered(state):
@@ -346,6 +346,19 @@ def main():
         # d. A first-class seated chair is allowed.
         seat(chaired, "Chair", "first", "DeepSeek", "Chair (seated)")
         assert council.read(chaired)["seats"][0]["class"] == "first"
+        # c2. Chair matching ignores case and surrounding spaces.
+        kemi = create(root, "Kemi Chair", "Poll", "--chair", "Kemi")
+        before = kemi.read_bytes()
+        seat(kemi, "kemi", "second", "DeepSeek", expect=1)
+        seat(kemi, "Kemi ", "second", "DeepSeek", expect=1)
+        assert kemi.read_bytes() == before
+        kemi_state = council.read(kemi)
+        kemi_state["seats"].append({"seat": "Voter", "agent": "kemi ", "alias": "None", "lab": "DeepSeek",
+                                    "model": "Test Model", "persona": "Independent", "class": "second"})
+        kemi_state["red_team_answers"] = "Answered."
+        council.write(kemi, kemi_state)
+        code, output = record_check(kemi)
+        assert code == 1 and "a second-class seat is the chair" in output, output
         # g. A class that contradicts the Lab Classes table is refused; an unlisted lab takes the given class.
         for lab, seat_class in (("Anthropic", "second"), ("openai", "first"), ("DeepSeek", "frontier"), ("GLM", "frontier"), ("Z.ai", "frontier")):
             seat(chaired, f"Mismatch {lab}", seat_class, lab, expect=1)
@@ -363,6 +376,12 @@ def main():
         outcome_file.write_text("Proceed.", encoding="utf-8")
         for refused_command in ("set-outcome", "set-red-team"):
             command(refused_command, "--artifact", debate, "--source", outcome_file, "--agent", "Red", "--model", "Test Model", expect=1)
+        # The acting sign-off is refused too, whatever its case: "Red Buzz Agent" is the seat Red signing off.
+        before = debate.read_bytes()
+        for refused_command in ("set-outcome", "set-red-team"):
+            for sign_off in ("Red Buzz Agent", "red OpenBot Agent"):
+                command(refused_command, "--artifact", debate, "--source", outcome_file, "--agent", sign_off, "--model", "Test Model", expect=1)
+        assert debate.read_bytes() == before
         command("set-outcome", "--artifact", debate, "--source", outcome_file, "--agent", "Heavy Agent", "--model", "GPT 6 Sol")
         code, output = record_check(debate)
         assert code == 1 and "Red Team Answers are missing" in output, output
@@ -394,7 +413,8 @@ def main():
         records = (first_historical, second, third, fourth, fifth, sixth, seventh, eighth, ninth, majority, borda, unchanged,
                    chaired, debate_historical, older)
         if os.environ.get("COUNCIL_SKIP_ALIGNER") == "1":
-            print(f"SKIPPED: markdown-table-aligner check on {len(records)} records (COUNCIL_SKIP_ALIGNER=1). This run is NOT a full pass.")
+            print(f"SKIPPED: markdown-table-aligner check on {len(records)} records (COUNCIL_SKIP_ALIGNER=1). This run is NOT a full pass (exit 3).")
+            return 3
         else:
             aligner = Path(__file__).resolve().parents[2] / "markdown-table-aligner/scripts/align_markdown_tables.py"
             for record in records:
@@ -402,6 +422,7 @@ def main():
                                         capture_output=True, text=True, encoding="utf-8")
                 assert result.returncode == 0, (record, result.stdout, result.stderr)
         print("Council state verification passed: numbering, collisions, concurrent starts, duplicate refusal, verbatim votes, timing verdicts, both tallies, lifecycle, mismatch retention, OpenBot platform and marker lookup, member classes (class/lab checks, second-class chair refusal, advisory majority and Borda tallies, red-team answers, Outcome refusal) and older records without classes")
+    return 0
 
 
 if __name__ == "__main__":
@@ -410,4 +431,4 @@ if __name__ == "__main__":
     if len(sys.argv) != 1:
         print("Usage: verify_council_state.py [--record <council record>]", file=sys.stderr)
         sys.exit(2)
-    main()
+    sys.exit(main())
