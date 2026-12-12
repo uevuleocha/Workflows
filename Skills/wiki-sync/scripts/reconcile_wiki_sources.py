@@ -9,7 +9,9 @@ import fnmatch
 import hashlib
 import json
 import os
+import re
 import sys
+import time
 import uuid
 from dataclasses import dataclass
 from datetime import datetime, timezone
@@ -330,18 +332,22 @@ def _frontmatter_values(page: Path, field: str) -> list[str]:
         values: list[str] = []
         for child in lines[index + 1 : end]:
             stripped = child.strip()
-            if not stripped:
+            if not stripped or stripped.startswith("#"):
                 continue
-            if not child.startswith((" ", "\t")) or not stripped.startswith("-"):
+            if not child.startswith((" ", "\t")):
                 break
+            if not stripped.startswith("-"):
+                raise ContractError(f"unexpected line in {field} list in {page}: {stripped}")
             values.extend(_parse_inline_value(stripped[1:].strip(), page, field))
         return values
     return []
 
 
-def collect_provenance(workspace: Path, contract: dict[str, Any]) -> list[str]:
+def page_provenance(workspace: Path, contract: dict[str, Any]) -> dict[str, list[str]]:
+    """Map each workspace-relative wiki page to its normalized provenance paths."""
     wiki = contract["wiki"]
-    wiki_path = (workspace / _normalize_relative(wiki["path"], "wiki.path")).resolve()
+    wiki_relative = _normalize_relative(wiki["path"], "wiki.path")
+    wiki_path = (workspace / wiki_relative).resolve()
     globs = _glob_list(wiki.get("page_globs", ["**/*.md"]), "wiki.page_globs")
     excludes = _glob_list(wiki.get("exclude", []), "wiki.exclude")
     case_sensitive = contract.get("case_sensitive_paths", True)
@@ -355,17 +361,37 @@ def collect_provenance(workspace: Path, contract: dict[str, Any]) -> list[str]:
             relative = page.relative_to(wiki_path).as_posix()
             if _matches(relative, excludes, case_sensitive):
                 continue
-            pages[relative] = page
-    values: set[str] = set()
+            pages[f"{wiki_relative}/{relative}"] = page
     field = wiki["provenance_field"]
-    for page in sorted(pages.values(), key=lambda item: item.as_posix().casefold()):
-        for raw in _frontmatter_values(page, field):
+    result: dict[str, list[str]] = {}
+    for relative in sorted(pages, key=str.casefold):
+        values: list[str] = []
+        for raw in _frontmatter_values(pages[relative], field):
             try:
-                values.add(_normalize_relative(raw, f"{field} in {page}"))
+                values.append(_normalize_relative(raw, f"{field} in {pages[relative]}"))
             except ContractError:
-                if "://" in raw:
-                    continue
+                if "://" not in raw:
+                    raise
+                values.append(raw)  # URLs are kept so a web-sourced page is never retired.
+        result[relative] = values
+    return result
+
+
+def _replace_with_retry(source: Path, target: Path, attempts: int = 5) -> None:
+    """os.replace, retried briefly: Windows can hold a just-written file open for a moment."""
+    for attempt in range(attempts):
+        try:
+            os.replace(source, target)
+            return
+        except PermissionError:
+            if attempt == attempts - 1:
                 raise
+            time.sleep(0.05 * (attempt + 1))
+
+
+def collect_provenance(workspace: Path, contract: dict[str, Any]) -> list[str]:
+    pages = page_provenance(workspace, contract)
+    values = {path for paths in pages.values() for path in paths if "://" not in path}
     return sorted(values, key=str.casefold)
 
 
@@ -542,6 +568,25 @@ def reconcile(
     out_of_scope_stale = sorted(all_stale - stale, key=str.casefold)
     explained_stale = sorted(stale & set(explained_previous), key=str.casefold)
     unexplained_stale = sorted(stale - set(explained_previous), key=str.casefold)
+    # Retirement candidates: pages whose every provenance path is unexplained stale.
+    # Fail safe: a path counts as dead only if no move claims it under the contract's
+    # case rule and nothing exists on disk at it or at it minus a "# comment" tail
+    # (catches case-only differences and trailing YAML comments).
+    case_sensitive = contract.get("case_sensitive_paths", True)
+    moved = {_path_key(path, case_sensitive) for path in explained_previous}
+    dead = {
+        path
+        for path in unexplained_stale
+        if all(
+            _path_key(form, case_sensitive) not in moved and not (workspace / form).exists()
+            for form in (path, re.sub(r"\s+#.*$", "", path))
+        )
+    }
+    retirable_pages = [
+        page
+        for page, paths in page_provenance(workspace, contract).items()
+        if paths and set(paths) <= dead
+    ]
     unused_previous = sorted(set(explained_previous) - stale, key=str.casefold)
     if phase == "before" and unused_previous:
         errors.append("previous_paths are not stale provenance: " + ", ".join(unused_previous))
@@ -586,6 +631,7 @@ def reconcile(
         "explained_stale_provenance": explained_stale if phase == "before" else [],
         "unrepaired_stale_provenance": unrepaired_stale,
         "out_of_scope_stale_provenance": out_of_scope_stale,
+        "retirable_pages": retirable_pages,
         "uncertain": uncertain,
         "skipped": skipped,
         "errors": errors,
@@ -1890,7 +1936,7 @@ def migrate_baseline_filename(
         if _before_rename_hook is not None:
             _before_rename_hook(legacy_path, canonical_path)
 
-        replacer = _replace_func or os.replace
+        replacer = _replace_func or _replace_with_retry
         replacer(legacy_path, canonical_path)
 
         cleanup_abandoned_candidates(
@@ -2240,10 +2286,10 @@ def publish_baseline(
                 f"staged baseline candidate failed readback validation: {staged_check['reason']}"
             )
 
-        replacer = _replace_func or os.replace
+        replacer = _replace_func or _replace_with_retry
         if legacy_active and legacy_path is not None and legacy_path.exists() and not target_path.exists():
             # Adopt the legacy unnumbered file into the canonical filename first so two authorities never coexist
-            os.replace(legacy_path, target_path)
+            _replace_with_retry(legacy_path, target_path)
 
         if _before_replace_hook is not None:
             _before_replace_hook(candidate_path, target_path)

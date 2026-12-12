@@ -41,7 +41,7 @@ Exclusions and nested-workspace markers are applied during enumeration. Marker c
 
 In addition to explicit contract exclusions, the helper always excludes the workspace-relative durable baseline directory `Archive/Historical/Evidence/Wiki Syncs` from source discovery, identity enumeration, provenance classification, and source-immutability hashing across both `Archive`-only and `Skills`-plus-`Archive` workspaces, while preserving ordinary historical evidence under sibling `Archive/Historical/Evidence/` folders.
 
-The helper reads the schema-designated frontmatter field from every included wiki page. It ignores provenance outside declared roots, reports provenance inside a declared root that no longer resolves to an eligible identity as stale, and treats malformed in-scope provenance as an operational error.
+The helper reads the schema-designated frontmatter field from every included wiki page. It ignores provenance outside declared roots, reports provenance inside a declared root that no longer resolves to an eligible identity as stale, and treats malformed in-scope provenance as an operational error. `check` also returns `retirable_pages`: workspace-relative pages whose every provenance value is unexplained stale (a page citing a URL, a path outside declared roots, or a file that still exists on disk is never listed; a move matched under the contract case rule is never dead). It only lists them; deleting is the agent's job and needs a schema-approved retirement procedure.
 
 ## Manifest (`version: 1`)
 

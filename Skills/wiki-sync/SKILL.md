@@ -34,7 +34,7 @@ If `wiki/wiki-schema.md` does not exist, stop and offer `wiki-this`. Do not inve
 - Never descend into a nested workspace, including one found beneath a declared source root.
 - Never hardcode page types, category folders, or hub-only paths. Read them from the active schema on every run, and resolve `Archive/Historical/Evidence/Wiki Syncs/1.) current-baseline.json` relative to the workspace being synced.
 - Write only to paths the schema designates as wiki outputs plus the workspace's single durable baseline at `Archive/Historical/Evidence/Wiki Syncs/1.) current-baseline.json`. A source-root change may edit the schema only after user approval.
-- Do not silently delete wiki pages. Report stale or orphaned pages for review unless the schema explicitly provides an approved retirement procedure.
+- Never delete a wiki page except through Stale Page Retirement (step 6), and only when the active schema declares that procedure. Otherwise report stale or orphaned pages for review.
 - Never discover, infer, broaden, or add a source root. Use only roots explicitly declared in both the active schema and its coverage contract. If they are missing or disagree, stop.
 
 ## Required Inputs
@@ -121,6 +121,8 @@ The gate must prove:
 7. the requested status claim, when later made, matches the declared scope.
 
 Exit `1` means coverage or claim findings exist; fix the manifest or disclose and resolve the finding before synthesis. Exit `2` means validity is unknown because the contract, manifest, path, encoding, or runtime operation failed; stop. Never shrink the manifest to make the gate pass.
+
+**Stale Page Retirement.** Only in `workspace-full` or `root-full`, and only when the active schema declares an approved retirement procedure; otherwise report stale pages for review. The gate's `retirable_pages` lists pages whose every provenance path is stale and unexplained by `previous_paths`. A move is never a retirement, and a page citing a URL, a path outside the declared roots, or a file that still exists on disk is never listed. Delete exactly those pages and nothing else, drop their index entries, fix or remove inbound wiki links, and name each retired page in the log entry and the report. On a partly stale page, remove only the dead provenance path and claims that rest on it alone. Then re-run the gate; it must pass before synthesis.
 
 An uncertainty or schema-supported skip is disclosed and processed conservatively in the same run. It prevents a synchronized status claim for that scope until resolved, but it does not by itself require a user checkpoint. Reserve `workspace-synced`, `root-synced`, and `scoped-synced` for their matching scopes with complete reconciliation and zero uncertain or skipped identities.
 
@@ -210,7 +212,7 @@ Read federation behavior from the schema.
 - Run the matching status claim: `workspace-synced` for `workspace-full`, `root-synced` for `root-full`, or `scoped-synced` for `named-source`. Do not publish a broader status than the helper permits.
 - Review the wiki diff for schema compliance, valid citations, duplicate pages, index completeness, and one appended log entry.
 - When the run is a verified `workspace-full` run that achieved `workspace-synced` with zero `uncertain` and zero `skipped` identities and verified source immutability, publish the single current workspace baseline at `Archive/Historical/Evidence/Wiki Syncs/1.) current-baseline.json` using `scripts/reconcile_wiki_sources.py publish-baseline` with mandatory `--before-state` and bound parent baseline expectations (`parent_baseline_sha256` / `parent_baseline_sequence` in the comparison manifest and/or `--expected-parent-sha256` / `--expected-sequence`). `publish-baseline` fails closed if `--before-state` or parent expectations are omitted or stale, if both `1.) current-baseline.json` and legacy `current-baseline.json` exist simultaneously, or if any `represented-unchanged` identity does not match the valid parent baseline's content hash and bundle membership. Stage the candidate in `Archive/Historical/Evidence/Wiki Syncs/.current-baseline.candidate.<pid>-<uuid>.tmp` under `.current-baseline.lock`, validate it on disk, atomically rename any legacy `current-baseline.json` to `1.) current-baseline.json` first if needed, and replace `1.) current-baseline.json` atomically via `os.replace` without deleting the working baseline first. Never publish or overwrite `1.) current-baseline.json` from a `root-full`, `named-source`, failed, interrupted, or unverified run. Leave only `1.) current-baseline.json` in `Archive/Historical/Evidence/Wiki Syncs/` with no accumulating generations.
-- Report scope mode, baseline status (`valid`, `missing`, `conflict`, `corrupt`, `incompatible`, `wrong-workspace`, `partial-scope`, or `stale-policy`), baseline reuse and semantic-read counts (`baseline_reused_count`, `semantic_read_required_count`, `semantic_reads_avoided_count`), eligible and classified counts, every status count, reconciled and unexplained stale provenance, processed and uncertain sources, unresolved-verification additions/removals, created/updated pages, internal batching, historical full-page recommendations, federation changes, the permitted synchronization claim, source-immutability evidence, and the retained baseline path (`Archive/Historical/Evidence/Wiki Syncs/1.) current-baseline.json`) and sequence.
+- Report scope mode, baseline status (`valid`, `missing`, `conflict`, `corrupt`, `incompatible`, `wrong-workspace`, `partial-scope`, or `stale-policy`), baseline reuse and semantic-read counts (`baseline_reused_count`, `semantic_read_required_count`, `semantic_reads_avoided_count`), eligible and classified counts, every status count, reconciled and unexplained stale provenance, retired pages, processed and uncertain sources, unresolved-verification additions/removals, created/updated pages, internal batching, historical full-page recommendations, federation changes, the permitted synchronization claim, source-immutability evidence, and the retained baseline path (`Archive/Historical/Evidence/Wiki Syncs/1.) current-baseline.json`) and sequence.
 
 If any source changed, stop, report a hard failure, do not publish or replace the baseline, and do not conceal it by modifying the source again.
 
@@ -240,8 +242,7 @@ Stop and report instead of claiming success if:
 - a child source would be ingested into a hub wiki;
 - ingestion was truncated or reordered against the user's instruction;
 - a routine manifest, batching, uncertainty, or historical-treatment checkpoint interrupted a safe run;
-- a detected historical group was given a full source page automatically instead of light treatment plus an optional post-run recommendation;
-- a detected historical group was given anything other than mine-and-fold plus light history without a later explicit user instruction;
+- a detected historical group was given anything other than mine-and-fold plus light history (including an automatic full source page) without a later explicit user instruction;
 - mine-and-fold plus light history used a guessed or contradictory history location;
 - coverage or provenance was dropped for any historical item, rather than only its depth and filing being reduced;
 - history-aware behavior was hardcoded to a folder name, artifact family, page taxonomy, or output folder rather than driven by context and the schema;
@@ -252,7 +253,8 @@ Stop and report instead of claiming success if:
 - an unresolved-page entry omitted its source path, owning section, or checkbox text;
 - any selected eligible identity is absent from the manifest, duplicated, or silently classified as unchanged;
 - the reconciliation helper exits `1` and its findings remain unresolved, or exits `2` and validity is unknown;
-- stale provenance remains unexplained by a current identity's `previous_paths`;
+- stale provenance remains that was neither explained by `previous_paths`, removed from a partly stale page, nor retired;
+- a page not listed in `retirable_pages` was deleted, or a page was retired without the schema's approved procedure;
 - an uncertain or skipped identity is hidden from the user or included in a synchronized status claim;
 - a `named-source` or `root-full` run claims the entire workspace wiki is synchronized;
 - the post-synthesis reconciliation is skipped, allowing source-state drift during the run to go undetected;
@@ -316,7 +318,7 @@ If `exact-model-confirmation-gate` is unavailable and no verified stable-session
 
 ## Validation
 
-Run `python -X utf8 scripts/test_reconcile_wiki_sources.py` and require exit `0`. The regression suite must cover a source added after the last sync, renamed or moved provenance, unreliable timestamps, exact-case nested-workspace exclusions, historical-source provenance, a truncated manifest, a named-source run attempting a workspace-wide claim, semantic directory bundles, source-state drift during a run, stale provenance, schema-supported skip reasons, two-run durable baseline reuse after `tmp/` removal, baseline exclusion across `Archive`-only and `Skills`-plus-`Archive` workspaces, bundle-member changes, schema and source-policy invalidation, corrupt/incompatible/wrong-workspace/partial-scope baseline fallbacks and reseeding, failed/interrupted/partial/concurrent publication preservation, numbered `1.) current-baseline.json` naming and legacy filename migration, conflicting old/new baseline authority fail-closed checks, policy-consistent snapshots across narrow file-root includes and bundle members, and verified first-baseline `tmp/` evidence seeding.
+Run `python -X utf8 scripts/test_reconcile_wiki_sources.py` and require exit `0`. The regression suite must cover a source added after the last sync, renamed or moved provenance, unreliable timestamps, exact-case nested-workspace exclusions, historical-source provenance, a truncated manifest, a named-source run attempting a workspace-wide claim, semantic directory bundles, source-state drift during a run, stale provenance, stale-page retirement candidates, schema-supported skip reasons, two-run durable baseline reuse after `tmp/` removal, baseline exclusion across `Archive`-only and `Skills`-plus-`Archive` workspaces, bundle-member changes, schema and source-policy invalidation, corrupt/incompatible/wrong-workspace/partial-scope baseline fallbacks and reseeding, failed/interrupted/partial/concurrent publication preservation, numbered `1.) current-baseline.json` naming and legacy filename migration, conflicting old/new baseline authority fail-closed checks, policy-consistent snapshots across narrow file-root includes and bundle members, and verified first-baseline `tmp/` evidence seeding.
 
 Validate the complete folder-style skill with `quick_validate.py` in Python UTF-8 mode. Confirm the helper and contract reference are included in every synchronized copy and prove recursive byte parity against the local master.
 

@@ -202,6 +202,67 @@ class ReconcileWikiSourcesTests(unittest.TestCase):
         self.assertTrue(failed)
         self.assertEqual(result["unexplained_stale_provenance"], ["Archive/old-name.md"])
 
+    def test_retirable_pages_are_only_fully_stale_unmoved_pages(self) -> None:
+        self.fixture.source("Archive/kept.md")
+        self.fixture.source("Archive/moved-new.md")
+        self.fixture.page("gone.md", ["Archive/gone-a.md", "Archive/gone-b.md"], block=True)
+        self.fixture.page("mixed.md", ["Archive/kept.md", "Archive/gone-c.md"])
+        self.fixture.page("moved.md", ["Archive/moved-old.md"])
+        self.fixture.page("external.md", ["Archive/gone-d.md", "https://example.com/x"])
+        self.fixture.page("other-root.md", ["Archive/gone-e.md", "Notes/elsewhere.md"])
+        entries = [
+            self.entry("archive:Archive/kept.md", "represented-unchanged"),
+            self.entry(
+                "archive:Archive/moved-new.md", "changed", previous_paths=["Archive/moved-old.md"]
+            ),
+        ]
+        result, failed = self.fixture.check(entries)
+        self.assertTrue(failed)
+        self.assertEqual(result["retirable_pages"], ["wiki/sources/gone.md"])
+        (self.fixture.workspace / "wiki/sources/gone.md").unlink()
+        self.fixture.page("external.md", ["https://example.com/x"])
+        self.fixture.page("mixed.md", ["Archive/kept.md"])
+        self.fixture.page("other-root.md", ["Notes/elsewhere.md"])
+        self.fixture.page("moved.md", ["Archive/moved-new.md"])
+        after, after_failed = self.fixture.check(entries, phase="after", claim="workspace-synced")
+        self.assertFalse(after_failed)
+        self.assertEqual(after["retirable_pages"], [])
+
+    def test_retirement_withholds_commented_case_variant_and_narrow_scope_pages(self) -> None:
+        self.fixture.source("Archive/Live.md")
+        (self.fixture.workspace / "wiki/sources/commented.md").write_text(
+            "---\nsources:\n  - Archive/gone.md\n  # note\n  - Archive/Live.md # live\n---\n",
+            encoding="utf-8",
+        )
+        self.fixture.page("case.md", ["Archive/live.md"])  # same file on Windows
+        self.fixture.page("gone.md", ["Archive/gone-only.md"])
+        self.fixture.source("Archive/North #4.md")  # real names contain " #"
+        self.fixture.page("hash.md", ["Archive/North #4.md"], block=True)
+        entries = [
+            self.entry("archive:Archive/Live.md", "represented-unchanged"),
+            self.entry("archive:Archive/North #4.md", "represented-unchanged"),
+        ]
+        result, _ = self.fixture.check(entries)
+        expected = ["wiki/sources/gone.md"]
+        if (self.fixture.workspace / "Archive/live.md").exists():
+            self.assertEqual(result["retirable_pages"], expected)
+        else:  # case-sensitive file system: case.md really cites a missing file
+            self.assertEqual(result["retirable_pages"], ["wiki/sources/case.md", *expected])
+        root, _ = self.fixture.check(entries, scope="root-full", root_id="archive")
+        self.assertEqual(root["retirable_pages"], result["retirable_pages"])
+        named, _ = self.fixture.check(entries, scope="named-source", source_ids=["archive:Archive/Live.md"])
+        self.assertEqual(named["retirable_pages"], [])
+        self.fixture.write_contract(case_sensitive_paths=False)
+        self.fixture.source("Archive/New.md")
+        self.fixture.page("moved.md", ["Archive/OLD.md"])
+        (self.fixture.workspace / "wiki/sources/moved-note.md").write_text(
+            "---\nsources:\n  - Archive/Old.md  # still here\n---\n", encoding="utf-8"
+        )
+        moved = self.entry("archive:Archive/New.md", "changed", previous_paths=["Archive/Old.md"])
+        insensitive, _ = self.fixture.check([*entries, moved])
+        self.assertNotIn("wiki/sources/moved.md", insensitive["retirable_pages"])
+        self.assertNotIn("wiki/sources/moved-note.md", insensitive["retirable_pages"])
+
     def test_unreliable_timestamps_are_disclosed_as_uncertain(self) -> None:
         source = self.fixture.source("Archive/uncertain.md")
         self.fixture.page("uncertain.md", ["Archive/uncertain.md"])
