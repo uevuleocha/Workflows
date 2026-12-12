@@ -20,3 +20,6 @@ wiki/
 
 # Temporary workspace files
 tmp/
+
+# Keep local Codex attachments out of Git
+.codex-attachments/
