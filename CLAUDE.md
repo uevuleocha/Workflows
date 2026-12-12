@@ -50,7 +50,7 @@ The user dictates heavily. Apply confident context-aware corrections without blo
 
 This repo is intended to go public eventually. Before any push — and **always** before the user makes the repo public — verify nothing private is tracked:
 
-- Confirm `.gitignore` excludes `.env`, `.claude/`, `.codex/`, `.antigravity/`, `.agents/`, `Archive/`, and `wiki/`.
+- Confirm `.gitignore` excludes `.env`, `.claude/`, `.codex/`, `.antigravity/`, `.agents/`, `Archive/`, `wiki/`, and `tmp/`.
 - If the user says they're about to make this public (or add a remote), **warn first**, then check `git status`/`git ls-files` for secrets, tokens, machine-specific paths, or local settings before proceeding. Flag anything questionable and wait for confirmation.
 - Remember that `.gitignore` does not untrack files or erase Git history.
 

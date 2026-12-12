@@ -18,4 +18,5 @@ Archive/
 # LLM-maintained knowledge synthesized from private Archive sources
 wiki/
 
-# tmp/ is tracked so clearing it propagates to GitHub.
+# Temporary workspace files
+tmp/
