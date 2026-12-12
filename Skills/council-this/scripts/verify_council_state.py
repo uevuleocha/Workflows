@@ -1,5 +1,6 @@
 import importlib.util
 import json
+import os
 import sqlite3
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
@@ -27,11 +28,35 @@ def command(*arguments, expect=0):
     return result.stdout.strip()
 
 
-def create(workspace, topic, mode):
+def create(workspace, topic, mode, *extra):
     return Path(command("create", "--workspace", workspace, "--subject", "Skills", "--topic", topic,
                         "--mode", mode, "--objective", "Select the best option", "--channel", "channel-1",
                         "--thread", "thread-1", "--anchor", "event-1", "--chair", "Chair", "--owner", "Uzo",
-                        "--agent", "Heavy Agent", "--model", "GPT 6 Sol"))
+                        "--agent", "Heavy Agent", "--model", "GPT 6 Sol", *extra))
+
+
+def check_record(path):
+    """Read one Council Record through the helper and fail when it is unreadable, a second-class seat chairs, or red-team answers are missing."""
+    try:
+        state = council.read(Path(path).resolve())
+    except (OSError, ValueError, KeyError, UnicodeError) as error:
+        print(f"Council record check failed: {error}", file=sys.stderr)
+        return 1
+    second = council.second_class_agents(state)
+    if any(council.same_agent(state["chair"], agent) for agent in second):
+        print("Council record check failed: a second-class seat is the chair", file=sys.stderr)
+        return 1
+    if second and not council.red_team_answered(state):
+        print("Council record check failed: second-class seats sit but the chair's Red Team Answers are missing", file=sys.stderr)
+        return 1
+    print(f"Council record check passed: {path}")
+    return 0
+
+
+def record_check(path):
+    result = subprocess.run([sys.executable, "-X", "utf8", str(Path(__file__).resolve()), "--record", str(path)],
+                            capture_output=True, text=True, encoding="utf-8")
+    return result.returncode, result.stdout + result.stderr
 
 
 def create_openbot(workspace, topic):
@@ -58,10 +83,30 @@ def run_lookup(*arguments):
     return result.returncode, result.stdout
 
 
-def seat(path, agent):
-    command("add-seat", "--artifact", path, "--seat", "Voter", "--seat-agent", agent,
-            "--lab", "Test", "--seat-model", "Test Model", "--persona", "Independent",
+def seat(path, agent, seat_class="frontier", lab="Test", label="Voter", expect=0):
+    class_args = ["--class", seat_class] if seat_class else []
+    return command("add-seat", "--artifact", path, "--seat", label, "--seat-agent", agent,
+                   "--lab", lab, "--seat-model", "Test Model", "--persona", "Independent", *class_args,
+                   "--agent", "Heavy Agent", "--model", "GPT 6 Sol", expect=expect)
+
+
+def mixed_poll(root, topic, method, options, plan):
+    """Build a Poll from (agent, lab, class, vote) rows with plain child files, merge and tally it, and return the record path."""
+    record = create(root, topic, "Poll")
+    for agent, lab, seat_class, _ in plan:
+        seat(record, agent, seat_class, lab)
+    vote_root = root / "tmp/Council/Skills" / str(council.read(record)["number"])
+    vote_root.mkdir(parents=True)
+    children = []
+    for agent, _, _, vote in plan:
+        child = vote_root / f"{agent}.md"
+        child.write_text(f"Vote: {vote}\nReason: Fake reasoning for the test.\n", encoding="utf-8")
+        children.append(child)
+    command("merge-votes", "--artifact", record, "--workspace", root, "--sources", *children,
             "--agent", "Heavy Agent", "--model", "GPT 6 Sol")
+    command("tally", "--artifact", record, "--method", method, "--options", options,
+            "--agent", "Heavy Agent", "--model", "GPT 6 Sol")
+    return record
 
 
 def main():
@@ -267,13 +312,123 @@ def main():
                 "--agent", "Mickey OpenBot Agent", "--model", "claude-opus-5-5")
         assert all(not child.exists() for child in ob_children)
         assert all("blind-proven" in check and OB_MARKER in check for check in council.read(ninth)["vote_checks"])
-        aligner = Path(__file__).resolve().parents[2] / "markdown-table-aligner/scripts/align_markdown_tables.py"
-        for record in (first_historical, second, third, fourth, fifth, sixth, seventh, eighth, ninth):
-            result = subprocess.run([sys.executable, "-X", "utf8", str(aligner), "check", str(record), "--json"],
-                                    capture_output=True, text=True, encoding="utf-8")
-            assert result.returncode == 0, (record, result.stdout, result.stderr)
-        print("Council state verification passed: numbering, collisions, concurrent starts, duplicate refusal, verbatim votes, timing verdicts, both tallies, lifecycle, mismatch retention, OpenBot platform and marker lookup")
+        # Member classes: a record whose seats are all Frontier shows the Class column and keeps today's tally line.
+        assert "Class" in fifth.read_text(encoding="utf-8").split("## Seats", 1)[1].split("\n\n", 2)[1]
+        assert council.read(fifth)["tally"] == "Yes: 4/4 (100.0%); No: 0/4 (0.0%)"
+        # a. Mixed majority Poll: second-class votes would flip the result but do not.
+        majority = mixed_poll(root, "Mixed Majority", "majority", "A|B", [
+            ("Ada", "Anthropic", "frontier", "A"), ("Oli", "OpenAI", "frontier", "A"), ("Dee", "DeepSeek", "first", "B"),
+            ("Red", "DeepSeek", "second", "B"), ("Glm", "GLM", "second", "B")])
+        tally = council.read(majority)["tally"]
+        assert tally.startswith("A: 2/3 (66.7%); B: 1/3 (33.3%)"), tally
+        assert "Deciding votes: Frontier and first-class Challenger only (3 of 5)." in tally and "Winner: A" in tally
+        assert "With second-class votes counted: B would win (advisory only)" in tally, tally
+        majority_text = majority.read_text(encoding="utf-8")
+        assert "Challenger second class" in majority_text and "Challenger first class" in majority_text and "| Frontier " in majority_text
+        assert "## Red Team Answers\n\nPending." in majority_text
+        # b. The same with Borda.
+        borda = mixed_poll(root, "Mixed Borda", "borda", "A|B|C", [
+            ("Ada", "Anthropic", "frontier", "A>B>C"), ("Oli", "OpenAI", "frontier", "A>C>B"), ("Dee", "DeepSeek", "first", "B>A>C"),
+            ("Red", "DeepSeek", "second", "B>C>A"), ("Glm", "Z.ai (GLM)", "second", "B>A>C")])
+        tally = council.read(borda)["tally"]
+        assert tally.startswith("A: 5 Borda points; B: 3 Borda points; C: 1 Borda points"), tally
+        assert "Winner: A" in tally and "With second-class votes counted: B would win (advisory only)" in tally, tally
+        unchanged = mixed_poll(root, "Mixed Unchanged", "majority", "A|B", [
+            ("Ada", "Anthropic", "frontier", "A"), ("Red", "DeepSeek", "second", "A")])
+        assert "With second-class votes counted: A would still win (advisory only)" in council.read(unchanged)["tally"]
+        # c. A second-class chair is refused and the record stays unchanged.
+        chaired = create(root, "Chaired", "Poll", "--chair-seated")
+        before = chaired.read_bytes()
+        seat(chaired, "Chair", "second", "DeepSeek", "Chair (seated)", expect=1)
+        seat(chaired, "Chair", "second", "DeepSeek", expect=1)
+        seat(chaired, "Other", "second", "DeepSeek", "Chair (seated)", expect=1)
+        assert chaired.read_bytes() == before
+        # d. A first-class seated chair is allowed.
+        seat(chaired, "Chair", "first", "DeepSeek", "Chair (seated)")
+        assert council.read(chaired)["seats"][0]["class"] == "first"
+        # c2. Chair matching ignores case and surrounding spaces.
+        kemi = create(root, "Kemi Chair", "Poll", "--chair", "Kemi")
+        before = kemi.read_bytes()
+        seat(kemi, "kemi", "second", "DeepSeek", expect=1)
+        seat(kemi, "Kemi ", "second", "DeepSeek", expect=1)
+        assert kemi.read_bytes() == before
+        kemi_state = council.read(kemi)
+        kemi_state["seats"].append({"seat": "Voter", "agent": "kemi ", "alias": "None", "lab": "DeepSeek",
+                                    "model": "Test Model", "persona": "Independent", "class": "second"})
+        kemi_state["red_team_answers"] = "Answered."
+        council.write(kemi, kemi_state)
+        code, output = record_check(kemi)
+        assert code == 1 and "a second-class seat is the chair" in output, output
+        # g. A class that contradicts the Lab Classes table is refused; an unlisted lab takes the given class.
+        for lab, seat_class in (("Anthropic", "second"), ("openai", "first"), ("DeepSeek", "frontier"), ("GLM", "frontier"), ("Z.ai", "frontier")):
+            seat(chaired, f"Mismatch {lab}", seat_class, lab, expect=1)
+        seat(chaired, "Mist", "second", "Mistral")
+        seat(chaired, "Unlisted", "frontier", "Unlisted Lab")
+        # h. --class is required on records made by this helper version.
+        seat(chaired, "Classless", None, expect=1)
+        # e. Second-class seats without red-team answers fail the record check and block adjournment.
+        debate = create(root, "Red Team Debate", "Debate")
+        seat(debate, "Ada", "frontier", "Anthropic")
+        seat(debate, "Red", "second", "DeepSeek")
+        round_file.write_text("Ada: proceed.\nRed: claim X has no evidence.\n", encoding="utf-8")
+        command("append-round", "--artifact", debate, "--source", round_file, "--agent", "Heavy Agent", "--model", "GPT 6 Sol")
+        # i. A second-class seat cannot write the Outcome or the red-team answers.
+        outcome_file.write_text("Proceed.", encoding="utf-8")
+        for refused_command in ("set-outcome", "set-red-team"):
+            command(refused_command, "--artifact", debate, "--source", outcome_file, "--agent", "Red", "--model", "Test Model", expect=1)
+        # The acting sign-off is refused too, whatever its case: "Red Buzz Agent" is the seat Red signing off.
+        before = debate.read_bytes()
+        for refused_command in ("set-outcome", "set-red-team"):
+            for sign_off in ("Red Buzz Agent", "red OpenBot Agent"):
+                command(refused_command, "--artifact", debate, "--source", outcome_file, "--agent", sign_off, "--model", "Test Model", expect=1)
+        assert debate.read_bytes() == before
+        command("set-outcome", "--artifact", debate, "--source", outcome_file, "--agent", "Heavy Agent", "--model", "GPT 6 Sol")
+        code, output = record_check(debate)
+        assert code == 1 and "Red Team Answers are missing" in output, output
+        command("adjourn", "--artifact", debate, "--workspace", root, "--reason", "Done",
+                "--agent", "Heavy Agent", "--model", "GPT 6 Sol", expect=1)
+        assert debate.exists()
+        answers_file = root / "red-team.md"
+        answers_file.write_text("Red, claim X has no evidence: accepted; the Outcome drops claim X.", encoding="utf-8")
+        command("set-red-team", "--artifact", second, "--source", answers_file, "--agent", "Heavy Agent", "--model", "GPT 6 Sol", expect=1)
+        command("set-red-team", "--artifact", debate, "--source", answers_file, "--agent", "Heavy Agent", "--model", "GPT 6 Sol")
+        assert record_check(debate)[0] == 0
+        debate_historical = Path(command("adjourn", "--artifact", debate, "--workspace", root, "--reason", "Done",
+                                         "--agent", "Heavy Agent", "--model", "GPT 6 Sol"))
+        assert record_check(debate_historical)[0] == 0 and "accepted; the Outcome drops claim X" in debate_historical.read_text(encoding="utf-8")
+        # f. An older record without classes (version 1, written as the previous helper wrote it) still reads and verifies.
+        older = create(root, "Older", "Poll")
+        older_state = council.read(older)
+        older_state["version"] = 1
+        council.write(older, older_state)
+        seat(older, "A", None)
+        older_text = older.read_text(encoding="utf-8")
+        assert "| Class " not in older_text and "Red Team Answers" not in older_text and "Not recorded" not in older_text
+        assert "| Seat  | Real agent | Alias | Lab  | Model      | Persona     |" in older_text
+        assert council.read(older)["version"] == 1 and record_check(older)[0] == 0
+        seat(older, "B", "second", "DeepSeek")
+        older_text = older.read_text(encoding="utf-8")
+        assert "Not recorded" in older_text and "Challenger second class" in older_text and record_check(older)[0] == 1
+        assert record_check(root / "absent.md")[0] == 1
+        records = (first_historical, second, third, fourth, fifth, sixth, seventh, eighth, ninth, majority, borda, unchanged,
+                   chaired, debate_historical, older)
+        if os.environ.get("COUNCIL_SKIP_ALIGNER") == "1":
+            print(f"SKIPPED: markdown-table-aligner check on {len(records)} records (COUNCIL_SKIP_ALIGNER=1). This run is NOT a full pass (exit 3).")
+            return 3
+        else:
+            aligner = Path(__file__).resolve().parents[2] / "markdown-table-aligner/scripts/align_markdown_tables.py"
+            for record in records:
+                result = subprocess.run([sys.executable, "-X", "utf8", str(aligner), "check", str(record), "--json"],
+                                        capture_output=True, text=True, encoding="utf-8")
+                assert result.returncode == 0, (record, result.stdout, result.stderr)
+        print("Council state verification passed: numbering, collisions, concurrent starts, duplicate refusal, verbatim votes, timing verdicts, both tallies, lifecycle, mismatch retention, OpenBot platform and marker lookup, member classes (class/lab checks, second-class chair refusal, advisory majority and Borda tallies, red-team answers, Outcome refusal) and older records without classes")
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    if len(sys.argv) == 3 and sys.argv[1] == "--record":
+        sys.exit(check_record(sys.argv[2]))
+    if len(sys.argv) != 1:
+        print("Usage: verify_council_state.py [--record <council record>]", file=sys.stderr)
+        sys.exit(2)
+    sys.exit(main())
