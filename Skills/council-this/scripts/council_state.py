@@ -14,6 +14,9 @@ MARKER = "\n## Council State\n\n```json\n"
 NUMBER = re.compile(r"^(\d+)\.\) ")
 START = re.compile(r"^Start: (\S+) \(stamped by council helper\)$")
 OPENBOT_MESSAGE = re.compile(r"(?:[a-z][a-z-]*-)?[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}(?:-[a-z]+-\d+)?")
+SKILL_FILE = Path(__file__).resolve().parents[1] / "SKILL.md"
+CLASS_LABELS = {"frontier": "Frontier", "first": "Challenger first class", "second": "Challenger second class"}
+NOT_RECORDED = "Not recorded"
 
 
 @contextmanager
@@ -80,18 +83,71 @@ def log(state, args, action, scope):
     state["change_log"].append([now(), args.agent, args.model, action, scope])
 
 
-def table(headers, rows):
+def lab_classes():
+    """Read the Lab Classes table from the sibling SKILL.md; return {lowercase lab name or alias: class}, or {} if unreadable."""
+    try:
+        text = SKILL_FILE.read_text(encoding="utf-8")
+    except OSError:
+        return {}
+    classes = {}
+    in_section = False
+    for line in text.splitlines():
+        if line.startswith("## "):
+            in_section = line.strip() == "## Lab Classes"
+            continue
+        if not in_section or not line.startswith("|"):
+            continue
+        cells = [cell.strip() for cell in line.strip().strip("|").split("|")]
+        if len(cells) < 2 or cells[0].lower() == "lab" or set(cells[0]) <= {"-", ":"}:
+            continue
+        for name in lab_names(cells[0]):
+            classes[name] = cells[1]
+    return classes
+
+
+def lab_names(lab):
+    """Return the lowercase names a lab answers to: the full cell, the name before a parenthesis, and the alias inside it."""
+    lab = lab.strip().lower()
+    names = {lab}
+    match = re.fullmatch(r"(.*?)\s*\((.*)\)", lab)
+    if match:
+        names.update(part.strip() for part in match.groups() if part.strip())
+    return names
+
+
+def lab_class(lab):
+    """Return the Lab Classes class (Frontier or Challenger) for a lab, or None when the table does not list it."""
+    classes = lab_classes()
+    for name in lab_names(lab):
+        if name in classes:
+            return classes[name]
+    return None
+
+
+def second_class_agents(state):
+    """Return the real agent names of the record's second-class seats."""
+    return {seat["agent"] for seat in state["seats"] if seat.get("class") == "second"}
+
+
+def red_team_answered(state):
+    """Return True when the chair's red-team answers are recorded and not Pending."""
+    return state.get("red_team_answers", "").strip() not in {"", "Pending."}
+
+
+def table(headers, rows, limits=None):
     limit = min(80, max(16, (115 - 3 * (len(headers) + 1)) // len(headers)))
+    limits = limits or {}
     notes = []
     data = []
     for row_index, row in enumerate([headers, *rows]):
         cells = []
         for column_index, value in enumerate(row):
             cell = str(value).replace("|", "\\|").replace("\n", " ")
-            if len(cell) > limit:
+            cell_limit = limits.get(column_index, limit)
+            if len(cell) > cell_limit:
                 note_id = len(notes) + 1
                 marker = f"-> see note [{note_id}]"
-                prefix = cell[:limit - len(marker) - 1].rstrip()
+                prefix = cell[:cell_limit - len(marker) - 1].rstrip()
                 notes.append(f"[{note_id}] Row {row_index}, column {column_index}: {cell}")
                 cell = f"{prefix} {marker}".strip()
             cells.append(cell)
@@ -122,9 +178,7 @@ def render(state):
                 *([f"Root task: {state['thread']}", f"Anchor message: {state['anchor']}"] if state.get("platform") == "openbot"
                   else [f"Root event: {state['thread']}", f"Anchor event: {state['anchor']}"]),
                 "", "## Chair", "", f"{state['chair']} ({'seated' if state['chair_seated'] else 'moderating'})",
-                "", "## Seats", "",
-                table(["Seat", "Real agent", "Alias", "Lab", "Model", "Persona"],
-                      [[seat[key] for key in ["seat", "agent", "alias", "lab", "model", "persona"]] for seat in state["seats"]]), ""]
+                "", "## Seats", "", seats_table(state), ""]
     if state["mode"] == "Debate":
         sections.extend(["## Transcript", ""])
         for index, content in enumerate(state["rounds"], 1):
@@ -139,12 +193,26 @@ def render(state):
         if state.get("vote_checks"):
             sections.extend(["## Vote Checks", "", *[f"- {check}" for check in state["vote_checks"]], ""])
         sections.extend(["## Tally", "", state["tally"] or "Pending.", ""])
+    if second_class_agents(state):
+        sections.extend(["## Red Team Answers", "", state.get("red_team_answers") or "Pending.", ""])
     sections.extend(["## Outcome", "", state["outcome"] or "Pending.", "", "## Open Flags", "", state["flags"] or "None.", "",
                      "## Lifecycle And Reopen History", "", *[f"- {item}" for item in state["lifecycle"]], "", "## Feedback Section", ""])
     for index, entry in enumerate(state["feedback"], 1):
         sections.extend([f"### Feedback {index} — {entry['date']} — {entry['agent']} — {entry['descriptor']}", "", entry["body"], ""])
     sections.extend(["## Agent Change Log", "", table(["Date and Time", "Agent", "Model", "Action", "Scope"], state["change_log"]), ""])
     return "\n".join(sections) + MARKER + json.dumps(state, ensure_ascii=False, sort_keys=True, indent=2) + "\n```\n"
+
+
+def seats_table(state):
+    """Render the Seats table; the Class column appears only for records that use member classes."""
+    keys = ["seat", "agent", "alias", "lab", "model", "persona"]
+    if state.get("version", 1) < 2 and not any("class" in seat for seat in state["seats"]):
+        return table(["Seat", "Real agent", "Alias", "Lab", "Model", "Persona"],
+                     [[seat[key] for key in keys] for seat in state["seats"]])
+    rows = [[seat["seat"], seat["agent"], seat["alias"], seat["lab"], CLASS_LABELS.get(seat.get("class"), NOT_RECORDED),
+             seat["model"], seat["persona"]] for seat in state["seats"]]
+    return table(["Seat", "Real agent", "Alias", "Lab", "Class", "Model", "Persona"], rows,
+                 limits={4: max(len(label) for label in CLASS_LABELS.values())})
 
 
 def read(path):
@@ -192,7 +260,7 @@ def create(args):
     path = live / f"{number}.) {topic}_convened.md"
     if path.exists():
         raise ValueError("Council number collision")
-    state = {"version": 1, "status": "convened", "subject": args.subject, "topic": topic, "number": number,
+    state = {"version": 2, "status": "convened", "subject": args.subject, "topic": topic, "number": number,
              "objective": args.objective, "mode": args.mode, "channel": args.channel, "thread": args.thread, "anchor": args.anchor,
              "chair": args.chair, "chair_seated": args.chair_seated, "seats": [], "rounds": [], "votes": [], "tally": "", "outcome": "",
              "flags": "", "feedback": [], "lifecycle": [f"{now()}: convened"], "change_log": [],
@@ -245,8 +313,21 @@ def edit_locked(args, path):
     if command == "add-seat":
         if any(seat["agent"] == args.seat_agent for seat in state["seats"]):
             raise ValueError("Duplicate seat")
-        state["seats"].append({"seat": args.seat, "agent": args.seat_agent, "alias": args.alias or "None",
-                               "lab": args.lab, "model": args.seat_model, "persona": args.persona})
+        if state.get("version", 1) >= 2 and not args.seat_class:
+            raise ValueError("--class frontier|first|second is required for this record")
+        if args.seat_class:
+            listed = lab_class(args.lab)
+            if listed and listed.lower() == "challenger" and args.seat_class == "frontier":
+                raise ValueError(f"Lab {args.lab} is a Challenger in the Lab Classes table; use --class first or second")
+            if listed and listed.lower() == "frontier" and args.seat_class != "frontier":
+                raise ValueError(f"Lab {args.lab} is Frontier in the Lab Classes table; use --class frontier")
+            if args.seat_class == "second" and (args.seat_agent == state["chair"] or "chair" in args.seat.lower()):
+                raise ValueError("A second-class seat can never chair or be the seated chair")
+        new_seat = {"seat": args.seat, "agent": args.seat_agent, "alias": args.alias or "None",
+                    "lab": args.lab, "model": args.seat_model, "persona": args.persona}
+        if args.seat_class:
+            new_seat["class"] = args.seat_class
+        state["seats"].append(new_seat)
         scope = args.seat_agent
     elif command == "append-round":
         if state["mode"] != "Debate":
@@ -312,29 +393,33 @@ def edit_locked(args, path):
         options = [part.strip() for part in args.options.split("|")]
         if len(options) < 2 or len(set(options)) != len(options):
             raise ValueError("Distinct options required")
-        scores = {option: 0 for option in options}
-        for vote in state["votes"]:
-            content = vote["content"].strip()
-            responses = [line.removeprefix("Vote:").strip() for line in content.splitlines() if line.startswith("Vote:")]
-            if content.startswith("Start:") and len(responses) != 1:
-                raise ValueError(f"Exactly one Vote line required: {vote['agent']}")
-            response = responses[0] if responses else content
-            if args.method == "majority":
-                if response not in scores:
-                    raise ValueError(f"Invalid vote: {vote['agent']}")
-                scores[response] += 1
-            else:
-                ranking = [part.strip() for part in response.split(">")]
-                if len(ranking) != len(options) or set(ranking) != set(options):
-                    raise ValueError(f"Invalid ranking: {vote['agent']}")
-                for index, option in enumerate(ranking):
-                    scores[option] += len(options) - index - 1
-        total = len(state["votes"])
-        state["tally"] = "; ".join(f"{option}: {scores[option]}/{total} ({scores[option] * 100 / total:.1f}%)" if args.method == "majority" else f"{option}: {scores[option]} Borda points" for option in options)
+        advisory = second_class_agents(state)
+        deciding = [vote for vote in state["votes"] if vote["agent"] not in advisory]
+        all_scores = score_votes(state["votes"], options, args.method)
+        if not deciding:
+            raise ValueError("No deciding votes: only Frontier and first-class Challenger votes decide")
+        scores = score_votes(deciding, options, args.method) if advisory else all_scores
+        total = len(deciding)
+        lines = ["; ".join(f"{option}: {scores[option]}/{total} ({scores[option] * 100 / total:.1f}%)" if args.method == "majority" else f"{option}: {scores[option]} Borda points" for option in options)]
+        if len(deciding) != len(state["votes"]):
+            winners = leaders(scores, options)
+            everyone = leaders(all_scores, options)
+            still = " still" if everyone == winners else ""
+            lines.append(f"Deciding votes: Frontier and first-class Challenger only ({len(deciding)} of {len(state['votes'])}).")
+            lines.append(f"Winner: {winners[0]}" if len(winners) == 1 else f"Result: tie between {join_names(winners)}")
+            lines.append(f"With second-class votes counted: {everyone[0]} would{still} win (advisory only)" if len(everyone) == 1
+                         else f"With second-class votes counted: {join_names(everyone)} would{still} tie (advisory only)")
+        state["tally"] = "\n\n".join(lines)
         scope = args.method
-    elif command in {"feedback", "set-outcome", "set-flags"}:
+    elif command in {"feedback", "set-outcome", "set-flags", "set-red-team"}:
+        if command in {"set-outcome", "set-red-team"} and args.agent.strip().lower() in {agent.lower() for agent in second_class_agents(state)}:
+            raise ValueError("A second-class seat can never write the Outcome or the red-team answers")
+        if command == "set-red-team" and not second_class_agents(state):
+            raise ValueError("No second-class seats: there are no red-team points to answer")
         content = Path(args.source).read_bytes().decode("utf-8")
-        if command == "feedback":
+        if command == "set-red-team":
+            state["red_team_answers"] = content
+        elif command == "feedback":
             state["feedback"].append({"date": datetime.now().date().isoformat(), "agent": args.agent, "descriptor": args.descriptor, "body": content})
         else:
             state["outcome" if command == "set-outcome" else "flags"] = content
@@ -353,6 +438,39 @@ def edit_locked(args, path):
         for source in sources:
             source.unlink()
     print(path)
+
+
+def score_votes(votes, options, method):
+    """Validate each vote and return the majority counts or Borda points per option."""
+    scores = {option: 0 for option in options}
+    for vote in votes:
+        content = vote["content"].strip()
+        responses = [line.removeprefix("Vote:").strip() for line in content.splitlines() if line.startswith("Vote:")]
+        if content.startswith("Start:") and len(responses) != 1:
+            raise ValueError(f"Exactly one Vote line required: {vote['agent']}")
+        response = responses[0] if responses else content
+        if method == "majority":
+            if response not in scores:
+                raise ValueError(f"Invalid vote: {vote['agent']}")
+            scores[response] += 1
+        else:
+            ranking = [part.strip() for part in response.split(">")]
+            if len(ranking) != len(options) or set(ranking) != set(options):
+                raise ValueError(f"Invalid ranking: {vote['agent']}")
+            for index, option in enumerate(ranking):
+                scores[option] += len(options) - index - 1
+    return scores
+
+
+def leaders(scores, options):
+    """Return the options holding the top score, in option order (more than one means a tie)."""
+    top = max(scores.values())
+    return [option for option in options if scores[option] == top]
+
+
+def join_names(names):
+    """Join option names as 'A and B' or 'A, B and C'."""
+    return names[0] if len(names) == 1 else ", ".join(names[:-1]) + " and " + names[-1]
 
 
 def lifecycle(args):
@@ -378,6 +496,8 @@ def lifecycle(args):
             raise ValueError("Missing tally, votes or remaining children block adjournment")
         if state["mode"] == "Debate" and not state["rounds"]:
             raise ValueError("No Debate rounds recorded")
+        if second_class_agents(state) and not red_team_answered(state):
+            raise ValueError("Second-class seats need the chair's red-team answers (set-red-team) before adjournment")
     state["status"] = "adjourned" if is_adjourn else "convened"
     state["lifecycle"].append(f"{now()}: {args.command} — {args.reason}")
     log(state, args, args.command, args.reason)
@@ -390,7 +510,7 @@ def lifecycle(args):
 def build_parser():
     parser = argparse.ArgumentParser()
     commands = parser.add_subparsers(dest="command", required=True)
-    for name in ["create", "add-seat", "append-round", "start-vote", "merge-votes", "tally", "feedback", "set-outcome", "set-flags", "adjourn", "reopen"]:
+    for name in ["create", "add-seat", "append-round", "start-vote", "merge-votes", "tally", "feedback", "set-outcome", "set-flags", "set-red-team", "adjourn", "reopen"]:
         command = commands.add_parser(name)
         command.add_argument("--agent", required=True)
         command.add_argument("--model", required=True)
@@ -408,7 +528,8 @@ def build_parser():
             for field in ["seat", "seat-agent", "lab", "seat-model", "persona"]:
                 command.add_argument(f"--{field}", required=True)
             command.add_argument("--alias", default="")
-        elif name in {"append-round", "feedback", "set-outcome", "set-flags"}:
+            command.add_argument("--class", dest="seat_class", choices=["frontier", "first", "second"])
+        elif name in {"append-round", "feedback", "set-outcome", "set-flags", "set-red-team"}:
             command.add_argument("--source", required=True)
             if name == "feedback":
                 command.add_argument("--descriptor", required=True)

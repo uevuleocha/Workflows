@@ -1,6 +1,6 @@
 interface:
   display_name: "Council This"
-  short_description: "Convene a Buzz or OpenBot debate or blind poll with a record"
-  default_prompt: "Use council-this to propose a Buzz or OpenBot council setup, wait for user approval, then chair a Debate or Poll and save its verbatim Council Record."
+  short_description: "Buzz or OpenBot council with member classes and a record"
+  default_prompt: "Use council-this to propose a Buzz or OpenBot council setup with each seat's lab and member class, wait for user approval, then chair a Debate or Poll and save its verbatim Council Record."
 policy:
   allow_implicit_invocation: true
