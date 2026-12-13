@@ -334,8 +334,10 @@ def scenario_stops(fx: Fixture) -> None:
     print("pull: detached HEAD -> stopped")
 
 
-def hub_world(fx: Fixture, name: str) -> tuple[Path, Path, Path, Path, str]:
-    """Hub with deps/nested as a registered submodule; cloud advances nested and the hub pointer."""
+def hub_world(
+    fx: Fixture, name: str, sub_name: str = "nested", sub_path: str = "deps/nested"
+) -> tuple[Path, Path, Path, Path, str]:
+    """Hub with sub_path registered as submodule sub_name; cloud advances nested and the hub pointer."""
     nested_remote = fx.bare(f"{name}-nested-remote")
     hub_remote = fx.bare(f"{name}-hub-remote")
     seed = fx.root / f"{name}-nested-seed"
@@ -352,11 +354,11 @@ def hub_world(fx: Fixture, name: str) -> tuple[Path, Path, Path, Path, str]:
     fx.configure(hub)
     fx.git(hub, "remote", "add", "origin", str(hub_remote))
     fx.commit(hub, {"README.md": "hub\n"}, "Seed hub")
-    fx.git(hub, "clone", "-q", str(nested_remote), "deps/nested")
-    nested = hub / "deps" / "nested"
+    fx.git(hub, "clone", "-q", str(nested_remote), sub_path)
+    nested = hub / sub_path
     fx.configure(nested)
-    write(hub / ".gitmodules", f'[submodule "nested"]\n\tpath = deps/nested\n\turl = {nested_remote.as_posix()}\n')
-    fx.git(hub, "add", ".gitmodules", "deps/nested")
+    write(hub / ".gitmodules", f'[submodule "{sub_name}"]\n\tpath = {sub_path}\n\turl = {nested_remote.as_posix()}\n')
+    fx.git(hub, "add", ".gitmodules", sub_path)
     fx.git(hub, "commit", "-q", "-m", "Add nested repository")
     fx.git(hub, "push", "-q", "-u", "origin", "main")
 
@@ -364,7 +366,7 @@ def hub_world(fx: Fixture, name: str) -> tuple[Path, Path, Path, Path, str]:
     new_nested = fx.commit(cloud_nested, {"tracked.txt": "cloud\n", "feature.txt": "f\n"}, "Cloud advances nested")
     fx.git(cloud_nested, "push", "-q", "origin", "main")
     cloud_hub = fx.clone(hub_remote, fx.root / f"{name}-cloud-hub")
-    fx.git(cloud_hub, "update-index", "--cacheinfo", f"160000,{new_nested},deps/nested")
+    fx.git(cloud_hub, "update-index", "--cacheinfo", f"160000,{new_nested},{sub_path}")
     fx.git(cloud_hub, "commit", "-q", "-m", "Bump nested submodule pointer")
     fx.git(cloud_hub, "push", "-q", "origin", "main")
     return hub, nested, cloud_hub, cloud_nested, new_nested
@@ -380,6 +382,7 @@ def scenario_hub_rule(fx: Fixture) -> None:
     assert report["hub"]["pinned"] == old_pinned and report["hub"]["state"] == "hub pointer behind nested"
     code, text, _ = fx.run_helper(nested, as_json=False)
     assert "Run pull mode in the hub last." in text
+    assert f"Hub: {hub.resolve()} records deps/nested at " in text, text
     hub_before = fx.sha(hub)
     assert fx.sha(hub) == hub_before
     code, report, _ = fx.run_helper(hub)
@@ -409,6 +412,65 @@ def scenario_hub_rule(fx: Fixture) -> None:
     print("pull hub rule: hub first -> hub fast-forwarded, nested untouched, pointer table explains")
 
 
+def hub_state(fx: Fixture, hub: Path) -> tuple[str, str | None, str, bytes]:
+    """HEAD, branch, tracking ref and index entries of the hub: a nested pull must not move any of them."""
+    return fx.sha(hub), fx.branch(hub), fx.sha(hub, "origin/main"), fx.git(hub, "ls-files", "-s", "-z").stdout
+
+
+def scenario_hub_spaced_names(fx: Fixture) -> None:
+    """A submodule whose name and path both contain spaces is still found as the hub's pointer."""
+    spaced = "MilkyWay/Trading/Uzzy Ecosystem"
+    hub, nested, _, _, new_nested = hub_world(fx, "spaced", sub_name=spaced, sub_path=spaced)
+    old_pinned = fx.sha(nested)
+    hub_before = hub_state(fx, hub)
+    code, report, _ = fx.run_helper(nested)
+    assert code == 0 and report["outcome"] == "fast-forwarded", report
+    assert fx.sha(nested) == new_nested and fx.branch(nested) == "main"
+    assert report["hub"] is not None, "spaced submodule name: hub not found"
+    assert report["hub"]["hub"] == str(hub.resolve()) and report["hub"]["pointer_path"] == spaced, report["hub"]
+    assert report["hub"]["pinned"] == old_pinned and report["hub"]["state"] == "hub pointer behind nested"
+    assert hub_state(fx, hub) == hub_before, "nested pull changed the hub"
+    print("pull hub rule: spaced submodule name and path, fast-forward -> hub found and reported")
+
+    code, text, _ = fx.run_helper(nested, as_json=False)
+    assert code == 0 and text.startswith("GitHub sync pull: already up to date."), text
+    assert f"Hub: {hub.resolve()} records {spaced} at {old_pinned[:7]}" in text, text
+    assert "Run pull mode in the hub last." in text, text
+    code, report, _ = fx.run_helper(nested)
+    assert code == 0 and report["outcome"] == "up-to-date", report
+    assert report["hub"] is not None and report["hub"]["pointer_path"] == spaced, report["hub"]
+    assert hub_state(fx, hub) == hub_before, "nested pull changed the hub"
+    print("pull hub rule: spaced submodule name and path, up to date -> Hub line and hub-last reminder shown")
+
+
+def check_registered_paths_parser(fx: Fixture) -> None:
+    """The .gitmodules path reader keeps spaces in names and in paths, using real git config -z output."""
+    import importlib.util
+
+    spec = importlib.util.spec_from_file_location("github_sync_pull", HELPER)
+    helper = importlib.util.module_from_spec(spec)
+    sys.dont_write_bytecode = True  # never leave a __pycache__ beside the skill
+    spec.loader.exec_module(helper)
+    repo = fx.root / "gitmodules-parse"
+    repo.mkdir()
+    fx.git(repo, "init", "-q", "-b", "main")
+    write(
+        repo / ".gitmodules",
+        '[submodule "MilkyWay/Trading/Uzzy Ecosystem"]\n\tpath = MilkyWay/Trading/Uzzy Ecosystem\n'
+        '[submodule "x"]\n\tpath = a b/c d\n'
+        '[submodule "plain"]\n\tpath = deps/plain\n',
+    )
+    paths = helper.registered_submodule_paths(repo)
+    assert paths == {"MilkyWay/Trading/Uzzy Ecosystem", "a b/c d", "deps/plain"}, paths
+    assert helper.parse_config_z(b"submodule.a b.path\nx y/z\0submodule.c.path\nc\0") == {
+        "submodule.a b.path": "x y/z",
+        "submodule.c.path": "c",
+    }
+    write(repo / ".gitmodules", "")
+    assert helper.registered_submodule_paths(repo) == set()
+    print("pull helper: .gitmodules paths read intact with spaces in names and paths")
+
+
 def run_disposable_scenarios() -> None:
     TMP_ROOT.mkdir(exist_ok=True)
     root = Path(tempfile.mkdtemp(prefix="github-sync-pull-", dir=TMP_ROOT))
@@ -417,6 +479,8 @@ def run_disposable_scenarios() -> None:
         scenario_fast_forward(fx)
         scenario_stops(fx)
         scenario_hub_rule(fx)
+        scenario_hub_spaced_names(fx)
+        check_registered_paths_parser(fx)
         (root / "not-a-repo-here").mkdir()
         code, report, _ = fx.run_helper(root / "not-a-repo-here")
         assert code == 2 and report["stop_reason"] == "not-a-repo"

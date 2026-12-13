@@ -246,6 +246,21 @@ def pointer_table(repo: Path) -> list[dict[str, Any]]:
     return rows
 
 
+def parse_config_z(data: bytes) -> dict[str, str]:
+    """Parse `git config -z` output (key, newline, value, NUL per entry) so spaces in keys or values survive."""
+    entries: dict[str, str] = {}
+    for entry in split_z(data):
+        key, _, value = entry.partition("\n")
+        entries[key] = value
+    return entries
+
+
+def registered_submodule_paths(repo: Path) -> set[str]:
+    """Return every submodule path registered in repo's .gitmodules, whatever spaces its name or path holds."""
+    registered = run_git(repo, "config", "-z", "-f", ".gitmodules", "--get-regexp", r"^submodule\..*\.path$")
+    return set(parse_config_z(registered.stdout).values())
+
+
 def find_hub(root: Path) -> dict[str, Any] | None:
     """Find an ancestor repository that registers root as a submodule (same test as stage-commit-push)."""
     for ancestor in root.parents:
@@ -257,9 +272,7 @@ def find_hub(root: Path) -> dict[str, Any] | None:
         rel = root.relative_to(ancestor).as_posix()
         if not (ancestor / ".gitmodules").is_file():
             continue
-        registered = run_git(ancestor, "config", "-f", ".gitmodules", "--get-regexp", r"^submodule\..*\.path$")
-        paths = {line.split(" ", 1)[1] for line in out(registered).splitlines() if " " in line}
-        if rel not in paths:
+        if rel not in registered_submodule_paths(ancestor):
             continue
         entry = gitlinks(ancestor, "HEAD")
         if rel not in entry:
