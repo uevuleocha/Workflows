@@ -114,7 +114,7 @@ Run Check and establish authority for each discrepancy. For a Description mismat
 
 ## OpenBot Mode
 
-Use this mode when you run inside OpenBot. It covers the same four jobs as Buzz Mode (Check, Create, Change, Sync) with OpenBot's own records and tools. It adds nothing Buzz Mode does not do.
+Use this mode when you run inside OpenBot. It covers the same four jobs as Buzz Mode (Check, Create, Change, Sync) with OpenBot's own records and tools. Create also uses a read-only color suggestion.
 
 ### OpenBot Sources
 
@@ -127,15 +127,19 @@ Use this mode when you run inside OpenBot. It covers the same four jobs as Buzz 
 | House rules                | `C:\Users\Admin\OpenBot\Shared\AGENTS.md`                                      |
 | Instructions file          | `C:\Users\Admin\OpenBot\Agents\<agent-id>\AGENTS.md` -> see note [ag]          |
 
-Note [db]: read it only through `scripts/check_openbot_roster.py`, which opens a read-only connection and uses six fields of each record: provider, model, reasoningEffort, access, additionalFolders, and backupModels. Never edit `openbot.db`, never query it by hand, and never print a whole agent record.
+Note [db]: read it only through `scripts/check_openbot_roster.py`, which opens a read-only connection and compares seven fields per name (provider, model, reasoningEffort, access, additionalFolders, backupModels and chatColor). Never edit `openbot.db`, never query it by hand, and never print a whole agent record.
 
 Note [ag]: every seat's file has a **General** section (the same for every agent) and a **Lab-Specific** section (the same for every seat of that lab). Paths in the roster doc are relative to the hub `C:\Users\Admin\Uzzys Universe`.
 
-The roster doc records, per agent: Pronouns, Seat, Provider, MxEL (model and effort, for example `claude-opus-5-5 high`), Stage, and the Buzz entry letter in its Roster table, and Access (`full` or `workspace`), Folders, and Backup models in its Settings table. Pronouns come from Uzo only, never inferred.
+The roster doc records, per agent: Pronouns, Seat, Provider, MxEL (model and effort, for example `claude-opus-5-5 high`), Stage, and the Buzz entry letter in its Roster table, and Access (`full` or `workspace`), Folders, and Backup models in its Settings table. Chat Colors holds the registry, tier rules and reserved range. Pronouns come from Uzo only, never inferred.
 
 ### OpenBot Check (default)
 
-Run `python -X utf8 Skills/team-agent-manager/scripts/check_openbot_roster.py check` after `tread-lightly`. It compares provider, model, and effort (Roster table) and access, folders, and backup models (Settings table) with the roster doc, and reports any agent present on only one side. The script holds no expected values; every expected value comes from the roster doc. It maps the doc's provider names to the app's IDs (`Z.ai (GLM)` -> `acp`, `DeepSeek` -> `deepseek`) and compares only the part after the slash of an app model ID such as `glm-acp-agent/glm-5.4`. A setting the doc does not record for an agent is printed for that agent under `Not in roster doc, not compared` and counted as unverified, never as clean; so is a record whose name cannot be shown safely. Exit `0` means no differences, `1` means differences, `2` means the check failed safely. Also confirm, read-only, that each seat's `AGENTS.md` matches the other seats of its lab byte for byte. Do not write any file. Report differences one per line, with agent, field, app value, and file value.
+Run `python -X utf8 Skills/team-agent-manager/scripts/check_openbot_roster.py check` after `tread-lightly`. It compares provider, model, and effort (Roster table), access, folders and backup models (Settings table), and chat color (Chat Colors registry) with the roster doc, and reports any agent present on only one side. The script holds no expected values; every expected value comes from the roster doc. It maps the doc's provider names to the app's IDs (`Z.ai (GLM)` -> `acp`, `DeepSeek` -> `deepseek`) and compares only the part after the slash of an app model ID such as `glm-acp-agent/glm-5.4`. Ignore case and an optional leading `#` in colors. Report mismatches, missing app colors, missing registry entries and rows without an agent. Skip the owner's reserved row. Show only valid hex codes or a safe status. A Settings field the doc does not record for an agent is printed for that agent under `Not in roster doc, not compared` and counted as unverified, never as clean; so is a record whose name cannot be shown safely. Exit `0` means no differences, `1` means differences, `2` means the check failed safely. Also confirm, read-only, that each seat's `AGENTS.md` matches the other seats of its lab byte for byte. Do not write any file. Report differences one per line, with agent, field, app value, and file value.
+
+### OpenBot Suggest Color
+
+Run `python -X utf8 Skills/team-agent-manager/scripts/check_openbot_roster.py suggest-color`. This reads only Chat Colors in the roster doc. Try tiers in table order, excluding reserved hues, used codes and gaps below the tier minimum. For Light, prefer midpoints between neighbouring Standard hues. Rank eligible choices by the widest spacing from Standard hues, then from same-tier hues, then the lowest hue. Report the code, hue, tier and two nearest agents. If full, tell Uzo and leave the registry unchanged. Both commands accept `--doc` for a fixture.
 
 ### OpenBot Create
 
@@ -147,17 +151,20 @@ Create an agent only on Uzo's explicit word (house rules). Collect the name, Uzo
 4. Read the new agent back with `openbot.read_agent`. If a value differs from what Uzo approved, fix it with `openbot.update_profile` and read it back again; stop and report if it still differs.
 5. Write the new agent's `AGENTS.md` in its working directory as an exact copy of its lab's version (General plus Lab-Specific sections). Add nothing else.
 6. Add the agent's rows to the roster doc's Roster and Settings tables, add an Agent Change Log row with a machine-clock stamp, and run `markdown-table-aligner check` on the doc.
-7. Run OpenBot Check and require `0 differences`.
+7. Run `suggest-color` and show Uzo the code without `#`. Only Uzo can set it. After he pastes it into the new agent's chat side panel under **Chat color**, add the agent, code and hue to Chat Colors and run `markdown-table-aligner check` again.
+8. Run OpenBot Check and require `0 differences`.
 
-The agent's chat colour and portrait are parked until Uzo resumes that work.
+The agent's portrait is parked until Uzo resumes that work.
 
 ### OpenBot Change
 
-A report that Uzo changed a setting in OpenBot makes the **app** authoritative for that reported change. Confirm it with `openbot.read_agent` or OpenBot Check first; if it differs, stop without writing and show the mismatch. If it matches, update the roster doc row and add a dated line under its Model Notes for a model or effort change, plus a change-log row. When Uzo asks you to make the change yourself, call `openbot.list_models`, then `openbot.update_profile`, then read the agent back before updating the doc. Never copy unrelated drift during a Change.
+For a reported color change, run OpenBot Check first. If the app confirms Uzo's code, update only that registry row with the code and its rounded HSL hue, log the change, align and recheck. For an absent, unsafe or conflicting value, stop and report it. Never set a color through an agent tool.
+
+A report that Uzo changed another setting in OpenBot makes the **app** authoritative for that reported change. Confirm it with `openbot.read_agent` or OpenBot Check first; if it differs, stop without writing and show the mismatch. If it matches, update the roster doc row and add a dated line under its Model Notes for a model or effort change, plus a change-log row. When Uzo asks you to make the change yourself, call `openbot.list_models`, then `openbot.update_profile`, then read the agent back before updating the doc. Never copy unrelated drift during a Change.
 
 ### OpenBot Sync
 
-Run OpenBot Check, list each difference (agent, setting, app value, doc value), and ask Uzo which side is right; the same as Buzz Sync. He may have changed the app on purpose (then the doc is updated) or for a while (then the app goes back later). Never decide for him and never fix a difference on your own. **App wins:** update only the roster doc, then recheck. **File wins:** change the agent with `openbot.update_profile` only on Uzo's word for that agent and that change, read it back, then recheck. If authority is not yet stated, ask once and wait; change nothing meanwhile. A rename changes current name fields only; it never rewrites old Agent Provenance or Agent Change Log rows.
+Run OpenBot Check, list each difference (agent, setting, app value, doc value), and ask Uzo which side is right; the same as Buzz Sync. He may have changed the app on purpose (then the doc is updated) or for a while (then the app goes back later). Never decide for him and never fix a difference on your own. **App wins:** update only the roster doc (for colors follow OpenBot Change), then recheck. **File wins:** for a color, give Uzo the registry code to paste under **Chat color**, then recheck after he applies it. For other settings, change the agent with `openbot.update_profile` only on Uzo's word for that agent and that change, read it back, then recheck. If authority is not yet stated, ask once and wait; change nothing meanwhile. A rename changes current name fields only; it never rewrites old Agent Provenance or Agent Change Log rows.
 
 ## Boundaries
 
@@ -170,3 +177,5 @@ All Markdown tables this skill writes, in durable artifacts or chat, must be vis
 ## Validation
 
 Validate this folder with official `quick_validate.py` under `python -X utf8`, capturing stdout and stderr separately and using exit code. Run both helpers' synthetic fixture tests (`scripts/test_check_buzz_roster.py` and `scripts/test_check_openbot_roster.py`, from the `scripts` folder; both share `scripts/roster_common.py`) and a live Check in each platform mode that is available. For a controlled drift test, edit only a workspace-side fixture copy, show one agent and both safe values, then discard that copy. Verify a rename reports digest and stale-stub work with no provenance backfill. Inspect every test output for prohibited environment values. Verify Check did not change any file. Run `markdown-table-aligner check` on every edited Markdown file with tables. Record evidence and remaining limits in the commissioning prompt's Feedback Section; tick only boxes established by evidence.
+
+For OpenBot, verify color normalization, missing and stale rows, unsafe values and the owner exemption. Test repeatable suggestions, Standard priority, Light fallback, reserved hues, used codes, same-tier spacing and exhaustion on synthetic data. Confirm the live color difference count separately from other fields.

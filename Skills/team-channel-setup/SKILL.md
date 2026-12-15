@@ -109,6 +109,8 @@ Use this mode when you run inside OpenBot. An OpenBot channel has a **title** (a
 5. Show Uzo the current and proposed title and instructions, with the count. Write them only on Uzo's word: `openbot.update_channel` with `channelId`, `title`, and `instructions`, and no other field.
 6. Read back from the channel object that `openbot.update_channel` returns (not from `openbot.list_channels`) and confirm its title and instructions match the approved text exactly. If the reply lacks either value, report it as unverified.
 
+For a new channel's picture or when Uzo asks for one, follow `C:\Users\Admin\OpenBot\Channels\Pfps\Guidelines.md` for the Gemini prompt, checks and how to set it. This skill never changes the picture.
+
 Do not change members, the lead, the icon, isolation, or archiving in this mode.
 
 ## Boundaries

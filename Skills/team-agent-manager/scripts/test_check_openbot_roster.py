@@ -22,7 +22,7 @@ def agent(name: str, provider: str = "claude", model: str = "claude-opus-5-5", e
     record = {
         "id": f"agent-{name.lower()}", "name": name, "provider": provider, "model": model,
         "reasoningEffort": effort, "access": "full", "additionalFolders": ["C:\\Hub Root"],
-        "backupModels": {}, "description": f"{SECRET} description", "apiKey": SECRET,
+        "backupModels": {}, "chatColor": "#aBcDeF", "description": f"{SECRET} description", "apiKey": SECRET,
     }
     record.update(extra)
     return record
@@ -42,12 +42,15 @@ def make_doc(path: Path, rows: list[tuple[str, ...]], extra_columns: tuple[str, 
     lines = ["# Roster Fixture", "", "## Roster", "", "| " + " | ".join(header) + " |", "| " + " | ".join("---" for _ in header) + " |"]
     lines += ["| " + " | ".join(row) + " |" for row in rows]
     lines += ["", "## Model Notes", "", "| Agent | Note |", "| --- | --- |", "| Ghost | not a roster row |", ""]
+    lines += ["## Chat Colors", "", "| Agent | Color | Hue | Note |", "| --- | --- | --- | --- |",
+              "| Owner | 000000 | 0 | Reserved: owner |"]
+    lines += [f"| {row[0]} | ABCDEF | 210 | |" for row in rows]
     path.write_text("\n".join(lines), encoding="utf-8")
 
 
-def run(db: Path, doc: Path) -> tuple[int, str]:
+def run(db: Path, doc: Path, mode: str = "check") -> tuple[int, str]:
     output = io.StringIO()
-    argv = ["check_openbot_roster.py", "check", "--db", str(db), "--doc", str(doc)]
+    argv = ["check_openbot_roster.py", mode, "--db", str(db), "--doc", str(doc)]
     with patch.object(sys, "argv", argv), contextlib.redirect_stdout(output):
         code = roster.main()
     text = output.getvalue()
@@ -57,6 +60,66 @@ def run(db: Path, doc: Path) -> tuple[int, str]:
 
 def digest(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def test_colors(root: Path, db: Path, doc: Path, records: list[dict]) -> None:
+    fixture = root / "colors.md"
+    original = doc.read_text(encoding="utf-8")
+    fixture.write_text(original.replace("ABCDEF", "#abcdef"), encoding="utf-8")
+    assert run(db, fixture)[0] == 0
+    for index, value in enumerate(("010203", None, SECRET, "##abcdef", 123456)):
+        path = root / f"color{index}.db"
+        changed = dict(records[0], chatColor=value)
+        if value is None:
+            del changed["chatColor"]
+        make_db(path, [changed, records[1]])
+        code, text = run(path, fixture)
+        shown = "010203" if not index else "[unsafe or absent]"
+        assert code == 1 and f"chatColor | app={shown} | file=ABCDEF" in text, text
+    fixture.write_text(original.replace("| Kemi | ABCDEF", "| Former | ABCDEF"), encoding="utf-8")
+    code, text = run(db, fixture)
+    assert code == 1 and "2 chatColor differences" in text and "Owner" not in text, text
+    assert "Former | chatColor | app=no agent" in text and "file=missing registry row" in text, text
+    fixture.write_text(original.replace("ABCDEF", SECRET), encoding="utf-8")
+    assert "file=[unsafe or absent]" in run(db, fixture)[1]
+    assert roster.safe_color(SECRET) == "[unsafe or absent]"
+
+    # A different reserved range, spacing and lightness prove these come from the file.
+    rules = """## Chat Colors
+
+Hues 121 to 269 inclusive are reserved for the owner.
+
+| Tier | Lightness | Saturation | Smallest hue gap | Used by |
+| --- | --- | --- | --- | --- |
+| Standard | 50% | 100% | 100 | first |
+| Light | 75% | 100% | 100 | next |
+
+| Agent | Color | Hue | Note |
+| --- | --- | --- | --- |
+| Owner | 00FFFF | 180 | Reserved: personal |
+| First | FF0000 | 0 | |
+| Second | 00FF00 | 120 | |
+"""
+    def suggest(body: str) -> str:
+        fixture.write_text(body, encoding="utf-8")
+        before = digest(fixture)
+        code, text = run(root / "nonexistent.db", fixture, "suggest-color")
+        assert code == 0 and digest(fixture) == before, text
+        return text
+
+    free = rules.replace("100 | first", "90 | first")
+    assert "tier=Standard" in suggest(free)
+    result = suggest(rules)
+    assert result == suggest(rules) and "tier=Light" in result and "hue=60 " in result, result
+    assert "First (0)" in result and "Second (120)" in result
+    used = rules.replace("00FFFF", result.split()[0])
+    assert result.split()[0] not in suggest(used)
+    assert "hue=270 " in suggest(rules.replace("121 to 269", "60 to 269"))
+    filled = rules + f"| Third | {result.split()[0]} | 60 | |\n"
+    last = suggest(filled)
+    assert "hue=270 " in last and "tier=Light" in last
+    assert suggest(filled + f"| Fourth | {last.split()[0]} | 270 | |\n").strip() == "All tiers full. No free color."
+    assert roster.distance(359, 1) == 2
 
 
 def main() -> None:
@@ -78,6 +141,8 @@ def main() -> None:
         make_db(db, records)
         make_doc(doc, [kemi_row, tunde_row])
         before = digest(db)
+
+        test_colors(root, db, doc, records)
 
         # Clean: matches the doc; settings without doc columns are shown and counted unverified.
         code, text = run(db, doc)
@@ -122,6 +187,8 @@ def main() -> None:
             f"| Kemi | full | C:\\Hub Root | {rendered} |\n| Tunde | full | C:\\Hub Root | none |\n\n## Model Notes\n",
             encoding="utf-8",
         )
+        with two.open("a", encoding="utf-8") as out:
+            out.write("## Chat Colors" + doc.read_text(encoding="utf-8").split("## Chat Colors")[1])
         code, text = run(root / "cols.db", two)
         assert code == 0 and "0 differences, 0 unverified" in text, text
         # A settings row missing for one agent leaves only that agent's three settings unverified.
@@ -173,7 +240,7 @@ def main() -> None:
         assert code == 2 and text.strip() == "Check failed safely: ValueError", text
         assert digest(db) == before, "database changed"
 
-    print("PASS: shared helper, clean, provider/model/effort drift, presence both ways, optional columns compared, Settings table merged, unreadable names counted, unsafe values hidden, challenger provider names and slash model IDs, safe failures, database unchanged, secret non-disclosure")
+    print("PASS: chatColor comparison, tier selection and exhaustion, shared helper, clean, provider/model/effort drift, presence both ways, optional columns compared, Settings table merged, unreadable names counted, unsafe values hidden, challenger provider names and slash model IDs, safe failures, database unchanged, secret non-disclosure")
 
 
 if __name__ == "__main__":
